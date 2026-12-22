@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
+import { Personal, groups } from './Personal'
 
 const clothes = {
   tee: ['Pocket tee', 'Tops', 'Ivory'],
@@ -21,13 +22,13 @@ const looks: {name:string, pieces: Item[]}[] = [
   {name:'After hours', pieces:['jacket','denim','sneakers']}
 ]
 const tabs = ['Today','Wardrobe','Saved']
-const categories = ['All', ...new Set(items.map(id=>clothes[id][1]))]
+const categories = ['All', ...groups]
 const date = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
 function Piece({id}: {id:Item}) {
   return <img src={'/garments/'+id+'.svg'} alt={clothes[id][2]+' '+clothes[id][0]} draggable={false}/>
 }
 function App(){
-  const [page,setPage]=useState('Today')
+  const [page,setPage]=useState(location.hash==='#wardrobe'?'Wardrobe':'Today')
   const [current,setCurrent]=useState(0)
   const [saved,setSaved]=useState<number[]>([])
   const [chosen,setChosen]=useState<number>()
@@ -40,6 +41,7 @@ function App(){
   const visible=page==='Saved'? saved : [0,1,2]
   const selected=visible.includes(current)?current:visible[0]
   const matches=items.filter(id=>(filter==='All'||clothes[id][1]===filter)&&clothes[id].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  useEffect(()=>{history.replaceState(null,'',page==='Wardrobe'?'#wardrobe':location.pathname)},[page])
   function advance(by:number){
     setCurrent(visible[(visible.indexOf(selected)+by+visible.length)%visible.length])
   }
@@ -70,13 +72,16 @@ function App(){
             </button>)}
           </div>}
       </section>
-      {wardrobe?<>
+      <div hidden={!wardrobe}>
         <div className="filters">{categories.map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div>
+        <Personal query={query} filter={filter} reset={()=>{setQuery('');setFilter('All')}}/>
+        <h2 className="samples">Sample pieces</h2>
         <div className="gallery">{matches.map(id=><button key={id} data-item={id} onClick={()=>{setDetail(id);modal.current?.showModal()}}>
           <Piece id={id}/><strong>{clothes[id][0]}</strong>{clothes[id][2]}
         </button>)}</div>
-        {!matches.length&&<p>No matching pieces. <button className="link" onClick={()=>{setQuery('');setFilter('All')}}>Clear filters</button></p>}
-      </>:<>
+        {!matches.length&&<p>No matching samples. <button className="link" onClick={()=>{setQuery('');setFilter('All')}}>Clear filters</button></p>}
+      </div>
+      {!wardrobe&&<>
         {!visible.length&&<p>Bookmark a look in <button className="link" onClick={()=>setPage('Today')}>Today</button> to see it here.</p>}
         <div className="looks" onTouchStart={e=>touch.current=e.touches[0].clientX}
           onTouchCancel={()=>touch.current=undefined}
@@ -107,7 +112,7 @@ function App(){
         </div>}
       </>}
     </main>
-    <footer>Sample wardrobe · Changes last until reload</footer>
+    <footer>{wardrobe?'Keep your originals. Clearing site data removes your local copies.':'Sample looks · Outfit choices last until reload'}</footer>
     <dialog ref={modal} aria-label="Piece details" onClick={e=>{if(e.target===e.currentTarget) modal.current?.close()}}>
       {detail&&<div><button className="close" aria-label="Close" onClick={()=>modal.current?.close()}>×</button><Piece id={detail}/>
         <strong>{clothes[detail][0]}</strong>{clothes[detail][2]} · {clothes[detail][1]}

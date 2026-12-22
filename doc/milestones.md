@@ -1,8 +1,8 @@
 # Production status
 
-**M1.1 complete · M1.2 next · Local prototype · No deployment**
+**M1.1 complete · M1.2 complete · M1.3 next · Local prototype · No deployment**
 
-Local Git initialized on main with origin git@github.com:harrrilan/command-my-wear.git. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. All choices reset on reload.
+Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. Sample outfit choices reset on reload. Personal pieces persist locally.
 
 | Stage | State | Exit evidence required |
 | --- | --- | --- |
@@ -19,13 +19,16 @@ Local Git initialized on main with origin git@github.com:harrrilan/command-my-we
 | Step | State | Ready when |
 | --- | --- | --- |
 | M1.1 · Interactive prototype | Complete | Browse sample clothes in Wardrobe and switch between three sample looks in Today on desktop and phone. Check arrows, keyboard and swipe. |
-| M1.2 · Local capture | Next | Add one sample photo, correct its category and color, reload and edit the saved item. A photo alone is enough. |
-| M1.3 · Batch processing | Planned | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
+| M1.2 · Local capture | Complete | Add one sample photo, correct its category and color, reload and edit the saved item. A photo alone is enough. |
+| M1.3 · Batch processing | Next | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
 | M1.4 · Private sync | Planned | Sign in, capture on a phone and review on desktop. Confirm isolation and deletion using test images before importing personal clothes. Run [W1–W3 and P1](evaluation.md). |
 
-Next, implement photo-only capture with IndexedDB persistence and an editable item detail view. Verify a reload with a sample photo. The looks are fixtures until M2. Choose a host before cross-device testing.
+Next, evaluate local background masks and color extraction on a small set of representative pieces. Preserve originals. The looks are fixtures until M2. Choose a host before cross-device testing.
 
 ## Change log
+
+- M1.2 complete · [Trial guide](README.md). Build passed. Chrome at 390, 768 and 1440px saved three PNG fixtures alongside one corrupt file, retained photos and edits after reload and persisted confirmed deletion. Real phone photos and HEIC support unverified.
+- M1.2 started · Trial a few photos in browser storage, separate from fixtures. No cloud uploads.
 
 - M1.1 handoff · Added mandatory commit, push and remote verification for completed work. M1.2 introduces real photo input. Keep sample images separate from personal uploads.
 

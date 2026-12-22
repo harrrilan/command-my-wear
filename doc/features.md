@@ -1,6 +1,6 @@
 # Features and flows
 
-Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing three fixture looks, bookmarking, choosing and undoing an outfit, searching nine garments by name or color, filtering by category and opening related looks. State resets on reload. Remaining flows below are planned.
+Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing three fixture looks, bookmarking, choosing and undoing an outfit, searching nine garments by name or color, filtering by category and opening related looks. State resets on reload. M1.2 adds single or multiple photo import, local persistence, optional name, category and color, editing, search and confirmed deletion. Personal pieces and sample pieces are separate. Remaining flows below are planned.
 
 ## M1 · Add and find clothes
 

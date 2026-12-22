@@ -6,6 +6,15 @@ A personal web app for choosing what to wear and what to pack from clothes you o
 
 Run `npm ci` and `npm run dev` from the project root. Open the local URL printed by Vite. Run `npm run build` to type-check and bundle. With the dev server on port 5173 and Chrome installed, run `npm run check` for the browser suite. Set BASE_URL for another address.
 
+## Try three photos
+
+1. Use the same regular browser and address each time. For local development, open [Wardrobe](http://127.0.0.1:5173/#wardrobe) on the Mac running Vite. If using a phone camera, transfer photos to the Mac first.
+2. Photograph one garment per frame in diffuse light on a contrasting plain surface. Include all edges. Try a light top, dark trousers and a patterned piece. JPEG and PNG work well.
+3. Choose **Add photos**, select the files together and open them. Wait for the saved count. Each photo becomes a separate piece immediately.
+4. Click a piece under **My pieces**, optionally edit name, category and color, then **Save changes**. Reload to check. To remove one, choose **Delete** and **Confirm delete**.
+
+Keep originals outside the project folder. Photos stay in this browser profile at this exact origin. Clearing site data can erase them. Sample outfits still use illustrations. Background removal and sync are future steps.
+
 ## Project documents
 
 Start with [current progress](milestones.md). For a visual introduction, open the [identity board](identity.html) in a browser.

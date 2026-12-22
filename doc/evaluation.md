@@ -4,6 +4,10 @@
 
 [Browser suite](../scripts/check.mjs) checks Today and Wardrobe at 390, 768 and 1440px, arrows, keyboard, simulated phone swipe, image loading, filtering, search, item detail, related looks, saving, removing, choosing and undo. It checks overflow and console errors. See [run instructions](README.md).
 
+## M1.2 photo trial · passed
+
+The same suite imports three valid PNG files and one unreadable file, verifies partial success, reloads, edits one item, reloads and searches by color, verifies image decoding, deletes with confirmation and reloads again. Each test uses disposable browser storage. Physical cameras and cloud sync are outside this check.
+
 ## Product acceptance cases
 
 All cases below are pending. Use synthetic or approved fixtures. For each run record build, device, input, expected and observed behavior, result and evidence in [milestones](milestones.md). Keep private images out of test artifacts.

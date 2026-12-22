@@ -4,7 +4,7 @@
 
 ## Stack · React, TypeScript and Vite implemented for M1.1
 
-The prototype uses in-memory state, local SVGs and CSS. Touch handlers switch the active look. Storage, photo processing and sync below remain planned.
+The prototype uses in-memory state, local SVGs and CSS. Touch handlers switch the active look. M1.2 stores original photo blobs and editable metadata in IndexedDB. Imports decode locally one at a time. Supported formats depend on the browser. No photo processing or sync yet.
 
 - React, TypeScript and Vite for one responsive web app. Begin with IndexedDB for local photo drafts. Browser storage alone cannot sync devices and can be cleared.
 - Run image scripts in the browser. Use Canvas for resize, crop, transparency and dominant color. Try a simple edge-connected background mask on plain surfaces. For difficult edges, benchmark a locally cached segmentation model in a worker. Check licensing, model download size, memory and speed on a phone before selection. Offer manual crop and original fallback. Category can start as one tap.
