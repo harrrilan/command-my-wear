@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
+import {Calendar} from './Calendar'
+import {LogOutfit} from './LogOutfit'
+import {dayNumber,localDate,loadHistory,wearStats,type Wear} from './wear'
 import type { Garment } from './storage'
 import { Style } from './Style'
 import { candidates, combinations, isBottom, preferences, type Votes } from './looks'
@@ -24,21 +27,57 @@ const samples: {name:string, pieces: Item[]}[] = [
   {name:'Open collar', pieces:['shirt','cream','loafers']},
   {name:'After hours', pieces:['jacket','denim','sneakers']}
 ]
-const tabs = ['Today','Wardrobe','Style','Saved']
+const tabs = ['Today','Wardrobe','Style','Saved','Calendar']
 const categories = ['All', ...groups]
-const date = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
+
 function Piece({id}: {id:Item}) {
   return <img src={'/garments/'+id+'.svg'} alt={clothes[id][2]+' '+clothes[id][0]} draggable={false}/>
 }
 function App(){
-  const [page,setPage]=useState(location.hash==='#wardrobe'?'Wardrobe':location.hash==='#style'?'Style':'Today')
+  const [page,setPage]=useState(location.hash==='#calendar'?'Calendar':location.hash==='#wardrobe'?'Wardrobe':location.hash==='#style'?'Style':'Today')
   const [pieces,setPieces]=useState<Garment[]>([])
   const [demo,setDemo]=useState(false)
   const [current,setCurrent]=useState(0)
   const [saved,setSaved]=useState<string[]>(()=>JSON.parse(localStorage.getItem('bookmarks')||'[]'))
   useEffect(()=>localStorage.setItem('bookmarks',JSON.stringify(saved)),[saved])
-  const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000)
-  const [choice,setChoice]=useState(()=>localStorage.getItem('today:'+day)||'')
+  const [today,setToday]=useState(()=>localDate())
+  useEffect(()=>{
+    const update=()=>setToday(localDate())
+    const timer=setInterval(update,30000)
+    window.addEventListener('focus',update)
+    return ()=>{clearInterval(timer);window.removeEventListener('focus',update)}
+  },[])
+  const date=new Date(today+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
+  const day=dayNumber(today)
+  const calendar=page==='Calendar'
+  const [events,setEvents]=useState(loadHistory)
+  const [logging,setLogging]=useState('')
+  const [sample,setSample]=useState('')
+  const [notice,setNotice]=useState('')
+  const [removed,setRemoved]=useState<Wear>()
+  const {stats,recent}=wearStats(events,today)
+  const primary='daily:'+today
+  const daily=events.find(e=>e.id===primary)
+  function store(next:Wear[]){
+    try {
+      localStorage.setItem('wearLog',JSON.stringify(next))
+      setEvents(next)
+      setNotice('')
+      setRemoved(undefined)
+      return true
+    }catch{
+      setNotice('Could not save wear history. Check browser storage.')
+      return false
+    }
+  }
+  function record(entry:Wear){
+    if(entry.date>localDate())return 'Choose today or an earlier date.'
+    const key=(look:string)=>look.split('/').sort().join('/')
+    if(events.some(e=>e.date===entry.date&&e.id!==entry.id&&key(e.look)===key(entry.look))){
+      return 'This outfit is already logged on that date.'
+    }
+    return store([...events.filter(e=>e.id!==entry.id),entry])?'':'Could not save wear history.'
+  }
   const [swaps,setSwaps]=useState<Record<string,string>>({})
   const style=page==='Style'
   const [votes,setVotes]=useState<Votes>(()=>JSON.parse(localStorage.getItem('styleVotes')||'{}'))
@@ -50,7 +89,7 @@ function App(){
   }
   const options=candidates(pieces,day)
   const assess=preferences(options,votes)
-  const picks=combinations(options,votes)
+  const picks=combinations(options,votes,3,recent)
   const bottoms=pieces.filter(isBottom)
   for(const pick of picks){
     const alt=bottoms.find(x=>x.id===swaps[pick[0].id])
@@ -70,7 +109,6 @@ function App(){
   }
   const own=!demo&&picks.length>0
   const looks=page==='Saved'?saved.map(resolve).filter(l=>l!==undefined):own?picks.map(personal):examples
-  const chosen=resolve(choice)
   const [filter,setFilter]=useState('All')
   const [query,setQuery]=useState('')
   const [detail,setDetail]=useState<Item>()
@@ -79,14 +117,16 @@ function App(){
   const wardrobe=page==='Wardrobe'
   const visible=looks.map((_,i)=>i)
   const selected=visible.includes(current)?current:visible[0]
+  const choice=looks[selected]?.id.startsWith('sample')?sample:daily?.look||''
+  const chosen=resolve(choice)
   const matches=items.filter(id=>(filter==='All'||clothes[id][1]===filter)&&clothes[id].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
-  useEffect(()=>{history.replaceState(null,'',wardrobe?'#wardrobe':style?'#style':location.pathname)},[page])
+  useEffect(()=>{history.replaceState(null,'',calendar?'#calendar':wardrobe?'#wardrobe':style?'#style':location.pathname)},[page])
   function advance(by:number){
     setCurrent(visible[(visible.indexOf(selected)+by+visible.length)%visible.length])
   }
   useEffect(()=>{
     function key(e:KeyboardEvent){
-      if(style||wardrobe||!visible.length||modal.current?.open||e.altKey||e.ctrlKey||e.metaKey) return
+      if(calendar||style||wardrobe||!visible.length||modal.current?.open||e.altKey||e.ctrlKey||e.metaKey) return
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
         e.preventDefault()
         advance(e.key==='ArrowRight'?1:-1)
@@ -102,9 +142,9 @@ function App(){
     </header>
     <main>
       <section className="intro">
-        <h1>{style?'Style discovery':wardrobe?'Wardrobe':page==='Saved'?'Saved looks':'Today’s rotation'}</h1>
+        <h1>{calendar?'Wear history':style?'Style discovery':wardrobe?'Wardrobe':page==='Saved'?'Saved looks':'Today’s rotation'}</h1>
         {wardrobe?<input type="search" placeholder="Search pieces or colors" aria-label="Search wardrobe" value={query} onChange={e=>setQuery(e.target.value)}/>:
-          !style && visible.length>1 && <div className="controls">
+          !calendar && !style && visible.length>1 && <div className="controls">
             <span aria-live="polite">{visible.indexOf(selected)+1} / {visible.length}</span>
             {[-1,1].map(n=><button key={n} aria-label={n===1?'Next look':'Previous look'} onClick={()=>advance(n)}>
               <svg width="24" height="24" viewBox="0 0 24 24" style={{transform:n<0?'rotate(180deg)':undefined}}><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
@@ -113,7 +153,7 @@ function App(){
       </section>
       <div hidden={!wardrobe}>
         <div className="filters">{categories.map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div>
-        <Personal onItems={setPieces} query={query} filter={filter} reset={()=>{setQuery('');setFilter('All')}}/>
+        <Personal stats={stats} onItems={setPieces} query={query} filter={filter} reset={()=>{setQuery('');setFilter('All')}}/>
         <h2 className="samples">Sample pieces</h2>
         <div className="gallery">{matches.map(id=><button key={id} data-item={id} onClick={()=>{setDetail(id);modal.current?.showModal()}}>
           <Piece id={id}/><strong>{clothes[id][0]}</strong>{clothes[id][2]}
@@ -121,7 +161,19 @@ function App(){
         {!matches.length&&<p>No matching samples. <button className="link" onClick={()=>{setQuery('');setFilter('All')}}>Clear filters</button></p>}
       </div>
       {style&&<Style key={options.length} options={options} votes={votes} update={updateVotes} go={setPage}/>}
-      {!style&&!wardrobe&&<>
+      {notice&&<p role="alert">{notice}</p>}
+      {calendar&&<>
+        {removed&&<p role="status">Entry removed. <button className="link" onClick={()=>{const error=record(removed);if(error)setNotice(error)}}>Undo removal</button></p>}
+        <Calendar today={today} events={events} onAdd={setLogging} onDelete={id=>{
+          if(store(events.filter(e=>e.id!==id)))setRemoved(events.find(e=>e.id===id))
+        }} renderLook={id=><div className="wearThumbs">{id.split('/').map(key=>{
+          const item=pieces.find(p=>p.id===key)
+          return item?<span key={key}><Photo item={item}/>{item.name||item.category}</span>:<span key={key}>Piece unavailable</span>
+        })}</div>}/>
+        {logging&&<LogOutfit date={logging} pieces={pieces} close={()=>setLogging('')}
+          save={look=>record({id:crypto.randomUUID(),date:logging,look})}/>}
+      </>}
+      {!calendar&&!style&&!wardrobe&&<>
         {page==='Today'&&pieces.length>0&&<div className="rotation">
           <span>{own?(picks[0].length===2?'Your pieces · Add shoes to complete these looks':'From your wardrobe'):'Sample looks'}</span>
           {picks.length?<button className="link" onClick={()=>{setDemo(!demo);setCurrent(0)}}>{own?'Show samples':'Use my pieces'}</button>:<span>Add a top and bottoms for personal looks.</span>}
@@ -162,10 +214,15 @@ function App(){
         </div>
         {!!visible.length&&<div className="action">
           <span aria-live="polite">{chosen===undefined?'Selected look': 'Today’s choice'}<em>{(chosen??looks[selected]).name} · {(chosen??looks[selected]).description}</em></span>
-          <button className="primary" onClick={()=>{
+          <button className="primary" onClick={e=>{
+            if(e.detail>1)return
             const next=choice===looks[selected].id?'':looks[selected].id
-            localStorage.setItem('today:'+day,next)
-            setChoice(next)
+            if(looks[selected].id.startsWith('sample'))setSample(next)
+            else if(!next)store(events.filter(e=>e.id!==primary))
+            else {
+              const error=record({id:primary,date:today,look:next})
+              if(error)setNotice(error)
+            }
           }}>{choice===looks[selected].id?'Undo choice':chosen!==undefined?'Switch to '+looks[selected].name:'Wear this'}</button>
         </div>}
       </>}

@@ -20,7 +20,9 @@ Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing t
 
 **Today.** Show weather if available, an optional occasion and up to three distinct outfits. Aim for a familiar favorite, a variation and a slightly bolder option. Show one sentence explaining the top choice. Swipe horizontally to browse, or use arrows and keys. Browsing sends no taste signal. Keep the same choices on refresh unless availability changes or the user requests a new set.
 
-**Adjust and wear.** Tap a garment to swap it, lock a favorite or build around an item from Wardrobe. Preserve locks and state why a combination cannot work. “Save” bookmarks a look. “Wear this” records the final pieces for the selected day. Allow undo and a second intentional outfit on the same day. Show history in Outfits. Mark items clean, in laundry or unavailable independently of wear.
+**Wear history, implemented.** Personal looks in Today and Saved set the primary entry for the local day. Undo choice removes it. Calendar accepts additional distinct outfits and backdated entries, including individual pieces. Duplicate sets on one date are rejected. Samples stay outside personal history. A missing piece is marked unavailable after deletion. Only the most recent removal can be undone before another history change or reload.
+
+**Further outfit controls.** Tap a garment to swap it, lock a favorite or build around an item from Wardrobe. Preserve locks and state why a combination cannot work. “Save” bookmarks a look. “Wear this” records the final pieces for the selected day. Allow undo and a second intentional outfit on the same day. Show history in Calendar. Mark items clean, in laundry or unavailable independently of wear.
 
 **When there is too little data.** Show fewer valid looks and say what would help, for example “Add shoes to finish this look.” Allow a partial preview. Offer manual weather and occasion controls. Never assume office attendance or location.
 

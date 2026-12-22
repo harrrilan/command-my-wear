@@ -1,0 +1,28 @@
+.wearCalendar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:6vw}
+.monthHeading,.monthSummary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wearCalendar h2{font-size:clamp(26px,2.7vw,42px)}
+.monthHeading .controls button{font-size:22px}
+.wearCalendar button:disabled{cursor:default;opacity:.38}
+.wearCalendar button:disabled:hover{background:none;color:inherit}
+.monthGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:20px;border-bottom:1px solid var(--rule)}
+.monthGrid>span,.monthSummary,.wearDay p{color:var(--slate);font-size:14px}
+.monthGrid>span{text-align:center;padding-bottom:10px}
+.monthGrid button{position:relative;border-top:1px solid var(--rule);font:normal clamp(20px,2vw,30px) var(--serif);height:clamp(48px,6vw,94px)}
+.monthGrid button:enabled:hover{background:#e9e5db}
+.monthGrid button[aria-current]{text-decoration:underline;text-underline-offset:3px}
+.monthGrid button[aria-pressed=true],.monthGrid button[aria-pressed=true]:hover{color:white;background:var(--moss)}
+.monthGrid button:focus-visible{outline-offset:-3px}
+.wearMarks{position:absolute;left:0;right:0;bottom:4%;font:18px/1 var(--serif)}
+.monthSummary{min-height:52px}
+.wearDay{border-top:1px solid;padding-top:20px;overflow-wrap:anywhere}
+.wearEntry{border-bottom:1px solid var(--rule);padding:16px 0 6px}
+.wearEntry .flat{height:clamp(180px,26vw,350px);aspect-ratio:auto}
+.wearEntry strong{font-size:26px}
+.wearEntry .link{display:block;color:var(--slate);font-size:14px}
+.wearDay>.primary{margin-top:16px}
+@media(max-width:759px){
+  .wearCalendar{grid-template-columns:minmax(0,1fr);gap:10px}
+  .monthGrid{margin-top:12px}
+  .wearDay>.primary{width:100%}
+  .wearEntry .flat{height:min(74vw,340px)}
+}

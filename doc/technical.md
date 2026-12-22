@@ -13,6 +13,12 @@ The prototype uses in-memory state, local SVGs and CSS. Touch handlers switch th
 
 **Default budget: zero paid AI calls.** Scripts, local inference and outfit rules should handle ordinary use. Never silently fall back to an API. A future optional cloud request needs an explicit opt-in and cost limit. Hosting, storage and network costs are separate.
 
+## Local wear history
+
+The wearLog array in localStorage uses local YYYY-MM-DD dates and slash-separated garment IDs. Primary entries have a stable daily ID. Additional outfits have independent IDs. Read earlier personal daily choices when no log exists. Sample selections stay in memory. Display current garment names and images without duplicating private photos. Wear counts include every logged outfit containing the piece.
+
+Subtract 1.5, 1 or 0.5 points per top or bottom last worn one, two or three days earlier, respectively. Use only the strongest applicable penalty per item. Today's entries leave the current rotation stable. No penalty changes Style Discovery or excludes a piece. This is a first-pass heuristic.
+
 ## Style feedback
 
 The browser stores one vote per ordered top and bottom ID pair under styleVotes. Renaming a piece or rotating shoes preserves feedback. Only current candidate pairs contribute. Ranking and explanations run entirely in local TypeScript. There is no LLM call. The photo model is separate. Recognized light and dark labels add 2 for contrast or 1 for a shared tone. Unknown tones receive no color points. Daily variation contributes 0–0.8. A like adds 5. Unrated combinations gain 0.4 per shared liked piece occurrence, capped at two per garment, plus 1 if at least two distinct liked pairs share the same ordered fit labels. Empty fits never qualify. Unpassed pairs always precede passed pairs. Within each group, unused tops, bottoms and shoes receive 6, 3 and 1 respectively. Explanations use the same factors on the displayed pieces after swaps.

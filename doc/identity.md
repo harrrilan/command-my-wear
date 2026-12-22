@@ -32,6 +32,10 @@ M1.1 uses Today, Wardrobe and Saved only. Phones show one full look with swipe a
 
 Start with a single column below 760px, then adapt to content. Test at 390, 768 and 1440px and with zoom. All core tasks should work at every width. Keep keyboard focus visible, controls at least 44px tall, descriptive garment labels, reduced motion support and text equivalents for every gesture. Check normal text contrast at 4.5:1 or greater.
 
+## Calendar
+
+Use a Monday-first month with a moss selection and dots for recorded outfits. Show a day’s garment thumbnails and logging actions beside the month on desktop and below it on phones. Disable future dates while preserving the distinction between today and a selected past date.
+
 ## Style Discovery
 
 Pair one garment composition with the live preference list on desktop. Stack the controls and preferences below the image on narrow screens. Keep Like, Pass, Skip and Undo available as buttons. Reserve directional rating gestures for Style.

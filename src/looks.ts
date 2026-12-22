@@ -72,11 +72,12 @@ export function preferences(options:Options,votes:Votes){
   }
 }
 
-export function combinations(options:Options,votes:Votes={},limit=3){
+export function combinations(options:Options,votes:Votes={},limit=3,recent=new Map<string,number>()){
   const assess=preferences(options,votes)
   const pool=options.map(({pieces,variation})=>{
     const {points,passed}=assess(pieces)
-    return {pieces,passed,score:points+variation}
+    const penalty=pieces.slice(0,2).reduce((sum,p)=>sum+(recent.get(p.id)||0),0)
+    return {pieces,passed,score:points+variation-penalty}
   })
   const picks:Garment[][]=[]
   const used=new Set<string>()

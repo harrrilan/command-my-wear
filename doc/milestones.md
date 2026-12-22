@@ -28,10 +28,12 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 ## Current sequence
 
 1. Style Discovery and local pairing preferences (first release complete).
-2. Local matching and explanation update complete. Next add wear history and a calendar.
+2. Local matching and explanation update complete. Wear history and calendar first release complete.
 3. Weather, private sync, then travel planning.
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
+
+- M2 wear history · Local calendar, primary and additional entries, removal and undo, piece stats and three-day rotation adjustment. Verified production build, date and ranking checks and Chrome at 390, 768 and 1440px. Physical devices, multiple concurrent tabs, laundry and outfit locks remain unverified or unimplemented. Next focus on weather with a manual fallback.
 
 - M2 scoring · Added optional fit labels, preference and tone explanations, and pass priority. Build and browser checks passed at three widths. No LLM calls or image work. Actual preference quality still needs personal use.
 

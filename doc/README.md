@@ -6,6 +6,10 @@ A personal web app for choosing what to wear and what to pack from clothes you o
 
 Run `npm ci` and `npm run dev` from the project root. Open the local URL printed by Vite. Run `npm run build` to type-check and bundle. With the dev server on port 5173 and Chrome installed, run `npm run check` for the browser suite. Set BASE_URL for another address.
 
+## Keep a wear history
+
+Choose **Wear this** on a personal look in Today or Saved. Switching replaces the primary choice for today. In [Calendar](http://127.0.0.1:5173/#calendar), pick today or a past date and use **Log outfit** to add an additional outfit from your own pieces. Remove a mistaken entry and use **Undo removal** to restore it. Open any personal piece in Wardrobe for its wear count and last worn date. History stays in this browser.
+
 ## Teach Today what you like
 
 Open [Style](http://127.0.0.1:5173/#style) in the same browser as your wardrobe. Rate up to six top and bottom pairings per set. Swipe right to like, left to pass or choose Skip. Undo works within a set. Remove individual ratings or confirm a reset under Your preferences. Visit Today to see the updated ranking. Swiping in Today only browses.

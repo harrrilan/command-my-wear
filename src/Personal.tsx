@@ -15,7 +15,7 @@ export function Photo({item}:{item:Garment}) {
   return <img ref={image} style={{transform:'rotate('+(item.turns||0)*90+'deg)'}} className="personalPhoto" alt={item.name||'Clothing photo'} loading="lazy"/>
 }
 
-export function Personal({query,filter,reset,onItems}:{onItems:(items:Garment[])=>void,query:string,filter:string,reset:()=>void}) {
+export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{count:number,last:string}>,onItems:(items:Garment[])=>void,query:string,filter:string,reset:()=>void}) {
   const picker=useRef<HTMLInputElement>(null)
   const editor=useRef<HTMLDialogElement>(null)
   const [items,setItems]=useState<Garment[]>([])
@@ -143,6 +143,7 @@ export function Personal({query,filter,reset,onItems}:{onItems:(items:Garment[])
       }}/>:draft&&<form onSubmit={e=>{e.preventDefault();void commit()}}>
         <button type="button" className="close" disabled={busy} aria-label="Close" onClick={()=>editor.current?.close()}>×</button>
         <Photo item={draft}/>
+        <p className="feedback">{stats.has(draft.id)?'Wear count · '+stats.get(draft.id)!.count+' · Last worn '+stats.get(draft.id)!.last:'No wears logged yet'}</p>
         <div className="tools">
           {draft.cutout&&<button type="button" onClick={()=>setDraft({...draft,original:!draft.original})}>{draft.original?'Show cutout':'Show original'}</button>}
           {draft.cutout&&!draft.original&&<button type="button" onClick={()=>setCleaning(true)}>Clean edges</button>}
