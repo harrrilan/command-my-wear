@@ -1,0 +1,35 @@
+# Features and flows
+
+Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing three fixture looks, bookmarking, choosing and undoing an outfit, searching nine garments by name or color, filtering by category and opening related looks. State resets on reload. Remaining flows below are planned.
+
+## M1 · Add and find clothes
+
+- On either device, add one photo or select many. Support continuous camera capture where available, a file picker everywhere and drag-and-drop on desktop. Show a thumbnail immediately and allow the next capture.
+- Save with a photo alone. Suggest category and color. Show one compact row per photo in review, with an expand action for brand, tagged size, fit, fabric, season, notes and purchase details. Derive wear count and last worn from history.
+- Begin with tops, bottoms, one-pieces, outerwear, shoes, accessories and unsorted. Allow manual correction, multi-select edits, undo and per-photo retry. A suspected duplicate offers compare, keep both or discard the new copy.
+- Save all ready items together. Keep failures visible and preserve the originals. Unsorted pieces stay searchable and can be classified later.
+- Wardrobe supports search, category and color filters, availability, edit, archive and delete. Add a label photo optionally for size and care details later. A white shirt needs enough contrast to inspect its edges.
+
+## M2 · Discover style and dress today
+
+**First visit.** Start with recent outfit photos, a short swipe session, both or neither. For photos, suggest editable observations such as “wide trousers” and “short jacket.” Ask which aspects to keep. A photo can express taste without adding any garments to inventory.
+
+**Style session.** Show six varied looks by default, one at a time. Swipe right for “Like”, left for “Pass”, or use labeled buttons. Offer undo, skip and optional reasons such as fit or color. Show a short editable summary. Sample looks carry an Inspiration label and never count as owned items.
+
+**Today.** Show weather if available, an optional occasion and up to three distinct outfits. Aim for a familiar favorite, a variation and a slightly bolder option. Show one sentence explaining the top choice. Swipe horizontally to browse, or use arrows and keys. Browsing sends no taste signal. Keep the same choices on refresh unless availability changes or the user requests a new set.
+
+**Adjust and wear.** Tap a garment to swap it, lock a favorite or build around an item from Wardrobe. Preserve locks and state why a combination cannot work. “Save” bookmarks a look. “Wear this” records the final pieces for the selected day. Allow undo and a second intentional outfit on the same day. Show history in Outfits. Mark items clean, in laundry or unavailable independently of wear.
+
+**When there is too little data.** Show fewer valid looks and say what would help, for example “Add shoes to finish this look.” Allow a partial preview. Offer manual weather and occasion controls. Never assume office attendance or location.
+
+## M3 · Trips
+
+Enter dates, destination, activities, baggage preference, laundry opportunities and pinned items. Plan travel days as well as destination days. Show outfits by day alongside a deduplicated packing list with pictures, quantities and packed state. Separate worn-in-transit items from bag contents. Allow outfit swaps and preserve checks for unchanged pieces.
+
+Use configurable rewear rules by category and laundry completion time. Count socks and underwear manually if unscanned. Flag missing pieces, uncertain weather and impossible constraints. Optimize for activity coverage first, then fewer items. Show the trade-off when a pinned item increases the load. Keep a saved plan usable without live weather.
+
+## M4 · Fit and shopping
+
+Store optional body measurements separately from tagged sizes and measured garments. Record units, measurement method, preferred fit and favorite reference pieces. Accept a size-chart screenshot or pasted details. Compare like measurements, distinguish flat width from circumference and show where evidence is missing.
+
+For a proposed purchase, show similar owned items, compatible outfits, what gap it fills and a size suggestion only when justified. Keep wishlist items outside owned inventory. Allow “skip this purchase” as an outcome. Later candidates include cost per wear, underused pieces, care label reading and inspiration matching.

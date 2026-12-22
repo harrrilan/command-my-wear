@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command My Wear — Three looks</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 4vw 2em;max-width:1540px;background:#f7f5ef;color:#22251f;font:15px/1.45 system-ui}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid;padding:18px 0}
+.brand,h1,h2,em{font-family:"Times New Roman",Times,serif;font-weight:400}
+.brand{font-size:clamp(28px,3vw,48px);letter-spacing:-.065em;line-height:1}
+.line{margin:clamp(22px,3vw,50px) 0 24px;align-items:baseline}
+h1{font-size:clamp(48px,6.6vw,108px);line-height:.94;letter-spacing:-.063em;margin:0}
+em{font-size:23px;color:#374c3d}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6vw}
+figure{margin:0;min-width:0}
+figure svg{display:block;width:100%;height:clamp(300px,33vw,510px);background:#e9e5db}
+figure:nth-child(2) svg{background:#374c3d}
+figure:nth-child(3) svg{background:#e5e3da}
+h2{font-size:clamp(27px,2.7vw,46px);letter-spacing:-.045em;margin:14px 0 3px;line-height:1.1}
+p{margin:0;color:#60635b;font-size:14px}
+footer{margin-top:28px;border-top:1px solid #b7b6aa;padding-top:12px;color:#60635b;font-size:13px}
+nav{display:none}
+button{background:none;color:inherit;border:1px solid #60635b;border-radius:50%;width:46px;height:46px;font:23px Georgia}
+@media(max-width:759px){
+body{padding:0 5vw 16px}header{font-size:13px}header div:last-child{max-width:90px;text-align:right}.line{display:block;margin:28px 0 16px}em{display:block;margin-top:10px;font-size:20px}
+main{grid-template-columns:repeat(3,94%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+figure{scroll-snap-align:start}figure svg{height:clamp(280px,45svh,480px)}
+nav{display:flex;gap:8px;align-items:center;white-space:nowrap}footer{margin-top:18px}
+}
+</style>
+<header><div class="brand">Command My Wear</div><div>Tuesday, 22 December</div></header>
+<div class="line"><h1>Today’s rotation</h1><em>Three ways to wear wide trousers</em></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="fold"><stop stop-opacity=".16"/><stop offset=".25" stop-color="white" stop-opacity=".08"/><stop offset=".55" stop-opacity=".04"/><stop offset=".86" stop-color="white" stop-opacity=".1"/><stop offset="1" stop-opacity=".19"/></linearGradient>
+<path id="leg" d="M105 174H215L220 212 237 365 167 367 160 241 151 367 83 365 101 210Z"/>
+<g id="trouser"><use href="#leg" fill="currentColor"/><use href="#leg" fill="url(#fold)"/>
+<path fill="none" stroke="#111" opacity=".35" d="M102 198H218M159 198V230Q170 231 170 201M123 199L100 224M197 199L219 224M135 200L117 365M186 200L201 365M84 358L151 360M167 360L236 358"/></g>
+<path id="body" d="M134 25Q160 36 186 25L238 41 276 107 222 135 218 116 223 193Q160 201 97 193L102 116 98 135 44 107 82 41Z"/>
+<g id="tee"><use href="#body" fill="currentColor"/><use href="#body" fill="url(#fold)"/>
+<path fill="none" stroke="#111" opacity=".19" d="M83 42L102 116M238 42L218 116M99 187Q160 194 221 187M49 101L99 127M271 101L221 127M130 26Q160 77 190 26"/>
+<path fill="#111" opacity=".24" d="M134 25Q160 36 186 25Q160 67 134 25"/></g>
+<g id="shoe"><path fill="currentColor" d="M0 0Q9 9 20 1L31 -6L62 9Q85 11 85 22H0Z"/><path stroke="#ece8dc" stroke-width="6" d="M0 21Q48 24 85 21"/><path stroke="#c3bfae" stroke-width="2" d="M34 0L28 7M41 3L35 10M48 6L42 13"/></g>
+<g id="pair"><use href="#shoe" transform="translate(144 388) scale(-1 1)"/><use href="#shoe" x="176" y="388"/></g>
+</defs></svg>
+<main aria-label="Sample outfits">
+<figure><svg viewBox="0 0 320 440" role="img" aria-label="Ivory tee, wide olive chinos and black sneakers">
+<use href="#trouser" color="#62644b"/><use href="#tee" color="#fffcf2"/>
+<path d="M171 84H207V114L189 120 171 114Z" fill="none" stroke="#d3cfc2"/>
+<use href="#pair" color="#252624"/></svg>
+<figcaption><h2>Off duty</h2><p>Boxy tee, olive chinos, black sneakers</p></figcaption></figure>
+<figure><svg viewBox="0 0 320 440" role="img" aria-label="Blue striped camp shirt, ecru trousers and brown sneakers">
+<defs><pattern id="pin" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#b4c9d5"/><path stroke="white" stroke-width="2" d="M2 0V6"/></pattern></defs>
+<use href="#trouser" color="#efe9da"/><use href="#body" fill="url(#pin)"/><use href="#body" fill="url(#fold)"/>
+<path d="M134 25L160 72 186 25 178 19H142Z" fill="#738f9e"/>
+<path d="M142 19L160 72 133 50 119 59 127 28ZM178 19L160 72 187 50 201 59 193 28Z" fill="#d6e2e8" stroke="#8ca4b0"/>
+<path d="M160 72V196" stroke="#d9e6eb" stroke-width="8"/><path d="M160 78V196" stroke="#57727f" stroke-width="4" stroke-dasharray="3 21"/>
+<use href="#pair" color="#693e2b"/></svg>
+<figcaption><h2>Open collar</h2><p>Striped shirt, ecru twill, tobacco suede</p></figcaption></figure>
+<figure><svg viewBox="0 0 320 440" role="img" aria-label="Navy jacket over a white shirt, washed jeans and white sneakers">
+<use href="#trouser" color="#65798b"/><path fill="#fdf9ef" d="M130 25Q160 36 190 25L215 196H105Z"/>
+<path id="jacket" d="M131 18L80 40 44 202 85 210 102 118 96 188 151 190 143 56ZM189 18L240 40 276 202 235 210 218 118 224 188 169 190 177 56Z" fill="#252e39"/>
+<use href="#jacket" fill="url(#fold)" style="opacity:.25"/>
+<path d="M131 18L116 53 138 46 124 65 148 98 143 50ZM189 18L204 53 182 46 196 65 172 98 177 50Z" fill="#404957"/>
+<path fill="none" stroke="#697079" d="M105 130H139V166H105ZM181 130H215V166H181ZM49 188L87 195M271 188L233 195M144 62L151 190M176 62L169 190"/>
+<use href="#pair" color="#fffdf4"/></svg>
+<figcaption><h2>After hours</h2><p>Navy jacket, washed denim, white sneakers</p></figcaption></figure>
+</main>
+<footer>Lookbook study · Sample garments<nav aria-label="Browse looks"><button aria-label="Previous look">←</button><button aria-label="Next look">→</button></nav></footer>
+<script>
+const rail=document.querySelector('main')
+document.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>{
+  const step=rail.children[1].offsetLeft-rail.children[0].offsetLeft
+  rail.scrollLeft=((Math.round(rail.scrollLeft/step)+(i?1:2))%3)*step
+})
+</script>
+</html>

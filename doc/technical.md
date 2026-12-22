@@ -1,0 +1,48 @@
+# Technical plan
+
+**Supabase target for M1.4** — owner-supplied project URL stored in the ignored .env.local under VITE_SUPABASE_URL. Connection, schema, authentication and storage policies remain unverified.
+
+## Stack · React, TypeScript and Vite implemented for M1.1
+
+The prototype uses in-memory state, local SVGs and CSS. Touch handlers switch the active look. Storage, photo processing and sync below remain planned.
+
+- React, TypeScript and Vite for one responsive web app. Begin with IndexedDB for local photo drafts. Browser storage alone cannot sync devices and can be cleared.
+- Run image scripts in the browser. Use Canvas for resize, crop, transparency and dominant color. Try a simple edge-connected background mask on plain surfaces. For difficult edges, benchmark a locally cached segmentation model in a worker. Check licensing, model download size, memory and speed on a phone before selection. Offer manual crop and original fallback. Category can start as one tap.
+- Use [Supabase Auth](https://supabase.com/docs/guides/auth), Postgres and [private Storage](https://supabase.com/docs/guides/storage/buckets/fundamentals) when testing sync. Restrict signup to the owner. Apply [row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security) to exposed rows and owner-scoped policies to storage objects. Verify denial from another account as well as anonymous requests. Use only the publishable key in the client.
+- Estimate storage before syncing originals. For example, 200 items at 4 MB per original and 0.5 MB per derivative total about 900 MB before extra photos. Measure representative files and check current quotas. Use thumbnails for browsing. Keep original backup an explicit choice.
+
+**Default budget: zero paid AI calls.** Scripts, local inference and outfit rules should handle ordinary use. Never silently fall back to an API. A future optional cloud request needs an explicit opt-in and cost limit. Hosting, storage and network costs are separate.
+
+## From camera to closet
+
+1. Show a local preview. Recommend diffuse daylight and a plain contrasting surface. Use a darker background for white garments. Check for blur or clipped edges without blocking save.
+2. Normalize orientation, remove location metadata from working copies and create a smaller preview. Keep the original private. Record a stable capture ID so retried uploads cannot duplicate the item.
+3. Segment the garment with a foreground mask. Keep the original pixels inside the mask, crop with padding, center and export a transparent derivative. Only rotate or adjust exposure when reliable. Let the user compare with the original, fix a crop or revert. Inspect holes, thin straps, white edges and dark prints.
+4. Suggest category and color from the garment region. Prefer local processing when quality and device performance allow. If the owner opts in, send a minimized garment crop to a vision service for uncertain tags. Leave brand and size unknown without evidence. Keep manual corrections on every retry.
+5. Render on warm paper or a contrasting neutral surface. Compose outfits with the actual cutouts. Image generation is optional for separate inspiration imagery. Never replace an inventory image with a synthesized garment.
+
+Prototype masking on representative real garments before selecting a model. Compare edge quality, latency, memory and per-item cost on both device classes. This chat's image tools do not automatically run inside the app. Any remote editing or recognition needs its own integration, credentials, budget and consent.
+
+## Storage and trust
+
+Use an authenticated web client, owner-scoped database, private image storage and resumable processing jobs. Phone captures should appear in desktop review under the same account. Separate local preview, uploaded, processing, ready and failed states. Indicate unsynced work. Retry only failed stages. Use version checks to avoid silently overwriting edits from a second device.
+
+Keep service keys server-side. Restrict image access to the owner, use short-lived reads and keep raw photos, measurements and coordinates out of logs. Explain storage sync separately from external AI processing. Default external AI off, offer manual alternatives and set a spending limit before enabling paid jobs. For personal outfit photos, offer face cropping and deletion after review. Allow export, deletion of originals and derivatives, and reset of learned preferences. Document backup retention before real data is used.
+
+## Minimum records
+
+| Record | Essential relationships |
+| --- | --- |
+| Item | Owner, ID, photo, optional category and color, availability, optional details |
+| Asset and job | Item or reference, original, mask, preview, state, retry ID, processing version |
+| Outfit | Ordered item IDs, context, saved state, optional locked pieces |
+| Wear event | Date, final item IDs, unique confirmation ID, undo state |
+| Preference | Source, attribute, feedback, time, explicit override |
+| Trip | Dates, activities, constraints, day outfits, packing state by item |
+| Fit reference | Body or garment, measurement, unit, method, date |
+
+## Recommendation rules
+
+Filter for owned, available, suitable pieces first. Form a top and bottom or one-piece plus shoes, then optional layers and accessories. Respect locks. Rank by stated taste, fit balance, weather, occasion and recent wear. Prefer distinct silhouettes or main garments among the top three. A small rule-based baseline should work without cloud AI.
+
+Give explicit preferences priority over inferred ones. Repeated choices can update a preference gradually. Treat a pass as weak evidence and a weather-related swap as contextual. Ignore mere navigation. Explain choices using known item facts. For trips, apply availability across days and recompute after swaps. Test against the [evaluation cases](evaluation.md).

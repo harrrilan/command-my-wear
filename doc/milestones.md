@@ -1,0 +1,36 @@
+# Production status
+
+**M1.1 complete · M1.2 next · Local prototype · No deployment**
+
+Local Git initialized on main with origin git@github.com:harrrilan/command-my-wear.git. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. All choices reset on reload.
+
+| Stage | State | Exit evidence required |
+| --- | --- | --- |
+| M0 · Product definition | Complete | Linked vision, UI direction, flows, technical proposal, prompt and evaluation plan |
+| M1 · Wardrobe | In progress | Capture, review, save, edit and retrieve a private batch across devices. Pass W1–W3 and P1 |
+| M2 · Daily stylist | Planned | Complete style discovery, choose, swap and log a look. Pass S1–S3 |
+| M3 · Travel | Planned | Plan and revise a trip with a usable packing list. Pass T1 |
+| M4 · Fit and shopping | Planned | Compare fit and wardrobe value with uncertainty. Pass F1 |
+
+**First usable release target** — M1 and M2 together. Travel is the next major release.
+
+## M1 delivery plan
+
+| Step | State | Ready when |
+| --- | --- | --- |
+| M1.1 · Interactive prototype | Complete | Browse sample clothes in Wardrobe and switch between three sample looks in Today on desktop and phone. Check arrows, keyboard and swipe. |
+| M1.2 · Local capture | Next | Add one sample photo, correct its category and color, reload and edit the saved item. A photo alone is enough. |
+| M1.3 · Batch processing | Planned | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
+| M1.4 · Private sync | Planned | Sign in, capture on a phone and review on desktop. Confirm isolation and deletion using test images before importing personal clothes. Run [W1–W3 and P1](evaluation.md). |
+
+Next, implement photo-only capture with IndexedDB persistence and an editable item detail view. Verify a reload with a sample photo. The looks are fixtures until M2. Choose a host before cross-device testing.
+
+## Change log
+
+- M1.1 handoff · Added mandatory commit, push and remote verification for completed work. M1.2 introduces real photo input. Keep sample images separate from personal uploads.
+
+- M1.1 complete · Two subagents contributed garment illustrations and browser tests. Fixed a missing favicon and incorrect shirt pattern. Production build and [prototype checks](evaluation.md) passed in Chrome at 390, 768 and 1440px. Swipe was simulated. Physical devices and other browsers remain untested. No personal data, AI service or Supabase connection used.
+
+- Planning update · Recorded the owner-supplied Supabase target and split M1 into four testable steps. No connection or app tests run.
+- M0 revision · Retained palette, redesigned the type and three-look layout, added coding and UI guidance and proposed script-first processing. Inspected desktop and tablet Chrome previews plus a 390px frame. Touch gestures and physical devices remain untested. No cloud resources provisioned.
+- M0 · Established planning documents and identity study. Verification covers document structure and local links only. No product scenarios run.

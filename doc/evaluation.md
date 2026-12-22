@@ -1,0 +1,27 @@
+# Evaluation scenarios
+
+## M1.1 prototype · passed
+
+[Browser suite](../scripts/check.mjs) checks Today and Wardrobe at 390, 768 and 1440px, arrows, keyboard, simulated phone swipe, image loading, filtering, search, item detail, related looks, saving, removing, choosing and undo. It checks overflow and console errors. See [run instructions](README.md).
+
+## Product acceptance cases
+
+All cases below are pending. Use synthetic or approved fixtures. For each run record build, device, input, expected and observed behavior, result and evidence in [milestones](milestones.md). Keep private images out of test artifacts.
+
+| ID | Exercise | Pass condition |
+| --- | --- | --- |
+| W1 | Capture ten pieces including a white tee, dark print, thin strap and duplicate. Interrupt one upload. | No lost originals. Retry creates one item. Duplicate can be kept. Compare cutout with original and record edge or print errors. |
+| W2 | Save a photo without tags. Bulk-edit a batch, then retry recognition. Reload on desktop after phone upload. | Photo alone saves. All manual edits persist across devices. Failed jobs remain recoverable. |
+| W3 | Browse 200 fixtures at 390, 768 and 1440px. Filter, inspect, archive and undo with keyboard and touch. | Counts match fixtures. No clipped controls or gesture-only actions. |
+| P1 | Disable cloud AI. Attempt to read a private image while signed out and from a different account. Delete the item. | No external AI calls. Unauthorized read fails. Original and derivative cease to be accessible. |
+| S1 | Like relaxed looks, undo one, pass another and browse Today repeatedly. | Profile reflects only intentional feedback. Reset removes learned taste. Reference garments never enter inventory. |
+| S2 | Provide enough distinct outfits, one unavailable shirt and a locked jacket. Swap shoes and double-click Wear this. | Three valid looks, lock preserved, unavailable shirt excluded, one wear event for the final selection. Undo restores counts. |
+| S3 | Disable weather and leave only one valid look. | Show one look with manual context. No invented weather, garments or filler duplicates. |
+| T1 | Plan seven days with laundry after day four, a pinned jacket and a dinner. Check two pieces, then swap a day’s shoes. | Dinner covered or gap flagged. No early reuse of laundry. Jacket counted once. Unchanged checks survive. |
+| F1 | Compare a favorite 52 cm flat chest width with a 106 cm garment circumference, then remove the chart label. | Explain the 2 cm circumference difference if methods match. With ambiguous units or method, withhold the size verdict. |
+
+## Evaluate changes to the stylist or prompt
+
+Run the same cases against the previous and proposed versions with identical inputs. For subjective changes, shuffle the order and ask which look the owner would wear. Record invalid suggestions, first-three choices, corrections, timing and cost. Reject any privacy or availability regression. Report sample size and uncertainty. A single good example cannot establish improvement.
+
+For the master prompt, try a feature change, a docs-only change and a failed test in a disposable copy. Check that the right documents change, failures stay visible and status never advances on missing evidence. Compare against the same tasks without the prompt.
