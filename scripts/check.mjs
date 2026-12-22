@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 
-async function swipeLeft(page) {
+async function swipe(page, style=false, right=false) {
   const session = await page.context().newCDPSession(page)
-  const look = page.locator('article[data-active="true"]')
+  const look = page.locator(style?'.styleCard':'article[data-active="true"]')
   await look.scrollIntoViewIfNeeded()
   const box = await look.boundingBox()
   const y = Math.min(box.y + box.height / 2, page.viewportSize().height - 40)
   for (let i = 0; i <= 10; i++) {
-    const x = box.x + box.width * (0.8 - 0.06 * i)
+    const x = box.x + box.width * (right ? 0.2 + 0.06 * i : 0.8 - 0.06 * i)
     await session.send('Input.dispatchTouchEvent', {
       type: i === 0 ? 'touchStart' : 'touchMove',
       touchPoints: [{ x, y }],
@@ -53,7 +53,7 @@ async function check(browser, width, height) {
   await button('Previous look').click()
   await active(0)
   if (width === 390) {
-    await swipeLeft(page)
+    await swipe(page)
     await active(1)
   }
   await button('Wardrobe').click()
@@ -119,10 +119,32 @@ async function check(browser, width, height) {
   await button('Save changes').click()
   await page.getByText('Changes saved in this browser.').waitFor()
   await button('Today').click()
+  await button('Style').click()
+  await page.locator('.styleCard img').first().waitFor(); await page.locator('.styleCard img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())))
+  await checkView('Style')
+  await button('Skip').click()
+  await page.getByText('0 liked · 0 passed').waitFor()
+  await button('Undo').click()
+  if(width===390) await swipe(page,true)
+  else await button('Pass').click()
+  await page.getByText('0 liked · 1 passed').waitFor()
+  await button('Undo').click()
+  if(width===390) await swipe(page,true,true)
+  else await button('Like').click()
+  await page.getByText('1 liked · 0 passed').waitFor()
+  await page.reload()
+  await page.getByText('1 liked · 0 passed').waitFor()
+  await button('Today').click()
+  await page.getByText('You liked this pairing').waitFor()
   await button('Save My tee').click()
   await button('Wear this').click()
   await page.reload()
   await button('Undo choice').waitFor()
+  await button('Style').click()
+  await button('Reset preferences').click()
+  await button('Confirm reset').click()
+  await page.reload()
+  await page.getByText('0 liked · 0 passed').waitFor()
   await button('Saved').click()
   await button('Unsave My tee').waitFor()
   assert.equal(await page.locator('article').count(),1)

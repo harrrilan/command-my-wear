@@ -13,6 +13,12 @@ The prototype uses in-memory state, local SVGs and CSS. Touch handlers switch th
 
 **Default budget: zero paid AI calls.** Scripts, local inference and outfit rules should handle ordinary use. Never silently fall back to an API. A future optional cloud request needs an explicit opt-in and cost limit. Hosting, storage and network costs are separate.
 
+## Style feedback
+
+The browser stores one vote per ordered top and bottom ID pair under styleVotes. Renaming a piece or rotating shoes preserves feedback. Only current candidate pairs contribute. The score starts with contrast and a daily variation. A like adds 5, a pass subtracts 3, and an unrated combination gains 0.4 per shared liked piece occurrence, capped at two per garment. Selection still rewards variety. A pass lowers priority and can still appear in a small wardrobe.
+
+Future scoring experiment (unvalidated) weights taste 30%, color 20%, proportions 20%, weather and occasion 15%, recent wear 10% and texture 5%. Collect fit and context first. Compare first-three acceptance with the current baseline before adopting these weights.
+
 ## From camera to closet
 
 1. Show a local preview. Recommend diffuse daylight and a plain contrasting surface. Use a darker background for white garments. Check for blur or clipped edges without blocking save.

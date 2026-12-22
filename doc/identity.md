@@ -32,6 +32,12 @@ M1.1 uses Today, Wardrobe and Saved only. Phones show one full look with swipe a
 
 Start with a single column below 760px, then adapt to content. Test at 390, 768 and 1440px and with zoom. All core tasks should work at every width. Keep keyboard focus visible, controls at least 44px tall, descriptive garment labels, reduced motion support and text equivalents for every gesture. Check normal text contrast at 4.5:1 or greater.
 
+## Style Discovery
+
+Pair one garment composition with the live preference list on desktop. Stack the controls and preferences below the image on narrow screens. Keep Like, Pass, Skip and Undo available as buttons. Reserve directional rating gestures for Style.
+
+Deferred photo improvements include neutral white balance, exposure normalization, perspective correction, alignment, subtle sharpening and optional display shadows. Preserve original colors, natural texture and an untouched source for comparison.
+
 ## Photography and voice
 
 Use a consistent inset around each item. Preserve proportions and show the whole garment. Lay tops above bottoms with shoes and accessories alongside, keeping prints visible. Use transparent cutouts on warm paper with a darker inspection surface for pale items.

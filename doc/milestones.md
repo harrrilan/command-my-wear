@@ -25,7 +25,15 @@ Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub del
 
 Use current photos as placeholders. Focus on personal outfit combinations and local bookmarks. Defer further image work and private sync.
 
+## Current sequence
+
+1. Style Discovery and local pairing preferences (first release complete).
+2. Improve matching and explanations, then add wear history and a calendar.
+3. Weather, private sync, then travel planning.
+4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
+
+- M2 Style Discovery · Implemented local pair feedback, undo, individual removal, reset and ranking. S1 core checks passed in Chrome at 390, 768 and 1440px including simulated phone swipes. Physical touch and long-term preference quality remain unverified. Next, improve scoring explanations and fit inputs.
 
 - M2 first pass · Local combinations, optional shoes, swap bottoms and persistent bookmarks and daily selection. Verified three personal combinations and a reversible swap. Build and browser suite passed. Next focus on style feedback and wear history.
 - M1.3 paused by owner · Six temporary local cutouts processed. Residual background and orientation issues remain. No further image refinement requested. Originals retained. Ten-image acceptance check pending.

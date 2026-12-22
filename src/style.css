@@ -103,3 +103,25 @@ dialog:has(.cleanup){width:min(650px,94vw,70svh)}
 .flat img.personalPhoto:nth-child(2){right:1%;width:46%;height:70%;bottom:4%}
 .look strong,.action em{overflow-wrap:anywhere}
 .look:has(.personalPhoto) strong{font-size:clamp(24px,2.3vw,38px)}
+.discovery{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6vw;max-width:1080px;margin:auto}
+.styleCard{touch-action:pan-y pinch-zoom}
+.styleCard .flat{height:clamp(280px,44vh,490px);aspect-ratio:auto}
+.counter{position:absolute;top:16px;left:20px;font:italic 22px var(--serif)}
+.styleCard h2{margin:16px 0;font-size:clamp(24px,2.1vw,34px);overflow-wrap:anywhere}
+.voteBar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.voteBar button{border:1px solid var(--rule);border-radius:5px;min-width:0;padding:12px}
+.voteBar button:hover{border-color:var(--moss)}
+.guide{display:flex;align-items:center;justify-content:space-between;color:var(--slate);font-size:14px}
+.discovery aside{border-top:1px solid var(--ink);padding-top:22px}
+.discovery aside p{line-height:1.55;color:var(--slate);max-width:46ch}
+.preference{display:flex;align-items:center;border-top:1px solid var(--rule);justify-content:space-between;padding:10px 0;overflow-wrap:anywhere}
+.preference em,.liked{display:block;color:var(--moss);font:italic 19px var(--serif);margin:0 0 4px}
+.liked{margin:8px 0}
+.preference button{min-width:44px;font-size:24px}
+.emptyStyle{padding:36px;background:#e9e5db}
+.emptyStyle .link{display:block;margin-top:12px}
+@media(max-width:759px){
+ nav{gap:clamp(12px,6vw,28px)}
+ .discovery{grid-template-columns:minmax(0,1fr)}
+ .styleCard .flat{height:min(42svh,88vw)}
+}

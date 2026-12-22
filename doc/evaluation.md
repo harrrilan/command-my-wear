@@ -8,6 +8,10 @@
 
 The same suite imports three valid PNG files and one unreadable file, verifies partial success, reloads, edits one item, reloads and searches by color, verifies image decoding, deletes with confirmation and reloads again. Each test uses disposable browser storage. Physical cameras and cloud sync are outside this check.
 
+## S1 · Style Discovery
+
+Run `npm run check` with Node 24 and the local development server. The ranking fixture checks six distinct pairs, promotion, demotion, deleted references and baseline restoration. Browser cases exercise a one-pair set, skip, undo, pass, like, reload, reset and retained bookmarks. Touch events are simulated at 390px. Real preference quality needs owner feedback.
+
 ## Interim checks
 
 The browser suite tests a personal pairing, bookmarking and daily choice across reloads. Optional `CUTOUT=1 npm run check` exercises a disposable local cutout with the model installed. Full M1.3 and M2 acceptance remains open.
