@@ -1,14 +1,14 @@
 # Production status
 
-**M1.1 complete · M1.2 complete · M1.3 next · Local prototype · No deployment**
+**M1.1 complete · M1.2 complete · M1.3 paused · M2 in progress · Local prototype · No deployment**
 
-Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. Sample outfit choices reset on reload. Personal pieces persist locally.
+Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. Bookmarks and the daily choice persist in this browser. Personal pieces persist locally.
 
 | Stage | State | Exit evidence required |
 | --- | --- | --- |
 | M0 · Product definition | Complete | Linked vision, UI direction, flows, technical proposal, prompt and evaluation plan |
 | M1 · Wardrobe | In progress | Capture, review, save, edit and retrieve a private batch across devices. Pass W1–W3 and P1 |
-| M2 · Daily stylist | Planned | Complete style discovery, choose, swap and log a look. Pass S1–S3 |
+| M2 · Daily stylist | In progress | Complete style discovery, choose, swap and log a look. Pass S1–S3 |
 | M3 · Travel | Planned | Plan and revise a trip with a usable packing list. Pass T1 |
 | M4 · Fit and shopping | Planned | Compare fit and wardrobe value with uncertainty. Pass F1 |
 
@@ -20,12 +20,17 @@ Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub del
 | --- | --- | --- |
 | M1.1 · Interactive prototype | Complete | Browse sample clothes in Wardrobe and switch between three sample looks in Today on desktop and phone. Check arrows, keyboard and swipe. |
 | M1.2 · Local capture | Complete | Add one sample photo, correct its category and color, reload and edit the saved item. A photo alone is enough. |
-| M1.3 · Batch processing | Next | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
+| M1.3 · Batch processing | Paused | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
 | M1.4 · Private sync | Planned | Sign in, capture on a phone and review on desktop. Confirm isolation and deletion using test images before importing personal clothes. Run [W1–W3 and P1](evaluation.md). |
 
-Next, evaluate local background masks and color extraction on a small set of representative pieces. Preserve originals. The looks are fixtures until M2. Choose a host before cross-device testing.
+Use current photos as placeholders. Focus on personal outfit combinations and local bookmarks. Defer further image work and private sync.
 
 ## Change log
+
+- M2 first pass · Local combinations, optional shoes, swap bottoms and persistent bookmarks and daily selection. Verified three personal combinations and a reversible swap. Build and browser suite passed. Next focus on style feedback and wear history.
+- M1.3 paused by owner · Six temporary local cutouts processed. Residual background and orientation issues remain. No further image refinement requested. Originals retained. Ten-image acceptance check pending.
+
+- M1.3 started · Test local cutouts against complex backgrounds and preserve manually edited fields.
 
 - M1.2 complete · [Trial guide](README.md). Build passed. Chrome at 390, 768 and 1440px saved three PNG fixtures alongside one corrupt file, retained photos and edits after reload and persisted confirmed deletion. Real phone photos and HEIC support unverified.
 - M1.2 started · Trial a few photos in browser storage, separate from fixtures. No cloud uploads.

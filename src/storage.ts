@@ -1,6 +1,10 @@
 export type Garment = {
   id: string
   photo: Blob
+  cutout?: Blob
+  original?: boolean
+  turns?: number
+  suggestion?: string
   name: string
   category: string
   color: string

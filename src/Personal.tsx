@@ -1,26 +1,30 @@
+import { Cleanup } from './Cleanup'
 import { useEffect, useRef, useState } from 'react'
 import { listGarments, saveGarment, deleteGarment, type Garment } from './storage'
 
 export const groups = ['Tops','Bottoms','Shoes','Outerwear','Accessories','One-pieces','Unsorted']
 
-function Photo({item}:{item:Garment}) {
+export function Photo({item}:{item:Garment}) {
   const image=useRef<HTMLImageElement>(null)
+  const source=(!item.original&&item.cutout)||item.photo
   useEffect(()=>{
-    const url=URL.createObjectURL(item.photo)
+    const url=URL.createObjectURL(source)
     image.current!.src=url
     return ()=>URL.revokeObjectURL(url)
-  },[item.photo])
-  return <img ref={image} className="personalPhoto" alt={item.name||'Clothing photo'} loading="lazy"/>
+  },[source])
+  return <img ref={image} style={{transform:'rotate('+(item.turns||0)*90+'deg)'}} className="personalPhoto" alt={item.name||'Clothing photo'} loading="lazy"/>
 }
 
-export function Personal({query,filter,reset}:{query:string,filter:string,reset:()=>void}) {
+export function Personal({query,filter,reset,onItems}:{onItems:(items:Garment[])=>void,query:string,filter:string,reset:()=>void}) {
   const picker=useRef<HTMLInputElement>(null)
   const editor=useRef<HTMLDialogElement>(null)
   const [items,setItems]=useState<Garment[]>([])
+  useEffect(()=>onItems(items),[items,onItems])
   const [busy,setBusy]=useState(true)
   const [message,setMessage]=useState('Opening your wardrobe…')
   const [draft,setDraft]=useState<Garment>()
   const [error,setError]=useState('')
+  const [cleaning,setCleaning]=useState(false)
   const [removing,setRemoving]=useState(false)
 
   useEffect(()=>{
@@ -58,6 +62,35 @@ export function Personal({query,filter,reset}:{query:string,filter:string,reset:
     setBusy(false)
   }
 
+  async function processBatch(batch:Garment[]){
+    setBusy(true)
+    let failed=0
+    let worker:Worker|undefined
+    try {
+      worker=new Worker(new URL('./cutout.worker.ts',import.meta.url),{type:'module'})
+      for(const [i,item] of batch.entries()){
+        setMessage('Cutting out '+(i+1)+' of '+batch.length+' locally…')
+        const result=await new Promise<{cutout:Blob,suggestion:string}|null>((resolve,reject)=>{
+          const timer=setTimeout(()=>reject(Error('Timed out')),90000)
+          worker!.onmessage=e=>{clearTimeout(timer);resolve(e.data)}
+          worker!.onerror=()=>{clearTimeout(timer);reject(Error('Worker failed'))}
+          worker!.postMessage(item.photo)
+        })
+        if(!result){failed++;continue}
+        const updated={...item,...result,original:false}
+        try {
+          await saveGarment(updated)
+          setItems(old=>old.map(row=>row.id===item.id?updated:row))
+        } catch {failed++}
+      }
+      setMessage(failed?failed+' failed. Originals kept. Check local model or storage and retry.':'Cutouts ready. Open any piece to compare or rotate.')
+    } catch {
+      setMessage('Processing interrupted. Originals kept. Retry remaining photos.')
+    } finally {
+      worker?.terminate()
+      setBusy(false)
+    }
+  }
   async function commit(){
     if(!draft||busy) return
     setBusy(true)
@@ -79,6 +112,7 @@ export function Personal({query,filter,reset}:{query:string,filter:string,reset:
   }
   const matches=items.filter(x=>(filter==='All'||filter===x.category)&&
     [x.name||'Untitled piece',x.category,x.color].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  const pending=matches.filter(item=>!item.cutout)
   return <>
     <section className="importer">
       <div><h2>My pieces{items.length?' ('+items.length+')':''}</h2>
@@ -88,7 +122,9 @@ export function Personal({query,filter,reset}:{query:string,filter:string,reset:
         e.target.value=''
         void add(files)
       }}/>
-      <button className="primary" disabled={busy} onClick={()=>picker.current?.click()}>Add photos</button>
+      <div className="tools">
+      {!!pending.length&&<button className="link" disabled={busy} onClick={()=>processBatch(pending)}>Create cutouts ({pending.length})</button>}
+      <button className="primary" disabled={busy} onClick={()=>picker.current?.click()}>Add photos</button></div>
     </section>
     <p className="feedback" role="status">{message}</p>
     {items.length>0&&<>
@@ -100,18 +136,27 @@ export function Personal({query,filter,reset}:{query:string,filter:string,reset:
         {[item.category,item.color].filter(Boolean).join(' · ')}
       </button>)}</div>
     </>}
-    <dialog ref={editor} aria-label="Edit piece" onClose={()=>setDraft(undefined)} onCancel={e=>{if(busy)e.preventDefault()}}>
-      {draft&&<form onSubmit={e=>{e.preventDefault();void commit()}}>
+    <dialog ref={editor} aria-label="Edit piece" onClose={()=>{setDraft(undefined);setCleaning(false)}} onCancel={e=>{if(busy)e.preventDefault()}}>
+      {cleaning&&draft?.cutout?<Cleanup source={draft.cutout} finish={blob=>{
+        if(blob)setDraft({...draft,cutout:blob,original:false})
+        setCleaning(false)
+      }}/>:draft&&<form onSubmit={e=>{e.preventDefault();void commit()}}>
         <button type="button" className="close" disabled={busy} aria-label="Close" onClick={()=>editor.current?.close()}>×</button>
         <Photo item={draft}/>
+        <div className="tools">
+          {draft.cutout&&<button type="button" onClick={()=>setDraft({...draft,original:!draft.original})}>{draft.original?'Show cutout':'Show original'}</button>}
+          {draft.cutout&&!draft.original&&<button type="button" onClick={()=>setCleaning(true)}>Clean edges</button>}
+          <button type="button" onClick={()=>setDraft({...draft,turns:((draft.turns||0)+1)%4})}>Rotate ↻</button>
+        </div>
         {removing?<p>Delete this piece and its photo from this browser?</p>:<>
           <label>Name<input placeholder="Untitled piece" value={draft.name} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>
           <label>Category<select value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}>{groups.map(g=><option key={g}>{g}</option>)}</select></label>
           <label>Color<input value={draft.color} onChange={e=>setDraft({...draft,color:e.target.value})}/></label>
+          {draft.suggestion&&draft.color!==draft.suggestion&&<button className="link" type="button" onClick={()=>setDraft({...draft,color:draft.suggestion!})}>Use suggested color · {draft.suggestion}</button>}
         </>}
         {error&&<p role="alert">{error}</p>}
         <div className="action"><button type="button" disabled={busy} onClick={()=>setRemoving(!removing)}>{removing?'Cancel':'Delete'}</button>
-        <button className="primary" disabled={busy}>{removing?'Confirm delete':'Save changes'}</button></div>
+      <button className="primary" disabled={busy}>{removing?'Confirm delete':'Save changes'}</button></div>
       </form>}
     </dialog>
   </>

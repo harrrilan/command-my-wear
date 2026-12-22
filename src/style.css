@@ -88,3 +88,18 @@ dialog label{display:block;font-size:14px;margin-top:14px}
 dialog input,select{display:block;width:100%;font:16px system-ui;min-height:44px;background:transparent;color:inherit}
 button:disabled{opacity:.55;cursor:wait}
 @media(max-width:600px){.importer .primary{width:100%}}
+.tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+dialog .tools{justify-content:space-between}
+dialog form img.personalPhoto{width:min(100%,32svh);height:auto;margin:auto}
+dialog:has(.cleanup){width:min(650px,94vw,70svh)}
+.surface{position:relative;cursor:crosshair;background:#dedbd3}
+.surface canvas{width:100%;display:block}
+.surface svg{position:absolute;inset:0;fill:#cf44194a;stroke:#b33212;stroke-width:3}
+.cleanup .action{margin-top:4px}
+.rotation{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;color:var(--slate)}
+.rotation span:first-child{margin-right:auto}
+.flat img.personalPhoto{object-fit:contain;filter:none}
+.flat img.personalPhoto:first-child{left:1%;width:59%;top:12%;height:56%}
+.flat img.personalPhoto:nth-child(2){right:1%;width:46%;height:70%;bottom:4%}
+.look strong,.action em{overflow-wrap:anywhere}
+.look:has(.personalPhoto) strong{font-size:clamp(24px,2.3vw,38px)}

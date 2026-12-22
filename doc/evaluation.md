@@ -8,6 +8,10 @@
 
 The same suite imports three valid PNG files and one unreadable file, verifies partial success, reloads, edits one item, reloads and searches by color, verifies image decoding, deletes with confirmation and reloads again. Each test uses disposable browser storage. Physical cameras and cloud sync are outside this check.
 
+## Interim checks
+
+The browser suite tests a personal pairing, bookmarking and daily choice across reloads. Optional `CUTOUT=1 npm run check` exercises a disposable local cutout with the model installed. Full M1.3 and M2 acceptance remains open.
+
 ## Product acceptance cases
 
 All cases below are pending. Use synthetic or approved fixtures. For each run record build, device, input, expected and observed behavior, result and evidence in [milestones](milestones.md). Keep private images out of test artifacts.

@@ -1,6 +1,6 @@
 # Features and flows
 
-Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing three fixture looks, bookmarking, choosing and undoing an outfit, searching nine garments by name or color, filtering by category and opening related looks. State resets on reload. M1.2 adds single or multiple photo import, local persistence, optional name, category and color, editing, search and confirmed deletion. Personal pieces and sample pieces are separate. Remaining flows below are planned.
+Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing three fixture looks, bookmarking, choosing and undoing an outfit, searching nine garments by name or color, filtering by category and opening related looks. State resets on reload. M1.2 adds single or multiple photo import, local persistence, optional name, category and color, editing, search and confirmed deletion. Personal pieces and sample pieces are separate. The earlier M1.1 reset behavior is superseded by local bookmarks and daily selection. Today now ranks up to three combinations by color contrast and variety. Obvious trouser names in Unsorted can participate without changing inventory. Shoes are optional for previews. Swap bottoms cycles alternatives when a top appears once. Unbookmarked swaps reset on reload. The other flows below remain targets.
 
 ## M1 · Add and find clothes
 

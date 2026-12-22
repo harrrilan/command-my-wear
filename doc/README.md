@@ -13,7 +13,9 @@ Run `npm ci` and `npm run dev` from the project root. Open the local URL printed
 3. Choose **Add photos**, select the files together and open them. Wait for the saved count. Each photo becomes a separate piece immediately.
 4. Click a piece under **My pieces**, optionally edit name, category and color, then **Save changes**. Reload to check. To remove one, choose **Delete** and **Confirm delete**.
 
-Keep originals outside the project folder. Photos stay in this browser profile at this exact origin. Clearing site data can erase them. Sample outfits still use illustrations. Background removal and sync are future steps.
+Keep originals outside the project folder. Photos stay in this browser profile at this exact origin. Clearing site data can erase them. Today pairs your tops and bottoms. Shoes are optional for previews. Use Swap bottoms where available and bookmark a combination to keep it.
+
+Optional experimental cutouts are paused. To reproduce the local setup, review the [BRIA RMBG 1.4 model terms](https://huggingface.co/briaai/RMBG-1.4) for non-commercial use and run `npm run model` before starting Vite. The 44 MB weights are excluded from Git. Keep builds with these weights local. Normal wardrobe and outfit features work without the model.
 
 ## Project documents
 
