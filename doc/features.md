@@ -18,6 +18,8 @@ Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing t
 
 **Future style session.** Show six varied looks by default, one at a time. Swipe right for “Like”, left for “Pass”, or use labeled buttons. Offer undo, skip and optional reasons such as fit or color. Show a short editable summary. Sample looks carry an Inspiration label and never count as owned items.
 
+**Weather dashboard, implemented.** Today combines forecast and daily outfits. Choose a city or enter feels-like temperature in Celsius and expected rain or snow. No GPS permission required. Forecast errors offer retry, city change or manual entry. Weather adjusts ranking and clothing advice. Sample looks remain separate.
+
 **Today.** Show weather if available, an optional occasion and up to three distinct outfits. Aim for a familiar favorite, a variation and a slightly bolder option. Show one sentence explaining the top choice. Swipe horizontally to browse, or use arrows and keys. Browsing sends no taste signal. Keep the same choices on refresh unless availability changes or the user requests a new set.
 
 **Wear history, implemented.** Personal looks in Today and Saved set the primary entry for the local day. Undo choice removes it. Calendar accepts additional distinct outfits and backdated entries, including individual pieces. Duplicate sets on one date are rejected. Samples stay outside personal history. A missing piece is marked unavailable after deletion. Only the most recent removal can be undone before another history change or reload.

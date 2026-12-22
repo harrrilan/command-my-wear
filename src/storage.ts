@@ -8,6 +8,7 @@ export type Garment = {
   name: string
   category: string
   fit?: string
+  warmth?: string
   color: string
   created: number
 }

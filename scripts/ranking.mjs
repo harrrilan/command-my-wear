@@ -36,3 +36,13 @@ assert.notEqual(pairKey(combinations(options,{},3,recent)[0]),baseline[0])
 assert.equal(wearStats(wears,'2026-01-05').recent.size,0)
 assert.equal(wearStats(wears.slice(1),'2026-01-01').recent.size,0)
 assert.equal(wearStats([],'2026-01-01').stats.size,0)
+
+import {weatherMatch} from '../src/looks.ts'
+const cold={feels:4,wet:false},hot={feels:27,wet:false}
+const weatherOptions=candidates([{...tops[0],name:'Pocket tee'},{...tops[1],name:'Sweater'},bottoms[0]],1)
+assert.equal(combinations(weatherOptions,{},3,new Map(),cold)[0][0].id,'b')
+assert.equal(combinations(weatherOptions,{},3,new Map(),hot)[0][0].id,'a')
+assert.equal(weatherMatch([{name:'Sweater',warmth:'Light'}],hot).points,3)
+assert.equal(weatherMatch([{name:'Canvas shoes'}],{...hot,wet:true}).points,-2)
+assert.equal(weatherMatch([{name:'Unknown'}],hot).points,0)
+assert.equal(weatherMatch([{name:'Sweater'}]).points,0)

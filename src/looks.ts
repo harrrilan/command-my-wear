@@ -72,12 +72,12 @@ export function preferences(options:Options,votes:Votes){
   }
 }
 
-export function combinations(options:Options,votes:Votes={},limit=3,recent=new Map<string,number>()){
+export function combinations(options:Options,votes:Votes={},limit=3,recent=new Map<string,number>(),conditions?:Conditions){
   const assess=preferences(options,votes)
   const pool=options.map(({pieces,variation})=>{
     const {points,passed}=assess(pieces)
     const penalty=pieces.slice(0,2).reduce((sum,p)=>sum+(recent.get(p.id)||0),0)
-    return {pieces,passed,score:points+variation-penalty}
+    return {pieces,passed,score:points+variation-penalty+weatherMatch(pieces,conditions).points}
   })
   const picks:Garment[][]=[]
   const used=new Set<string>()
@@ -93,4 +93,27 @@ export function combinations(options:Options,votes:Votes={},limit=3,recent=new M
     pieces.forEach(p=>used.add(p.id))
   }
   return picks
+}
+
+export type Conditions={feels:number,wet:boolean}
+export function weatherMatch(parts:Garment[],conditions?:Conditions){
+  if(!conditions)return {points:0,text:''}
+  const cold=conditions.feels<16,hot=conditions.feels>=23
+  const top=parts[0]
+  const warmth=top.warmth||(/\b(sweater|sweatshirt|hoodie|turtleneck|knit|fleece)\b/i.test(top.name)?'Warm':
+    /\b(tee|t-shirt|tank|linen)\b/i.test(top.name)?'Light':'')
+  let points=0
+  const tips:string[]=[]
+  if((cold&&warmth==='Warm')||(hot&&warmth==='Light')){
+    points+=3
+    tips.push(cold?'A warmer top for the chill.':'A lighter top for the heat.')
+  }else if((hot&&warmth==='Warm')||(cold&&warmth==='Light')){
+    points-=3
+    tips.push(cold?'Add a warm layer over this top.':'This may feel warm outdoors.')
+  }
+  if(conditions.wet&&parts.some(p=>/\b(suede|sandals?|canvas)\b/i.test(p.name))){
+    points-=2
+    tips.push('Consider a wet-weather alternative.')
+  }
+  return {points,text:tips.join(' ')}
 }

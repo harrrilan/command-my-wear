@@ -29,9 +29,11 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 
 1. Style Discovery and local pairing preferences (first release complete).
 2. Local matching and explanation update complete. Wear history and calendar first release complete.
-3. Weather, private sync, then travel planning.
+3. Weather dashboard complete. Next, private sync, then travel planning.
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
+
+- M2 weather dashboard complete · Live city forecast, manual fallback and weather-adjusted outfits passed build, ranking and Chrome checks at phone, tablet and desktop widths. Physical phone untested. Next, private synchronization.
 
 - M2 wear history · Local calendar, primary and additional entries, removal and undo, piece stats and three-day rotation adjustment. Verified production build, date and ranking checks and Chrome at 390, 768 and 1440px. Physical devices, multiple concurrent tabs, laundry and outfit locks remain unverified or unimplemented. Next focus on weather with a manual fallback.
 

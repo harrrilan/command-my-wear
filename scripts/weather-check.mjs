@@ -1,0 +1,45 @@
+import { chromium } from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome'})
+try{
+  for(const width of [1280,390,768]){
+    const page=await browser.newPage({viewport:{width,height:950}})
+    page.setDefaultTimeout(5000)
+    async function capture(name){
+      await page.locator('.look img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      await page.screenshot({path:'test-results/'+name+'-'+width+'.png',fullPage:true})
+    }
+    await page.goto(process.env.BASE_URL||'http://127.0.0.1:5173')
+    await page.getByRole('button',{name:'Choose city'}).waitFor()
+    await capture('Setup')
+    const click=name=>page.getByRole('button',{name,exact:true}).click()
+    await click('Choose city')
+    await page.getByPlaceholder('Search by city').fill('Tokyo')
+    await click('Search')
+    await page.getByRole('button',{name:'Tokyo, Japan',exact:true}).first().click({timeout:15000})
+    await page.locator('.hourly').waitFor({timeout:15000})
+    await capture('Forecast')
+    assert.equal(await page.locator('.hourly>div').count(),6)
+    await click('Change weather')
+    await click('Set manually')
+    await page.getByRole('spinbutton').fill('27')
+    await page.getByRole('checkbox').check()
+    await click('Apply weather')
+    await page.getByText(/Bring a waterproof layer/).waitFor()
+    await capture('Manual')
+    await page.reload()
+    await page.getByText(/Bring a waterproof layer/).waitFor()
+    await click('Change weather')
+    await click('Clear weather')
+    await page.getByRole('button',{name:'Choose city'}).waitFor()
+    await page.route('https://api.open-meteo.com/**',r=>r.abort())
+    await click('Choose city')
+    await page.getByPlaceholder('Search by city').fill('Tokyo')
+    await click('Search')
+    await page.getByRole('button',{name:'Tokyo, Japan',exact:true}).first().click({timeout:15000})
+    await page.getByText('Forecast unavailable').waitFor()
+    await capture('Offline')
+    await page.close()
+  }
+}finally{await browser.close()}

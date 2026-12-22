@@ -1,3 +1,4 @@
+import {WeatherPanel} from './WeatherPanel'
 import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
@@ -6,7 +7,7 @@ import {LogOutfit} from './LogOutfit'
 import {dayNumber,localDate,loadHistory,wearStats,type Wear} from './wear'
 import type { Garment } from './storage'
 import { Style } from './Style'
-import { candidates, combinations, isBottom, preferences, type Votes } from './looks'
+import { candidates, combinations, isBottom, preferences, weatherMatch, type Conditions, type Votes } from './looks'
 import { Personal, groups, Photo } from './Personal'
 
 const clothes = {
@@ -50,6 +51,7 @@ function App(){
   const date=new Date(today+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
   const day=dayNumber(today)
   const calendar=page==='Calendar'
+  const [conditions,setConditions]=useState<Conditions>()
   const [events,setEvents]=useState(loadHistory)
   const [logging,setLogging]=useState('')
   const [sample,setSample]=useState('')
@@ -89,7 +91,7 @@ function App(){
   }
   const options=candidates(pieces,day)
   const assess=preferences(options,votes)
-  const picks=combinations(options,votes,3,recent)
+  const picks=combinations(options,votes,3,recent,conditions)
   const bottoms=pieces.filter(isBottom)
   for(const pick of picks){
     const alt=bottoms.find(x=>x.id===swaps[pick[0].id])
@@ -106,6 +108,11 @@ function App(){
   const resolve=(id:string)=>{
     const parts=id.split('/').map(k=>pieces.find(p=>p.id===k))
     return parts.length>=2&&parts.every(p=>p!==undefined)?personal(parts):examples.find(l=>l.id===id)
+  }
+  if(conditions){
+    const points=(id:string)=>conditions.feels<16?(id==='sample2'?2:id==='sample1'?1:0):
+      conditions.feels>=23?(id==='sample0'?2:id==='sample1'?1:0):0
+    examples.sort((a,b)=>points(b.id)-points(a.id))
   }
   const own=!demo&&picks.length>0
   const looks=page==='Saved'?saved.map(resolve).filter(l=>l!==undefined):own?picks.map(personal):examples
@@ -126,7 +133,7 @@ function App(){
   }
   useEffect(()=>{
     function key(e:KeyboardEvent){
-      if(calendar||style||wardrobe||!visible.length||modal.current?.open||e.altKey||e.ctrlKey||e.metaKey) return
+      if(document.querySelector('dialog[open]')||calendar||style||wardrobe||!visible.length||modal.current?.open||e.altKey||e.ctrlKey||e.metaKey) return
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
         e.preventDefault()
         advance(e.key==='ArrowRight'?1:-1)
@@ -141,8 +148,9 @@ function App(){
       <span className="date">{date}</span>
     </header>
     <main>
+      {page==='Today'&&<WeatherPanel onChange={setConditions}/>}
       <section className="intro">
-        <h1>{calendar?'Wear history':style?'Style discovery':wardrobe?'Wardrobe':page==='Saved'?'Saved looks':'Today’s rotation'}</h1>
+        <h1>{calendar?'Wear history':style?'Style discovery':wardrobe?'Wardrobe':page==='Saved'?'Saved looks':'Today’s outfits'}</h1>
         {wardrobe?<input type="search" placeholder="Search pieces or colors" aria-label="Search wardrobe" value={query} onChange={e=>setQuery(e.target.value)}/>:
           !calendar && !style && visible.length>1 && <div className="controls">
             <span aria-live="polite">{visible.indexOf(selected)+1} / {visible.length}</span>
@@ -174,6 +182,7 @@ function App(){
           save={look=>record({id:crypto.randomUUID(),date:logging,look})}/>}
       </>}
       {!calendar&&!style&&!wardrobe&&<>
+        {page==='Today'&&!pieces.length&&conditions&&<p className="demoNote">Sample looks · Add your own pieces in Wardrobe for personal matches.</p>}
         {page==='Today'&&pieces.length>0&&<div className="rotation">
           <span>{own?(picks[0].length===2?'Your pieces · Add shoes to complete these looks':'From your wardrobe'):'Sample looks'}</span>
           {picks.length?<button className="link" onClick={()=>{setDemo(!demo);setCurrent(0)}}>{own?'Show samples':'Use my pieces'}</button>:<span>Add a top and bottoms for personal looks.</span>}
@@ -195,6 +204,7 @@ function App(){
           {visible.map(i=>{
             const look=looks[i], active=i===selected, bookmarked=saved.includes(look.id)
             const why=page==='Today'&&own?assess(picks[i]):undefined
+            const tip=why?weatherMatch(picks[i],conditions).text:''
             return <article key={look.id} data-look={i} data-active={active}>
               <button className="look" aria-pressed={active} aria-label={'Select '+look.name} onClick={()=>setCurrent(i)}>
                 <span className="flat">{look.images}</span>
@@ -202,7 +212,7 @@ function App(){
                 <span className="description">{look.description}</span>
                 {why&&<span className="explanation">
                   {why.reason&&<span className="liked">{why.reason}</span>}
-                  {why.color||(!why.reason&&'Part of today’s rotation.')}
+                  {tip} {why.color||(!why.reason&&!tip&&'Part of today’s rotation.')}
                 </span>}
               </button>
               <button className="save" aria-label={(bookmarked?'Unsave ':'Save ')+look.name} aria-pressed={bookmarked}
@@ -231,7 +241,7 @@ function App(){
     <dialog ref={modal} aria-label="Piece details" onClick={e=>{if(e.target===e.currentTarget) modal.current?.close()}}>
       {detail&&<div><button className="close" aria-label="Close" onClick={()=>modal.current?.close()}>×</button><Piece id={detail}/>
         <strong>{clothes[detail][0]}</strong>{clothes[detail][2]} · {clothes[detail][1]}
-        {samples.map((l,i)=>l.pieces.includes(detail)&&<button key={i} className="link" onClick={()=>{modal.current?.close();setDemo(true);setPage('Today');setCurrent(i)}}>View {l.name} →</button>)}
+        {samples.map((l,i)=>l.pieces.includes(detail)&&<button key={i} className="link" onClick={()=>{modal.current?.close();setDemo(true);setPage('Today');setCurrent(examples.findIndex(x=>x.id==='sample'+i))}}>View {l.name} →</button>)}
       </div>}
     </dialog>
   </>

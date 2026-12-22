@@ -13,6 +13,12 @@ The prototype uses in-memory state, local SVGs and CSS. Touch handlers switch th
 
 **Default budget: zero paid AI calls.** Scripts, local inference and outfit rules should handle ordinary use. Never silently fall back to an API. A future optional cloud request needs an explicit opt-in and cost limit. Hosting, storage and network costs are separate.
 
+## Weather
+
+Open-Meteo geocoding and forecast requests run directly in the browser only after city input or selection. Persist a city or manual conditions in weatherSetting. Refresh live data every 30 minutes while Today is open. Manual mode supplies no fabricated hourly readings. A failed request drops the forecast adjustment.
+
+Below 16°C apparent temperature favor warm tops. At 23°C or above favor light tops. Add three points for matches and subtract three for the opposite. Use the owner's optional Warmth before keyword inference. At precipitation probability of 40% or more, current precipitation or manual wet mode, subtract two for suede, canvas or sandals named in a pairing. Advice can suggest additional layers that are not in inventory. Scoring and explanations remain local.
+
 ## Local wear history
 
 The wearLog array in localStorage uses local YYYY-MM-DD dates and slash-separated garment IDs. Primary entries have a stable daily ID. Additional outfits have independent IDs. Read earlier personal daily choices when no log exists. Sample selections stay in memory. Display current garment names and images without duplicating private photos. Wear counts include every logged outfit containing the piece.

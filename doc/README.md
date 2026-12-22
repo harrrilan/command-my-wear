@@ -6,6 +6,12 @@ A personal web app for choosing what to wear and what to pack from clothes you o
 
 Run `npm ci` and `npm run dev` from the project root. Open the local URL printed by Vite. Run `npm run build` to type-check and bundle. With the dev server on port 5173 and Chrome installed, run `npm run check` for the browser suite. Set BASE_URL for another address.
 
+## Weather on Today
+
+Choose a city on Today to see current conditions, local forecast time, high and low, wind, maximum precipitation probability and the next six hours. Click the city to change or clear it. Set manually works without a weather service and stays active until changed. Forecast times follow the selected city. The calendar follows your device.
+
+City search and city coordinates go to [Open-Meteo](https://open-meteo.com/). Photos and preferences stay local. Set an optional Warmth in Wardrobe for tops to override name-based estimates. Run `npm run weather` with Vite on 127.0.0.1:5173 for the live browser test using a sample city. Screenshots are in ignored test-results.
+
 ## Keep a wear history
 
 Choose **Wear this** on a personal look in Today or Saved. Switching replaces the primary choice for today. In [Calendar](http://127.0.0.1:5173/#calendar), pick today or a past date and use **Log outfit** to add an additional outfit from your own pieces. Remove a mistaken entry and use **Undo removal** to restore it. Open any personal piece in Wardrobe for its wear count and last worn date. History stays in this browser.

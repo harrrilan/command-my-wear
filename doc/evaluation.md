@@ -16,6 +16,10 @@ Run `npm run check` with Node 24 and the local development server. The ranking f
 
 Ranking fixtures cover unknown colors, explicit contrast, passed-pair fallback, shared pieces, two matching fit votes and reset. Browser checks exercise the Fit field across reloads and inspect the explanation text. These verify rule behavior. They do not establish an improvement in personal taste matching.
 
+## Weather dashboard
+
+Use npm run weather to check live Tokyo search, six hourly entries, manual wet weather, reload, clearing settings, simulated forecast failure and horizontal overflow at 390, 768 and 1280px. The main suite covers warmth editing and personal explanation. Ranking checks cover cold, hot, wet, unknown and manual overrides.
+
 ## Wear history
 
 Calendar checks cover exclusion of samples, multiple outfits on a single date, backdating, removal and undo, double-click prevention, reload and garment counts. Date tests cover the year boundary, same-day stability, ranking adjustment and penalty expiry. This covers the logging portion of S2 only.

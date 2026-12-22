@@ -152,6 +152,10 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
         {removing?<p>Delete this piece and its photo from this browser?</p>:<>
           <label>Name<input placeholder="Untitled piece" value={draft.name} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>
           <label>Category<select value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}>{groups.map(g=><option key={g}>{g}</option>)}</select></label>
+          {draft.category==='Tops'&&<label>Warmth<select value={draft.warmth||''} onChange={e=>setDraft({...draft,warmth:e.target.value})}>
+            <option value="">Estimate from name</option>
+            {['Light','Medium','Warm'].map(w=><option key={w}>{w}</option>)}
+          </select></label>}
           <label>Fit<select value={draft.fit||''} onChange={e=>setDraft({...draft,fit:e.target.value})}>
             <option value="">Unspecified</option>
             {['Slim','Regular','Relaxed','Oversized','Wide'].map(f=><option key={f}>{f}</option>)}
