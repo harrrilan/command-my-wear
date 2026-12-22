@@ -10,6 +10,10 @@ Run `npm ci` and `npm run dev` from the project root. Open the local URL printed
 
 Open [Style](http://127.0.0.1:5173/#style) in the same browser as your wardrobe. Rate up to six top and bottom pairings per set. Swipe right to like, left to pass or choose Skip. Undo works within a set. Remove individual ratings or confirm a reset under Your preferences. Visit Today to see the updated ranking. Swiping in Today only browses.
 
+## Why a pairing appears
+
+Today shows the relevant likes, passes and recognized color relationships. Under Wardrobe, open a personal piece and choose an optional Fit. After you like two distinct pairs with the same combination of top and bottom fits, similar unrated pairs get a small boost. No API keys or paid tokens are needed.
+
 ## Try three photos
 
 1. Use the same regular browser and address each time. For local development, open [Wardrobe](http://127.0.0.1:5173/#wardrobe) on the Mac running Vite. If using a phone camera, transfer photos to the Mac first.

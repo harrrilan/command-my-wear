@@ -12,6 +12,10 @@ The same suite imports three valid PNG files and one unreadable file, verifies p
 
 Run `npm run check` with Node 24 and the local development server. The ranking fixture checks six distinct pairs, promotion, demotion, deleted references and baseline restoration. Browser cases exercise a one-pair set, skip, undo, pass, like, reload, reset and retained bookmarks. Touch events are simulated at 390px. Real preference quality needs owner feedback.
 
+## Local scoring
+
+Ranking fixtures cover unknown colors, explicit contrast, passed-pair fallback, shared pieces, two matching fit votes and reset. Browser checks exercise the Fit field across reloads and inspect the explanation text. These verify rule behavior. They do not establish an improvement in personal taste matching.
+
 ## Interim checks
 
 The browser suite tests a personal pairing, bookmarking and daily choice across reloads. Optional `CUTOUT=1 npm run check` exercises a disposable local cutout with the model installed. Full M1.3 and M2 acceptance remains open.

@@ -151,6 +151,10 @@ export function Personal({query,filter,reset,onItems}:{onItems:(items:Garment[])
         {removing?<p>Delete this piece and its photo from this browser?</p>:<>
           <label>Name<input placeholder="Untitled piece" value={draft.name} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>
           <label>Category<select value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}>{groups.map(g=><option key={g}>{g}</option>)}</select></label>
+          <label>Fit<select value={draft.fit||''} onChange={e=>setDraft({...draft,fit:e.target.value})}>
+            <option value="">Unspecified</option>
+            {['Slim','Regular','Relaxed','Oversized','Wide'].map(f=><option key={f}>{f}</option>)}
+          </select></label>
           <label>Color<input value={draft.color} onChange={e=>setDraft({...draft,color:e.target.value})}/></label>
           {draft.suggestion&&draft.color!==draft.suggestion&&<button className="link" type="button" onClick={()=>setDraft({...draft,color:draft.suggestion!})}>Use suggested color · {draft.suggestion}</button>}
         </>}

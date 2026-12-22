@@ -125,3 +125,4 @@ dialog:has(.cleanup){width:min(650px,94vw,70svh)}
  .discovery{grid-template-columns:minmax(0,1fr)}
  .styleCard .flat{height:min(42svh,88vw)}
 }
+.explanation{display:block;color:var(--moss);font-size:14px;line-height:1.5;margin-top:10px;overflow-wrap:anywhere}

@@ -7,37 +7,88 @@ export function isBottom(x:Garment){
   return x.category==='Bottoms'||(x.category==='Unsorted'&&/\b(pants|jeans|trousers)\b/i.test(x.name))
 }
 
+function tone(color:string){
+  if(/\b(light|pale|pastel)\b/i.test(color))return 'light'
+  if(/\b(dark|deep)\b/i.test(color))return 'dark'
+  if(/\b(white|cream|ivory|ecru|pearl|beige)\b/i.test(color))return 'light'
+  if(/\b(navy|black|charcoal|espresso|midnight)\b/i.test(color))return 'dark'
+}
+
+function palette(top:Garment,bottom:Garment){
+  const a=tone(top.color),b=tone(bottom.color)
+  if(a&&b&&a!==b)return {points:2,text:'The '+top.color+' top contrasts with the '+bottom.color+' bottoms.'}
+  if(a&&a===b)return {points:1,text:'Both pieces keep the palette '+a+'.'}
+  return {points:0,text:''}
+}
+
 export function candidates(items:Garment[],day:number){
   const bottoms=items.filter(isBottom)
   const tops=items.filter(x=>x.category==='Tops'&&!/\b(jacket|coat)\b/i.test(x.name))
   const shoes=items.filter(x=>x.category==='Shoes')
   return tops.flatMap((top,i)=>bottoms.map((bottom,j)=>{
-    const light=(item:Garment)=>/white|cream|ivory|light|beige/i.test(item.color)
-    const contrast=!!(top.color&&bottom.color)&&light(top)!==light(bottom)
     const pieces=[top,bottom]
     if(shoes.length) pieces.push(shoes[(day+i+j)%shoes.length])
-    return {pieces,score:Number(contrast)*2+((day+i*3+j)%5)/5}
+    return {pieces,variation:((day+i*3+j)%5)/5}
   }))
 }
 
-export function combinations(options:ReturnType<typeof candidates>,votes:Votes={},limit=3){
+type Options=ReturnType<typeof candidates>
+function silhouette([top,bottom]:Garment[]){
+  return top.fit&&bottom.fit?top.fit+'/'+bottom.fit:''
+}
+
+// Keep the ranking factors and the words shown in Today together.
+export function preferences(options:Options,votes:Votes){
   const affinity=new Map<string,number>()
+  const fits=new Map<string,number>()
   for(const {pieces} of options){
-    const vote=votes[pairKey(pieces)]
-    if(vote===1) for(const item of pieces.slice(0,2)) affinity.set(item.id,(affinity.get(item.id)||0)+1)
+    if(votes[pairKey(pieces)]!==1)continue
+    for(const item of pieces.slice(0,2)) affinity.set(item.id,(affinity.get(item.id)||0)+1)
+    const fit=silhouette(pieces)
+    if(fit)fits.set(fit,(fits.get(fit)||0)+1)
   }
-  const pool=options.map(({pieces,score})=>{
+  return (pieces:Garment[])=>{
     const vote=votes[pairKey(pieces)]
-    const shared=pieces.slice(0,2).reduce((n,item)=>n+Math.min(2,affinity.get(item.id)||0),0)
-    return {pieces,score:score+(vote===1?5:vote===-1?-3:shared*.4)}
+    const color=palette(pieces[0],pieces[1])
+    const shared=pieces.slice(0,2).map(p=>Math.min(2,affinity.get(p.id)||0))
+    const familiar=(fits.get(silhouette(pieces))||0)>=2
+    let reason=''
+    let points=color.points
+    if(vote===1){
+      points+=5
+      reason='You liked this pairing'
+    }else if(vote===-1){
+      reason='You passed on this pairing'
+    }else{
+      points+=(shared[0]+shared[1])*.4
+      if(familiar){
+        points+=1
+        reason='You liked this combination of fits at least twice'
+      }else if(shared[0]||shared[1]){
+        reason=shared[0]&&shared[1]?'You liked both pieces in other looks':shared[0]?'You liked this top in another look':'You liked these bottoms in another look'
+      }
+    }
+    return {points,passed:vote===-1,reason,color:color.text}
+  }
+}
+
+export function combinations(options:Options,votes:Votes={},limit=3){
+  const assess=preferences(options,votes)
+  const pool=options.map(({pieces,variation})=>{
+    const {points,passed}=assess(pieces)
+    return {pieces,passed,score:points+variation}
   })
   const picks:Garment[][]=[]
   const used=new Set<string>()
   while(pool.length&&picks.length<limit){
     const rank=(x:typeof pool[number])=>x.score+x.pieces.reduce((n,p,i)=>n+(used.has(p.id)?0:i===0?6:i===1?3:1),0)
-    pool.sort((a,b)=>rank(b)-rank(a))
-    const {pieces}=pool.shift()!
-    picks.push(pieces)
+    let best=0
+    for(let i=1;i<pool.length;i++){
+      const a=pool[i],b=pool[best]
+      if(a.passed!==b.passed?!a.passed:rank(a)>rank(b))best=i
+    }
+    const [{pieces}]=pool.splice(best,1)
+    picks.push([...pieces])
     pieces.forEach(p=>used.add(p.id))
   }
   return picks

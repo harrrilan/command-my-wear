@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './style.css'
 import type { Garment } from './storage'
 import { Style } from './Style'
-import { candidates, combinations, isBottom, pairKey, type Votes } from './looks'
+import { candidates, combinations, isBottom, preferences, type Votes } from './looks'
 import { Personal, groups, Photo } from './Personal'
 
 const clothes = {
@@ -49,6 +49,7 @@ function App(){
     setCurrent(0)
   }
   const options=candidates(pieces,day)
+  const assess=preferences(options,votes)
   const picks=combinations(options,votes)
   const bottoms=pieces.filter(isBottom)
   for(const pick of picks){
@@ -141,12 +142,16 @@ function App(){
           }}>
           {visible.map(i=>{
             const look=looks[i], active=i===selected, bookmarked=saved.includes(look.id)
+            const why=page==='Today'&&own?assess(picks[i]):undefined
             return <article key={look.id} data-look={i} data-active={active}>
               <button className="look" aria-pressed={active} aria-label={'Select '+look.name} onClick={()=>setCurrent(i)}>
                 <span className="flat">{look.images}</span>
                 <strong>{look.name}</strong>
                 <span className="description">{look.description}</span>
-                {page==='Today'&&own&&votes[pairKey(picks[i])]===1&&<span className="liked">You liked this pairing</span>}
+                {why&&<span className="explanation">
+                  {why.reason&&<span className="liked">{why.reason}</span>}
+                  {why.color||(!why.reason&&'Part of today’s rotation.')}
+                </span>}
               </button>
               <button className="save" aria-label={(bookmarked?'Unsave ':'Save ')+look.name} aria-pressed={bookmarked}
                 onClick={()=>setSaved(bookmarked?saved.filter(x=>x!==look.id):[...saved,look.id])}>

@@ -14,7 +14,7 @@ Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing t
 
 **First visit.** Start with recent outfit photos, a short swipe session, both or neither. For photos, suggest editable observations such as “wide trousers” and “short jacket.” Ask which aspects to keep. A photo can express taste without adding any garments to inventory.
 
-**Style session, implemented.** Style presents up to six distinct owned top and bottom pairs, prioritizing unrated options. With no pairs, it links to Wardrobe. With one pair it ends after one card. Only explicit likes and passes change ranking. A new rating replaces the old one. Skip leaves existing preferences intact. Undo restores the previous state during a set. Forget removes a rating and restarts the set. The reset requires confirmation. Bookmarks and wear choices stay separate.
+**Style session, implemented.** Style presents up to six distinct owned top and bottom pairs, prioritizing unrated options. With no pairs, it links to Wardrobe. With one pair it ends after one card. Only intentional likes and passes train preferences. A pass moves a pair behind all unpassed pairs. Fit and color edits can also change ranking. A new rating replaces the old one. Skip leaves existing preferences intact. Undo restores the previous state during a set. Forget removes a rating and restarts the set. The reset requires confirmation. Bookmarks and wear choices stay separate.
 
 **Future style session.** Show six varied looks by default, one at a time. Swipe right for “Like”, left for “Pass”, or use labeled buttons. Offer undo, skip and optional reasons such as fit or color. Show a short editable summary. Sample looks carry an Inspiration label and never count as owned items.
 

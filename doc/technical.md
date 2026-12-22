@@ -15,7 +15,7 @@ The prototype uses in-memory state, local SVGs and CSS. Touch handlers switch th
 
 ## Style feedback
 
-The browser stores one vote per ordered top and bottom ID pair under styleVotes. Renaming a piece or rotating shoes preserves feedback. Only current candidate pairs contribute. The score starts with contrast and a daily variation. A like adds 5, a pass subtracts 3, and an unrated combination gains 0.4 per shared liked piece occurrence, capped at two per garment. Selection still rewards variety. A pass lowers priority and can still appear in a small wardrobe.
+The browser stores one vote per ordered top and bottom ID pair under styleVotes. Renaming a piece or rotating shoes preserves feedback. Only current candidate pairs contribute. Ranking and explanations run entirely in local TypeScript. There is no LLM call. The photo model is separate. Recognized light and dark labels add 2 for contrast or 1 for a shared tone. Unknown tones receive no color points. Daily variation contributes 0–0.8. A like adds 5. Unrated combinations gain 0.4 per shared liked piece occurrence, capped at two per garment, plus 1 if at least two distinct liked pairs share the same ordered fit labels. Empty fits never qualify. Unpassed pairs always precede passed pairs. Within each group, unused tops, bottoms and shoes receive 6, 3 and 1 respectively. Explanations use the same factors on the displayed pieces after swaps.
 
 Future scoring experiment (unvalidated) weights taste 30%, color 20%, proportions 20%, weather and occasion 15%, recent wear 10% and texture 5%. Collect fit and context first. Compare first-three acceptance with the current baseline before adopting these weights.
 
