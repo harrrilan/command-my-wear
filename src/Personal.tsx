@@ -123,7 +123,7 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
         void add(files)
       }}/>
       <div className="tools">
-      {!!pending.length&&<button className="link" disabled={busy} onClick={()=>processBatch(pending)}>Create cutouts ({pending.length})</button>}
+      {import.meta.env.DEV&&!!pending.length&&<button className="link" disabled={busy} onClick={()=>processBatch(pending)}>Create cutouts ({pending.length})</button>}
       <button className="primary" disabled={busy} onClick={()=>picker.current?.click()}>Add photos</button></div>
     </section>
     <p className="feedback" role="status">{message}</p>

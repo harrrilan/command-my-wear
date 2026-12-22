@@ -61,3 +61,12 @@ export async function saveGarment(item: Garment): Promise<void> {
 export async function deleteGarment(id: string): Promise<void> {
   await transact('readwrite', store => store.delete(id))
 }
+
+// All downloaded files must be ready before starting the single write transaction.
+export function replaceGarments(items:Garment[]){
+  return transact('readwrite',store=>{
+    const clear=store.clear()
+    for(const item of items)store.put(item)
+    return clear
+  })
+}

@@ -1,6 +1,6 @@
 # Production status
 
-**M1.1 complete · M1.2 complete · M1.3 paused · M2 in progress · Local prototype · No deployment**
+**M1.1 complete · M1.2 complete · M1.3 paused · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 owner setup pending**
 
 Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. Bookmarks and the daily choice persist in this browser. Personal pieces persist locally.
 
@@ -21,17 +21,21 @@ Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub del
 | M1.1 · Interactive prototype | Complete | Browse sample clothes in Wardrobe and switch between three sample looks in Today on desktop and phone. Check arrows, keyboard and swipe. |
 | M1.2 · Local capture | Complete | Add one sample photo, correct its category and color, reload and edit the saved item. A photo alone is enough. |
 | M1.3 · Batch processing | Paused | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
-| M1.4 · Private sync | Planned | Sign in, capture on a phone and review on desktop. Confirm isolation and deletion using test images before importing personal clothes. Run [W1–W3 and P1](evaluation.md). |
+| M1.4 · Private sync | In progress | Sign in, capture on a phone and review on desktop. Confirm isolation and deletion using test images before importing personal clothes. Run [W1–W3 and P1](evaluation.md). |
 
-Use current photos as placeholders. Focus on personal outfit combinations and local bookmarks. Defer further image work and private sync.
+Use current photos as placeholders. Focus on personal outfit combinations and local bookmarks. Defer further image work. Private sync is manual.
 
 ## Current sequence
 
 1. Style Discovery and local pairing preferences (first release complete).
 2. Local matching and explanation update complete. Wear history and calendar first release complete.
-3. Weather dashboard complete. Next, private sync, then travel planning.
+3. Weather dashboard complete. Private sync in progress, then travel planning.
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
+
+- M1.4 deployment · Vercel production live. Hosted dashboard, mock two-browser transfer, build and browser regression suite passed. Private owner access awaits the owner address. Real account confirmation, live object transfer, cross-account file denial and deletion checks remain open. No personal data uploaded.
+
+- M1.4 started · Verified the supplied Supabase project was healthy and empty. Private bucket and owner policies applied. Transactional role checks passed. Personal transfers remain opt-in.
 
 - M2 weather dashboard complete · Live city forecast, manual fallback and weather-adjusted outfits passed build, ranking and Chrome checks at phone, tablet and desktop widths. Physical phone untested. Next, private synchronization.
 

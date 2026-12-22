@@ -20,6 +20,10 @@ Ranking fixtures cover unknown colors, explicit contrast, passed-pair fallback, 
 
 Use npm run weather to check live Tokyo search, six hourly entries, manual wet weather, reload, clearing settings, simulated forecast failure and horizontal overflow at 390, 768 and 1280px. The main suite covers warmth editing and personal explanation. Ranking checks cover cold, hot, wet, unknown and manual overrides.
 
+## Sync and hosting
+
+Run `npm run sync` with Vite on 127.0.0.1:5173 or set BASE_URL to the deployment. A simulated account and storage API check opt-in upload, download to a separate browser profile, image decode after reload and sign-out. The hosted weather suite uses a real sample city. Database role tests with rollback verified allowed-owner writes, secondary account isolation and anonymous table privilege denial. P1 remains pending until live authentication, file access and deletion are tested with disposable data.
+
 ## Wear history
 
 Calendar checks cover exclusion of samples, multiple outfits on a single date, backdating, removal and undo, double-click prevention, reload and garment counts. Date tests cover the year boundary, same-day stability, ranking adjustment and penalty expiry. This covers the logging portion of S2 only.

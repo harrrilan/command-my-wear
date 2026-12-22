@@ -2,6 +2,10 @@
 
 Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing three fixture looks, bookmarking, choosing and undoing an outfit, searching nine garments by name or color, filtering by category and opening related looks. State resets on reload. M1.2 adds single or multiple photo import, local persistence, optional name, category and color, editing, search and confirmed deletion. Personal pieces and sample pieces are separate. The earlier M1.1 reset behavior is superseded by local bookmarks and daily selection. Today now ranks up to three combinations by color contrast and variety. Obvious trouser names in Unsorted can participate without changing inventory. Shoes are optional for previews. Swap bottoms cycles alternatives when a top appears once. Unbookmarked swaps reset on reload. The other flows below remain targets.
 
+## M1.4 · Manual private sync
+
+Sync supports email sign-in, explicit upload and download confirmations, cloud version inspection and sign-out. Each browser retains its own local data. Automatic syncing, merging edits and live owner verification remain outside this first implementation.
+
 ## M1 · Add and find clothes
 
 - On either device, add one photo or select many. Support continuous camera capture where available, a file picker everywhere and drag-and-drop on desktop. Show a thumbnail immediately and allow the next capture.

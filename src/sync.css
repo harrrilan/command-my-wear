@@ -1,0 +1,19 @@
+.sync{display:grid;grid-template-columns:1fr 1fr;margin:0 auto;max-width:1080px;background:white}
+.syncIntro,.syncForm{padding:clamp(28px,5vw,76px);overflow-wrap:anywhere}
+.syncIntro{background:#374c3d;color:var(--paper);display:flex;flex-direction:column}
+.syncIntro h2{font-size:clamp(42px,5vw,80px);line-height:.98}
+.sync p{line-height:1.55;max-width:38ch}
+.deviceNote{border-top:1px solid #ffffff70;padding-top:20px;margin-top:auto}
+.deviceNote p{margin:4px 0 0}
+.syncForm label{display:block;margin:18px 0}
+.syncForm input{display:block;width:100%}
+.syncForm .primary{width:100%;margin:8px auto}
+.syncForm .link{display:block}
+.syncForm p{color:var(--slate)}
+@media(max-width:1100px){header{display:flex}.date{display:none}}
+@media(max-width:759px){
+.sync{grid-template-columns:1fr}.syncIntro,.syncForm{padding:20px}
+.syncIntro h2{font-size:34px}.syncIntro br{display:none}.syncIntro br:after{content:" "}
+.syncIntro .deviceNote{padding-top:12px;font-size:13px}
+nav{flex-wrap:wrap}nav button{font-size:clamp(12px,3.25vw,15px)}
+}

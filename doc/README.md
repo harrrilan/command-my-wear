@@ -2,6 +2,16 @@
 
 A personal web app for choosing what to wear and what to pack from clothes you own.
 
+## Hosted app and private sync
+
+[Open the app](https://command-my-wear.vercel.app) or [go to Sync](https://command-my-wear.vercel.app/#sync). The interface is public. Each browser starts with its own local wardrobe. The hosted website cannot read the local development address's storage.
+
+1. The project administrator must allow the owner's email in the private Supabase owner table. Create an account, verify the email and sign in. Registration alone grants no wardrobe access.
+2. From the original browser with the existing clothes, visit [local Sync](http://127.0.0.1:5173/#sync). Check the piece count. Choose Upload this wardrobe and confirm.
+3. On a trusted phone, sign in to the hosted app and choose Download cloud copy. Confirm to load it. Signing out leaves local data on the device.
+
+Sync is manual. Refresh and download the latest version before editing on another device, then upload changes. Avoid independent edits across devices, as conflicting copies do not merge. Check with a disposable item before transferring personal photos.
+
 ## Local prototype
 
 Run `npm ci` and `npm run dev` from the project root. Open the local URL printed by Vite. Run `npm run build` to type-check and bundle. With the dev server on port 5173 and Chrome installed, run `npm run check` for the browser suite. Set BASE_URL for another address.
