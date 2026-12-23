@@ -1,6 +1,6 @@
 # Production status
 
-**M1.1 complete · M1.2 complete · M1.3 paused · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 live sign-in test pending · M3 first release live**
+**M1.1 complete · M1.2 complete · M1.3 local trials · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 live sign-in test pending · M3 first release live**
 
 Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. Bookmarks and the daily choice persist in this browser. Personal pieces persist locally.
 
@@ -20,7 +20,7 @@ Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub del
 | --- | --- | --- |
 | M1.1 · Interactive prototype | Complete | Browse sample clothes in Wardrobe and switch between three sample looks in Today on desktop and phone. Check arrows, keyboard and swipe. |
 | M1.2 · Local capture | Complete | Add one sample photo, correct its category and color, reload and edit the saved item. A photo alone is enough. |
-| M1.3 · Batch processing | Paused | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
+| M1.3 · Batch processing | In progress | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
 | M1.4 · Private sync | In progress | Sign in, capture on a phone and review on desktop. Confirm isolation and deletion using test images before importing personal clothes. Run [W1–W3 and P1](evaluation.md). |
 
 Use current photos as placeholders. Focus on personal outfit combinations and local bookmarks. Defer further image work. Private sync is manual.
@@ -32,6 +32,8 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 3. Weather dashboard complete. Travel released. Private sync validation still pending.
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
+
+- M1.3 lighting and wrinkle correction implemented locally · Three reversible presets and Off. In one isolated JPG test, the lightness gap between two sampled fabric patches dropped from 49 to 3 levels with Studio. Catalog visibly softened body wrinkles. Some sleeve folds and edge fringe remain. Original bytes verified after reload. Build, synthetic tests, CUTOUT=1 at 390, 768 and 1440px, simulated sync and travel checks passed. No personal test images published. Next, check dark, light and patterned garments before broader adoption. Hosted segmentation remains pending.
 
 - M1.3 isolated development test · A portrait JPEG imported upright via Add photos. Local cutout completed in about five seconds and survived reload. Original bytes matched. Sleeves and hem retained, minor edge fringe and a strong fabric shadow remained. No external photo transfer. Batch acceptance and hosted cutouts still pending. Next, repeat with side lighting.
 
@@ -54,7 +56,7 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 - M2 Style Discovery · Implemented local pair feedback, undo, individual removal, reset and ranking. S1 core checks passed in Chrome at 390, 768 and 1440px including simulated phone swipes. Physical touch and long-term preference quality remain unverified. Next, improve scoring explanations and fit inputs.
 
 - M2 first pass · Local combinations, optional shoes, swap bottoms and persistent bookmarks and daily selection. Verified three personal combinations and a reversible swap. Build and browser suite passed. Next focus on style feedback and wear history.
-- M1.3 paused by owner · Six temporary local cutouts processed. Residual background and orientation issues remain. No further image refinement requested. Originals retained. Ten-image acceptance check pending.
+- M1.3 local trials by owner · Six temporary local cutouts processed. Residual background and orientation issues remain. No further image refinement requested. Originals retained. Ten-image acceptance check pending.
 
 - M1.3 started · Test local cutouts against complex backgrounds and preserve manually edited fields.
 

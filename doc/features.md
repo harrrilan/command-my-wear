@@ -34,6 +34,10 @@ Sync supports passwordless email sign-in for new and returning users, explicit u
 
 **When there is too little data.** Show fewer valid looks and say what would help, for example “Add shoes to finish this look.” Allow a partial preview. Offer manual weather and occasion controls. Never assume office attendance or location.
 
+### Local photo finishes
+
+Lighting applies only to cutouts. A saved preset follows the piece into recommendations, history and trips. Natural reduces a portion of broad shading, Studio corrects most of it and Catalog additionally softens creases. Choose Off for patterns, color blocks, intentional shading or dark garments when corrections look inaccurate. Fine folds and strong creases may remain. The original and unfiltered cutout remain accessible.
+
 ## M3 · Trips
 
 **Implemented.** Plan one destination for 1–21 inclusive days from owned pieces. Choose one must-have. Select Everyday, Walking, Dinner or Transit for each day. Change a look or just shoes without altering other dates. The photo checklist counts each physical item once, shows planned use and keeps checks for unchanged pieces. Optionally wear the first look in transit. Missing garments and dates outside forecast coverage have visible notices.

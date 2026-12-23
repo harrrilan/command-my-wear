@@ -1,3 +1,4 @@
+import {preview} from './preview'
 import { Cleanup } from './Cleanup'
 import { useEffect, useRef, useState } from 'react'
 import { listGarments, saveGarment, deleteGarment, type Garment } from './storage'
@@ -6,12 +7,29 @@ export const groups = ['Tops','Bottoms','Shoes','Outerwear','Accessories','One-p
 
 export function Photo({item}:{item:Garment}) {
   const image=useRef<HTMLImageElement>(null)
-  const source=(!item.original&&item.cutout)||item.photo
+  const cutout=!item.original&&item.cutout
+  const source=cutout||item.photo
+  const lighting=cutout?item.lighting:undefined
   useEffect(()=>{
-    const url=URL.createObjectURL(source)
-    image.current!.src=url
-    return ()=>URL.revokeObjectURL(url)
-  },[source])
+    const el=image.current!
+    let url=URL.createObjectURL(source)
+    let current=true
+    el.src=url
+    el.dataset.lighting='Off'
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.isIntersecting)||!lighting||lighting==='Off')return
+      observer.disconnect()
+      el.dataset.lighting='Processing'
+      preview(source,lighting).then(blob=>{
+        if(!current)return
+        URL.revokeObjectURL(url)
+        el.src=url=URL.createObjectURL(blob)
+        el.dataset.lighting=lighting
+      }).catch(()=>{if(current)el.dataset.lighting='Unavailable'})
+    })
+    if(lighting&&lighting!=='Off')observer.observe(el)
+    return ()=>{current=false;observer.disconnect();URL.revokeObjectURL(url)}
+  },[source,lighting])
   return <img ref={image} style={{transform:'rotate('+(item.turns||0)*90+'deg)'}} className="personalPhoto" alt={item.name||'Clothing photo'} loading="lazy"/>
 }
 
@@ -77,7 +95,7 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
           worker!.postMessage(item.photo)
         })
         if(!result){failed++;continue}
-        const updated={...item,...result,original:false}
+        const updated={...item,...result,original:false,lighting:'Studio' as const}
         try {
           await saveGarment(updated)
           setItems(old=>old.map(row=>row.id===item.id?updated:row))
@@ -149,6 +167,13 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
           {draft.cutout&&!draft.original&&<button type="button" onClick={()=>setCleaning(true)}>Clean edges</button>}
           <button type="button" onClick={()=>setDraft({...draft,turns:((draft.turns||0)+1)%4})}>Rotate ↻</button>
         </div>
+        {draft.cutout&&!draft.original&&!removing&&<fieldset className="lighting">
+          <legend>Lighting</legend>
+          <div>{(['Off','Natural','Studio','Catalog'] as const).map(mode=>
+            <button type="button" key={mode} aria-pressed={(draft.lighting||'Off')===mode}
+              onClick={()=>setDraft({...draft,lighting:mode})}>{mode}</button>)}</div>
+          <small>Catalog also softens wrinkles. Choose Off for prints or intentional shading.</small>
+        </fieldset>}
         {removing?<p>Delete this piece and its photo from this browser?</p>:<>
           <label>Name<input placeholder="Untitled piece" value={draft.name} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>
           <label>Category<select value={draft.category} onChange={e=>setDraft({...draft,category:e.target.value})}>{groups.map(g=><option key={g}>{g}</option>)}</select></label>

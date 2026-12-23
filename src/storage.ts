@@ -2,6 +2,7 @@ export type Garment = {
   id: string
   photo: Blob
   cutout?: Blob
+  lighting?: import('./lighting').Preset|'Off'
   original?: boolean
   turns?: number
   suggestion?: string

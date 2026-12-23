@@ -57,3 +57,7 @@ For the master prompt, try a feature change, a docs-only change and a failed tes
 ## Travel browser checks
 
 Run npm run travel with Vite running, or supply BASE_URL. The isolated seven-day closet tests activity changes, a pinned jacket, deduplication, swaps, reload, transit, cancel, date limits and partial or failed simulated forecasts. The planner fixtures also cover small wardrobes and extended rotation. Screenshots use bundled illustrations. Live delivery, real clothing suitability and trip sync are outside this test.
+
+## Lighting and wrinkles
+
+Run npm run check for the [synthetic lighting tests](../scripts/lighting.mjs). They compare gradient, shadow, white label, alpha, weave, dark fabric and crease contrast. With the local model installed and Vite running, set CUTOUT=1 to exercise creation, preset switching, Show original, saving and reload. Inspect seams, labels, color and folds separately with private photos. One successful plain garment does not establish performance on prints.

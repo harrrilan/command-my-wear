@@ -133,3 +133,13 @@ dialog:has(.cleanup){width:min(650px,94vw,70svh)}
 .wearPieces button{border:2px solid transparent;padding:4px;font-size:14px;overflow-wrap:anywhere}
 .wearPieces button[aria-pressed=true]{border-color:var(--moss);background:#e1e6df}
 @media(max-width:759px){nav{width:100%;justify-content:space-between;gap:3px}nav button{font-size:clamp(12px,3.6vw,15px)}.wearPieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lighting{margin:12px 0 0;padding:0;border:0;min-width:0}
+.lighting legend{font:22px var(--serif);letter-spacing:-.04em;padding:0}
+.lighting div{display:flex;gap:2px;background:#e5e4db;padding:3px;margin:6px 0}
+.lighting button{flex:1;font-size:14px}
+.lighting button[aria-pressed=true]{background:var(--moss);color:white}
+.lighting small{color:var(--slate)}
+img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighting=Natural]){filter:drop-shadow(0 3px 3px #33251722)}
+.gallery img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighting=Natural]),dialog img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighting=Natural]){background:transparent}
+dialog img[data-lighting=Processing]~.lighting::after{content:"Adjusting lighting…";display:block}
+dialog img[data-lighting=Unavailable]~.lighting::after{content:"Lighting unavailable. Showing the unfiltered cutout.";display:block}

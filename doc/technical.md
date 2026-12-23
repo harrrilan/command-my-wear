@@ -80,3 +80,9 @@ Give explicit preferences priority over inferred ones. Repeated choices can upda
 [Travel](../src/Travel.tsx) stores one travelPlan in localStorage with dates, activities, weather snapshots, garment IDs and checked IDs. It references IndexedDB photos without duplicating them. The [planner](../src/trip.ts) reuses the daily ranking rules, scores hints in garment names and fit for activities, rewards reuse and reduces consecutive repeats. Ordinary tops lose reuse priority after two wears and bottoms after three. These are preferences, never availability rules. An extra pin still enters the bag. Swaps recompute checks by ID. No wardrobe edits, automatic wear logging or trip sync.
 
 Optional Open-Meteo search sends a city query, then coordinates for 16 days of local apparent highs and peak precipitation probability. At least 50% counts as wet. Match dates in the destination calendar. Missing days receive no weather weighting. Replan for fresh data. Offline planning works with the app already open.
+
+## Cutout lighting
+
+[Lighting](../src/lighting.ts) estimates the 62nd percentile per channel within opaque pixels and corrects slowly varying deviations using a blurred, weighted grid. The three strengths are 58%, 94% and 100%, with capped shifts. Catalog additionally suppresses mid-scale brightness variations away from strong edges using local averages. No geometric warping or generative reconstruction. This heuristic cannot infer calibrated white balance or distinguish every printed pattern from a shadow.
+
+The [preview queue](../src/preview.ts) processes visible cutouts serially in a local worker. Blob identity and preset key the memory cache. Original photo and raw cutout remain separate. Only the preset string is added to stored garment metadata. CSS supplies the display shadow. Failure falls back to the raw cutout.
