@@ -202,6 +202,55 @@ async function check(browser, width, height) {
   await personal.first().waitFor()
   assert.equal(await personal.count(),2)
   assert.equal(await edited.count(),0)
+  // Seed an isolated sample closet for a repeatable rotation check.
+  await page.evaluate(async()=>{
+    const rows=await Promise.all([
+      ['tee','Pocket tee','Tops','Ivory'],
+      ['shirt','Stripe shirt','Tops','light blue'],
+      ['olive','Relaxed chinos','Bottoms','dark olive'],
+      ['denim','Straight jeans','Bottoms','dark blue'],
+      ['loafers','Penny loafers','Shoes','Brown'],
+      ['sneakers','Canvas sneakers','Shoes','White']
+    ].map(async([id,name,category,color],created)=>({
+      id,name,category,color,created,photo:await (await fetch('/garments/'+id+'.svg')).blob()
+    })))
+    const open=indexedDB.open('command-my-wear')
+    await new Promise((resolve,reject)=>{
+      open.onsuccess=()=>{
+        const tx=open.result.transaction('garments','readwrite')
+        const store=tx.objectStore('garments')
+        store.clear()
+        rows.forEach(row=>store.put(row))
+        tx.oncomplete=()=>{open.result.close();resolve()}
+        tx.onabort=()=>reject(tx.error)
+      }
+      open.onerror=()=>reject(open.error)
+    })
+    const date=new Date()
+    date.setDate(date.getDate()-1)
+    localStorage.wearLog=JSON.stringify([{id:'previous',look:'denim/sneakers/tee',date:date.toLocaleDateString('sv-SE')}])
+    localStorage.styleVotes=JSON.stringify({'tee/denim':1,'shirt/olive':1,'tee/olive':-1})
+    localStorage.weatherSetting=JSON.stringify({manual:{feels:18,wet:true}})
+  })
+  await button('Today').click()
+  await page.reload()
+  const cards=page.locator('article[data-look]')
+  await cards.first().getByText('Stripe shirt').waitFor()
+  assert.equal(await cards.count(),3)
+  assert.equal(await cards.getByText(/Penny loafers/).count(),3)
+  assert.equal(await cards.getByText(/Worn together yesterday/).count(),1)
+  assert.equal(await cards.getByText(/light tops with dark bottoms/).count(),1)
+  await cards.first().locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+  await checkView('Rotation')
+  const repeat=cards.filter({hasText:'Worn together yesterday'})
+  assert.equal(await repeat.getAttribute('data-active'),'false')
+  for(let i=0;i<2&&await repeat.getAttribute('data-active')==='false';i++){
+    await page.keyboard.press('ArrowRight')
+    await page.locator('article[data-active="true"][data-look="'+(i+1)+'"]').waitFor()
+  }
+  assert.equal(await repeat.getAttribute('data-active'),'true')
+  await repeat.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())))
+  await checkView('Repeat')
   assert.deepEqual(errors, [])
   await page.close()
   console.log(`Passed Today and Wardrobe at ${width}px`)

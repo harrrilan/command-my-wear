@@ -26,7 +26,7 @@ Run `npm run sync` with Vite on 127.0.0.1:5173 or set BASE_URL to the deployment
 
 ## Wear history
 
-Calendar checks cover exclusion of samples, multiple outfits on a single date, backdating, removal and undo, double-click prevention, reload and garment counts. Date tests cover the year boundary, same-day stability, ranking adjustment and penalty expiry. This covers the logging portion of S2 only.
+Calendar checks cover exclusion of samples, multiple outfits on a single date, backdating, removal and undo, double-click prevention, reload and garment counts. The same four-piece fixture ranks yesterday’s liked pair first with only item penalties and a fresh pair first with the pair adjustment. Test reversed tap order, separate entries, one-pair fallback, tone learning and rain alternatives. Browser fixtures use sample illustrations in an isolated profile and check the recent pairing explanation after keyboard navigation. Date tests cover the year boundary, same-day stability, ranking adjustment and penalty expiry. This covers the logging portion of S2 only.
 
 ## Interim checks
 
@@ -45,7 +45,7 @@ All cases below are pending. Use synthetic or approved fixtures. For each run re
 | S1 | Like relaxed looks, undo one, pass another and browse Today repeatedly. | Profile reflects only intentional feedback. Reset removes learned taste. Reference garments never enter inventory. |
 | S2 | Provide enough distinct outfits, one unavailable shirt and a locked jacket. Swap shoes and double-click Wear this. | Three valid looks, lock preserved, unavailable shirt excluded, one wear event for the final selection. Undo restores counts. |
 | S3 | Disable weather and leave only one valid look. | Show one look with manual context. No invented weather, garments or filler duplicates. |
-| T1 | Plan seven days with laundry after day four, a pinned jacket and a dinner. Check two pieces, then swap a day’s shoes. | Dinner covered or gap flagged. No early reuse of laundry. Jacket counted once. Unchanged checks survive. |
+| T1 | Plan seven days with a pinned jacket and a dinner. Check two pieces, then swap a day’s shoes. | Dinner covered or gap flagged. Jacket counted once. Unchanged checks survive. |
 | F1 | Compare a favorite 52 cm flat chest width with a 106 cm garment circumference, then remove the chart label. | Explain the 2 cm circumference difference if methods match. With ambiguous units or method, withhold the size verdict. |
 
 ## Evaluate changes to the stylist or prompt

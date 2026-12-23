@@ -33,6 +33,8 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
 
+- M2 rotation implemented · Recent pairings fade over three days, repeated tone preferences influence new looks and rain changes shoe selection. No laundry tracking. Build and ranking tests passed. The same sample closet now puts a fresh combination ahead of yesterday’s liked look. Chrome at 390, 768 and 1440px verified sample recommendations and navigation. Release and personal fit feedback pending. Next, plan travel outfits while M1.4 awaits a fresh login after the email limit.
+
 - M1.4 passwordless client implemented · Build, regression suite and local simulated sign-in and transfer passed at 1280 and 390 px for sync. Published 5696e6e to the production Vercel alias. Hosted sync tests passed with simulated authentication and storage. Supabase confirmed one matching owner, a private bucket and a negative unauthenticated owner check. Next, verify real email delivery and the return URL in the requesting browser, then test with one disposable item. Auth template and redirect settings require dashboard access.
 
 - M1.4 deployment · Vercel production live. Hosted dashboard, mock two-browser transfer, build and browser regression suite passed. Real account confirmation, live object transfer, cross-account file denial and deletion checks remain open. No personal data uploaded.
@@ -41,7 +43,7 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 
 - M2 weather dashboard complete · Live city forecast, manual fallback and weather-adjusted outfits passed build, ranking and Chrome checks at phone, tablet and desktop widths. Physical phone untested. Next, private synchronization.
 
-- M2 wear history · Local calendar, primary and additional entries, removal and undo, piece stats and three-day rotation adjustment. Verified production build, date and ranking checks and Chrome at 390, 768 and 1440px. Physical devices, multiple concurrent tabs, laundry and outfit locks remain unverified or unimplemented. Next focus on weather with a manual fallback.
+- M2 wear history · Local calendar, primary and additional entries, removal and undo, piece stats and three-day rotation adjustment. Verified production build, date and ranking checks and Chrome at 390, 768 and 1440px. Physical devices, multiple concurrent tabs and outfit locks remain unverified or unimplemented. Next focus on weather with a manual fallback.
 
 - M2 scoring · Added optional fit labels, preference and tone explanations, and pass priority. Build and browser checks passed at three widths. No LLM calls or image work. Actual preference quality still needs personal use.
 

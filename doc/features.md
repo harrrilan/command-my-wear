@@ -24,19 +24,21 @@ Sync supports passwordless email sign-in for new and returning users, explicit u
 
 **Weather dashboard, implemented.** Today combines forecast and daily outfits. Choose a city or enter feels-like temperature in Celsius and expected rain or snow. No GPS permission required. Forecast errors offer retry, city change or manual entry. Weather adjusts ranking and clothing advice. Sample looks remain separate.
 
+**Daily rotation, implemented.** Yesterday’s pairings move down, even when logged in a different order or with different shoes. This fades over three days. Repeated likes can favor similar light and dark combinations. In wet weather, prefer alternatives to shoes labeled suede, canvas or sandals. A missing label cannot establish water resistance.
+
 **Today.** Show weather if available, an optional occasion and up to three distinct outfits. Aim for a familiar favorite, a variation and a slightly bolder option. Show one sentence explaining the top choice. Swipe horizontally to browse, or use arrows and keys. Browsing sends no taste signal. Keep the same choices on refresh unless availability changes or the user requests a new set.
 
 **Wear history, implemented.** Personal looks in Today and Saved set the primary entry for the local day. Undo choice removes it. Calendar accepts additional distinct outfits and backdated entries, including individual pieces. Duplicate sets on one date are rejected. Samples stay outside personal history. A missing piece is marked unavailable after deletion. Only the most recent removal can be undone before another history change or reload.
 
-**Further outfit controls.** Tap a garment to swap it, lock a favorite or build around an item from Wardrobe. Preserve locks and state why a combination cannot work. “Save” bookmarks a look. “Wear this” records the final pieces for the selected day. Allow undo and a second intentional outfit on the same day. Show history in Calendar. Mark items clean, in laundry or unavailable independently of wear.
+**Further outfit controls.** Tap a garment to swap it, lock a favorite or build around an item from Wardrobe. Preserve locks and state why a combination cannot work. “Save” bookmarks a look. “Wear this” records the final pieces for the selected day. Allow undo and a second intentional outfit on the same day. Show history in Calendar. Skip a look or swap bottoms if something is unavailable. No laundry tracking.
 
 **When there is too little data.** Show fewer valid looks and say what would help, for example “Add shoes to finish this look.” Allow a partial preview. Offer manual weather and occasion controls. Never assume office attendance or location.
 
 ## M3 · Trips
 
-Enter dates, destination, activities, baggage preference, laundry opportunities and pinned items. Plan travel days as well as destination days. Show outfits by day alongside a deduplicated packing list with pictures, quantities and packed state. Separate worn-in-transit items from bag contents. Allow outfit swaps and preserve checks for unchanged pieces.
+Enter dates, destination, activities, baggage preference and pinned items. Plan travel days as well as destination days. Show outfits by day alongside a deduplicated packing list with pictures, quantities and packed state. Separate worn-in-transit items from bag contents. Allow outfit swaps and preserve checks for unchanged pieces.
 
-Use configurable rewear rules by category and laundry completion time. Count socks and underwear manually if unscanned. Flag missing pieces, uncertain weather and impossible constraints. Optimize for activity coverage first, then fewer items. Show the trade-off when a pinned item increases the load. Keep a saved plan usable without live weather.
+Suggest rewearing versatile pieces. Count socks and underwear manually if unscanned. Flag missing pieces, uncertain weather and impossible constraints. Optimize for activity coverage first, then fewer items. Show the trade-off when a pinned item increases the load. Keep a saved plan usable without live weather.
 
 ## M4 · Fit and shopping
 

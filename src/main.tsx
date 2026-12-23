@@ -59,7 +59,7 @@ function App(){
   const [sample,setSample]=useState('')
   const [notice,setNotice]=useState('')
   const [removed,setRemoved]=useState<Wear>()
-  const {stats,recent}=wearStats(events,today)
+  const {stats,recent,pairAge}=wearStats(events,today)
   const primary='daily:'+today
   const daily=events.find(e=>e.id===primary)
   function store(next:Wear[]){
@@ -91,9 +91,9 @@ function App(){
     setSwaps({})
     setCurrent(0)
   }
-  const options=candidates(pieces,day)
-  const assess=preferences(options,votes)
-  const picks=combinations(options,votes,3,recent,conditions)
+  const options=candidates(pieces,day,conditions)
+  const assess=preferences(options,votes,pairAge)
+  const picks=combinations(options,votes,3,recent,conditions,pairAge)
   const bottoms=pieces.filter(isBottom)
   for(const pick of picks){
     const alt=bottoms.find(x=>x.id===swaps[pick[0].id])
@@ -208,6 +208,7 @@ function App(){
             const look=looks[i], active=i===selected, bookmarked=saved.includes(look.id)
             const why=page==='Today'&&own?assess(picks[i]):undefined
             const tip=why?weatherMatch(picks[i],conditions).text:''
+            const explanation=why&&([why.rotation,tip].filter(Boolean).join(' ')||why.color||(!why.reason&&'Part of today’s rotation.'))
             return <article key={look.id} data-look={i} data-active={active}>
               <button className="look" aria-pressed={active} aria-label={'Select '+look.name} onClick={()=>setCurrent(i)}>
                 <span className="flat">{look.images}</span>
@@ -215,7 +216,7 @@ function App(){
                 <span className="description">{look.description}</span>
                 {why&&<span className="explanation">
                   {why.reason&&<span className="liked">{why.reason}</span>}
-                  {tip} {why.color||(!why.reason&&!tip&&'Part of today’s rotation.')}
+                  {explanation}
                 </span>}
               </button>
               <button className="save" aria-label={(bookmarked?'Unsave ':'Save ')+look.name} aria-pressed={bookmarked}

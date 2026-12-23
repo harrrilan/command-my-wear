@@ -26,15 +26,23 @@ export function loadHistory():Wear[]{
 export function wearStats(events:Wear[],today:string){
   const stats=new Map<string,{count:number,last:string}>()
   const recent=new Map<string,number>()
+  const outfits:{age:number,ids:Set<string>}[]=[]
   for(const event of events){
     const age=dayNumber(today)-dayNumber(event.date)
     if(age<0)continue
-    for(const id of new Set(event.look.split('/'))){
+    const ids=new Set(event.look.split('/'))
+    if(age>=1&&age<=3)outfits.push({age,ids})
+    for(const id of ids){
       const old=stats.get(id)
       stats.set(id,{count:(old?.count||0)+1,last:old&&old.last>event.date?old.last:event.date})
       // Keep today's selection stable. Only penalize previous calendar days.
       if(age>=1&&age<=3)recent.set(id,Math.max(recent.get(id)||0,(4-age)*.5))
     }
   }
-  return {stats,recent}
+  // Calendar stores pieces in tap order. Match only pieces logged together.
+  outfits.sort((a,b)=>a.age-b.age)
+  function pairAge(top:string,bottom:string){
+    return outfits.find(o=>o.ids.has(top)&&o.ids.has(bottom))?.age
+  }
+  return {stats,recent,pairAge}
 }

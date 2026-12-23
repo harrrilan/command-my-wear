@@ -46,3 +46,30 @@ assert.equal(weatherMatch([{name:'Sweater',warmth:'Light'}],hot).points,3)
 assert.equal(weatherMatch([{name:'Canvas shoes'}],{...hot,wet:true}).points,-2)
 assert.equal(weatherMatch([{name:'Unknown'}],hot).points,0)
 assert.equal(weatherMatch([{name:'Sweater'}]).points,0)
+
+const closet=['a','b','x','y'].map((id,i)=>({id,category:i<2?'Tops':'Bottoms',color:i<2?'navy':'cream',name:id}))
+const pairs=candidates(closet,3)
+const yesterday={id:'one',date:'2026-12-21',look:'y/shoe/b'}
+const history=wearStats([yesterday],'2026-12-22')
+const liked={'b/y':1}
+const picks=(past,votes=liked)=>combinations(pairs,votes,3,past.recent,undefined,past.pairAge).map(pairKey)
+assert.deepEqual(combinations(pairs,liked,3,history.recent).map(pairKey),['b/y','a/x','a/y'])
+assert.equal(picks(history)[0],'a/x')
+assert.equal(picks(history,{'b/y':1,'a/x':-1}).includes('a/x'),false)
+assert.equal(history.pairAge('b','y'),1)
+assert.equal(wearStats([{...yesterday,look:'b'},{...yesterday,look:'y'}],'2026-12-22').pairAge('b','y'),undefined)
+for(const today of ['2026-12-20','2026-12-21','2026-12-25']){
+  assert.equal(picks(wearStats([yesterday],today))[0],'b/y')
+}
+const only=pairs.slice(-1)
+assert.equal(combinations(only,liked,3,history.recent,undefined,history.pairAge).length,1)
+assert.equal(preferences(only,liked,history.pairAge)(only[0].pieces).rotation,'Worn together yesterday.')
+const taste=preferences(pairs,{'a/x':1,'b/y':1})
+assert.match(taste(pairs[1].pieces).reason,/dark tops with light bottoms/)
+assert.doesNotMatch(preferences(pairs,liked)(pairs[1].pieces).reason,/dark tops/)
+const shoes=[{name:'Suede boots',id:'s',category:'Shoes'},{name:'Rubber boots',id:'r',category:'Shoes'}]
+const wet={wet:true,feels:18}
+assert.ok(candidates([...closet,...shoes],0,wet).every(x=>x.pieces[2].id==='r'))
+assert.equal(candidates([...closet,...shoes],0)[0].pieces[2].id,'s')
+assert.equal(weatherMatch(candidates([...closet,shoes[0]],0,wet)[0].pieces,wet).points,-2)
+console.log('Recent pairs, learned tones and rain alternatives passed')
