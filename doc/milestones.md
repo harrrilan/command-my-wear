@@ -1,6 +1,6 @@
 # Production status
 
-**M1.1 complete · M1.2 complete · M1.3 paused · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 owner setup pending**
+**M1.1 complete · M1.2 complete · M1.3 paused · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 live sign-in test pending**
 
 Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. Bookmarks and the daily choice persist in this browser. Personal pieces persist locally.
 
@@ -33,9 +33,9 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
 
-- M1.4 passwordless client implemented · Build, regression suite and local simulated sign-in and transfer passed at 1280 and 390 px for sync. Production release, owner address, Supabase redirect and email template checks, and live mailbox verification remain pending. Dashboard sign-in required for Auth settings.
+- M1.4 passwordless client implemented · Build, regression suite and local simulated sign-in and transfer passed at 1280 and 390 px for sync. Published 5696e6e to the production Vercel alias. Hosted sync tests passed with simulated authentication and storage. Supabase confirmed one matching owner, a private bucket and a negative unauthenticated owner check. Next, verify real email delivery and the return URL in the requesting browser, then test with one disposable item. Auth template and redirect settings require dashboard access.
 
-- M1.4 deployment · Vercel production live. Hosted dashboard, mock two-browser transfer, build and browser regression suite passed. Private owner access awaits the owner address. Real account confirmation, live object transfer, cross-account file denial and deletion checks remain open. No personal data uploaded.
+- M1.4 deployment · Vercel production live. Hosted dashboard, mock two-browser transfer, build and browser regression suite passed. Real account confirmation, live object transfer, cross-account file denial and deletion checks remain open. No personal data uploaded.
 
 - M1.4 started · Verified the supplied Supabase project was healthy and empty. Private bucket and owner policies applied. Transactional role checks passed. Personal transfers remain opt-in.
 
