@@ -1,3 +1,4 @@
+import { Travel } from './Travel'
 import { Sync } from './Sync'
 import {WeatherPanel} from './WeatherPanel'
 import { useEffect, useRef, useState } from 'react'
@@ -29,14 +30,14 @@ const samples: {name:string, pieces: Item[]}[] = [
   {name:'Open collar', pieces:['shirt','cream','loafers']},
   {name:'After hours', pieces:['jacket','denim','sneakers']}
 ]
-const tabs = ['Today','Wardrobe','Style','Saved','Calendar','Sync']
+const tabs = ['Today','Wardrobe','Style','Saved','Calendar','Travel','Sync']
 const categories = ['All', ...groups]
 
 function Piece({id}: {id:Item}) {
   return <img src={'/garments/'+id+'.svg'} alt={clothes[id][2]+' '+clothes[id][0]} draggable={false}/>
 }
 function App(){
-  const [page,setPage]=useState(location.hash==='#sync'?'Sync':location.hash==='#calendar'?'Calendar':location.hash==='#wardrobe'?'Wardrobe':location.hash==='#style'?'Style':'Today')
+  const [page,setPage]=useState(location.hash==='#travel'?'Travel':location.hash==='#sync'?'Sync':location.hash==='#calendar'?'Calendar':location.hash==='#wardrobe'?'Wardrobe':location.hash==='#style'?'Style':'Today')
   const [pieces,setPieces]=useState<Garment[]>([])
   const [demo,setDemo]=useState(false)
   const [current,setCurrent]=useState(0)
@@ -51,6 +52,7 @@ function App(){
   },[])
   const date=new Date(today+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
   const day=dayNumber(today)
+  const travel=page==='Travel'
   const sync=page==='Sync'
   const calendar=page==='Calendar'
   const [conditions,setConditions]=useState<Conditions>()
@@ -129,13 +131,13 @@ function App(){
   const choice=looks[selected]?.id.startsWith('sample')?sample:daily?.look||''
   const chosen=resolve(choice)
   const matches=items.filter(id=>(filter==='All'||clothes[id][1]===filter)&&clothes[id].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
-  useEffect(()=>{history.replaceState(null,'',sync?'#sync':calendar?'#calendar':wardrobe?'#wardrobe':style?'#style':location.pathname)},[page])
+  useEffect(()=>{history.replaceState(null,'',travel?'#travel':sync?'#sync':calendar?'#calendar':wardrobe?'#wardrobe':style?'#style':location.pathname)},[page])
   function advance(by:number){
     setCurrent(visible[(visible.indexOf(selected)+by+visible.length)%visible.length])
   }
   useEffect(()=>{
     function key(e:KeyboardEvent){
-      if(sync||document.querySelector('dialog[open]')||calendar||style||wardrobe||!visible.length||modal.current?.open||e.altKey||e.ctrlKey||e.metaKey) return
+      if(travel||sync||document.querySelector('dialog[open]')||calendar||style||wardrobe||!visible.length||modal.current?.open||e.altKey||e.ctrlKey||e.metaKey) return
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
         e.preventDefault()
         advance(e.key==='ArrowRight'?1:-1)
@@ -152,9 +154,9 @@ function App(){
     <main>
       {page==='Today'&&<WeatherPanel onChange={setConditions}/>}
       <section className="intro">
-        <h1>{sync?'Private sync':calendar?'Wear history':style?'Style discovery':wardrobe?'Wardrobe':page==='Saved'?'Saved looks':'Today’s outfits'}</h1>
+        <h1>{travel?'Travel planner':sync?'Private sync':calendar?'Wear history':style?'Style discovery':wardrobe?'Wardrobe':page==='Saved'?'Saved looks':'Today’s outfits'}</h1>
         {wardrobe?<input type="search" placeholder="Search pieces or colors" aria-label="Search wardrobe" value={query} onChange={e=>setQuery(e.target.value)}/>:
-          !sync && !calendar && !style && visible.length>1 && <div className="controls">
+          !travel && !sync && !calendar && !style && visible.length>1 && <div className="controls">
             <span aria-live="polite">{visible.indexOf(selected)+1} / {visible.length}</span>
             {[-1,1].map(n=><button key={n} aria-label={n===1?'Next look':'Previous look'} onClick={()=>advance(n)}>
               <svg width="24" height="24" viewBox="0 0 24 24" style={{transform:n<0?'rotate(180deg)':undefined}}><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
@@ -183,8 +185,9 @@ function App(){
         {logging&&<LogOutfit date={logging} pieces={pieces} close={()=>setLogging('')}
           save={look=>record({id:crypto.randomUUID(),date:logging,look})}/>}
       </>}
+      {travel&&<Travel items={pieces} votes={votes} add={()=>setPage('Wardrobe')}/>}
       {sync&&<Sync count={pieces.length}/>}
-      {!sync&&!calendar&&!style&&!wardrobe&&<>
+      {!travel&&!sync&&!calendar&&!style&&!wardrobe&&<>
         {page==='Today'&&!pieces.length&&conditions&&<p className="demoNote">Sample looks · Add your own pieces in Wardrobe for personal matches.</p>}
         {page==='Today'&&pieces.length>0&&<div className="rotation">
           <span>{own?(picks[0].length===2?'Your pieces · Add shoes to complete these looks':'From your wardrobe'):'Sample looks'}</span>
@@ -241,7 +244,7 @@ function App(){
         </div>}
       </>}
     </main>
-    <footer>{style?'Style preferences stay in this browser.':wardrobe?'Keep your originals. Clearing site data removes your local copies.':'Bookmarks and daily choices stay in this browser.'}</footer>
+    <footer>{travel?'Your trip and packing progress stay in this browser.':style?'Style preferences stay in this browser.':wardrobe?'Keep your originals. Clearing site data removes your local copies.':'Bookmarks and daily choices stay in this browser.'}</footer>
     <dialog ref={modal} aria-label="Piece details" onClick={e=>{if(e.target===e.currentTarget) modal.current?.close()}}>
       {detail&&<div><button className="close" aria-label="Close" onClick={()=>modal.current?.close()}>×</button><Piece id={detail}/>
         <strong>{clothes[detail][0]}</strong>{clothes[detail][2]} · {clothes[detail][1]}

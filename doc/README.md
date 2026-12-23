@@ -12,6 +12,12 @@ A personal web app for choosing what to wear and what to pack from clothes you o
 
 Sync is manual. Refresh and download the latest version before editing on another device, then upload changes. Avoid independent edits across devices, as conflicting copies do not merge. Check with a disposable item before transferring personal photos.
 
+## Travel
+
+Open [Travel](https://command-my-wear.vercel.app/#travel) with at least one top and one bottom saved in that browser. Enter your destination and dates, optionally choose one piece to bring, then select **Plan outfits**. To use weather instead, select **Plan with destination weather** and choose a city. Change individual activities, swap a look or shoes and check off the packing list. Use the transit option to leave your first outfit out of the bag count.
+
+One itinerary lives in this browser. Planning again replaces it. Trips are excluded from cloud sync. Keep a separate copy of essential travel details.
+
 ## Local prototype
 
 Run `npm ci` and `npm run dev` from the project root. Open the local URL printed by Vite. Run `npm run build` to type-check and bundle. With the dev server on port 5173 and Chrome installed, run `npm run check` for the browser suite. Set BASE_URL for another address.

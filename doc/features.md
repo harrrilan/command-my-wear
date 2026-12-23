@@ -36,9 +36,9 @@ Sync supports passwordless email sign-in for new and returning users, explicit u
 
 ## M3 · Trips
 
-Enter dates, destination, activities, baggage preference and pinned items. Plan travel days as well as destination days. Show outfits by day alongside a deduplicated packing list with pictures, quantities and packed state. Separate worn-in-transit items from bag contents. Allow outfit swaps and preserve checks for unchanged pieces.
+**Implemented.** Plan one destination for 1–21 inclusive days from owned pieces. Choose one must-have. Select Everyday, Walking, Dinner or Transit for each day. Change a look or just shoes without altering other dates. The photo checklist counts each physical item once, shows planned use and keeps checks for unchanged pieces. Optionally wear the first look in transit. Missing garments and dates outside forecast coverage have visible notices.
 
-Suggest rewearing versatile pieces. Count socks and underwear manually if unscanned. Flag missing pieces, uncertain weather and impossible constraints. Optimize for activity coverage first, then fewer items. Show the trade-off when a pinned item increases the load. Keep a saved plan usable without live weather.
+**Future.** Add baggage preferences, multiple pins and trip history. Count socks and underwear manually if unscanned. Flag missing pieces, uncertain weather and impossible constraints. Optimize for activity coverage first, then fewer items. Show the trade-off when a pinned item increases the load. Keep a saved plan usable without live weather.
 
 ## M4 · Fit and shopping
 

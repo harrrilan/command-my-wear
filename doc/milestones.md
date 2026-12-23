@@ -1,6 +1,6 @@
 # Production status
 
-**M1.1 complete · M1.2 complete · M1.3 paused · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 live sign-in test pending**
+**M1.1 complete · M1.2 complete · M1.3 paused · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 live sign-in test pending · M3 first release live**
 
 Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. Bookmarks and the daily choice persist in this browser. Personal pieces persist locally.
 
@@ -9,10 +9,10 @@ Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub del
 | M0 · Product definition | Complete | Linked vision, UI direction, flows, technical proposal, prompt and evaluation plan |
 | M1 · Wardrobe | In progress | Capture, review, save, edit and retrieve a private batch across devices. Pass W1–W3 and P1 |
 | M2 · Daily stylist | In progress | Complete style discovery, choose, swap and log a look. Pass S1–S3 |
-| M3 · Travel | Planned | Plan and revise a trip with a usable packing list. Pass T1 |
+| M3 · Travel | First release live | Plan and revise a trip with a usable packing list. Pass T1 |
 | M4 · Fit and shopping | Planned | Compare fit and wardrobe value with uncertainty. Pass F1 |
 
-**First usable release target** — M1 and M2 together. Travel is the next major release.
+**First usable release target** — M1 and M2 together. Travel is available independently of sign-in.
 
 ## M1 delivery plan
 
@@ -29,11 +29,13 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 
 1. Style Discovery and local pairing preferences (first release complete).
 2. Local matching and explanation update complete. Wear history and calendar first release complete.
-3. Weather dashboard complete. Private sync in progress, then travel planning.
+3. Weather dashboard complete. Travel released. Private sync validation still pending.
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
 
-- M2 rotation implemented · Recent pairings fade over three days, repeated tone preferences influence new looks and rain changes shoe selection. No laundry tracking. Build and ranking tests passed. The same sample closet now puts a fresh combination ahead of yesterday’s liked look. Chrome at 390, 768 and 1440px verified sample recommendations and navigation. Release and personal fit feedback pending. Next, plan travel outfits while M1.4 awaits a fresh login after the email limit.
+- M3 first release · Travel and M2 rotation published to Vercel. Build, local sync simulation, and hosted travel and recommendation suites passed. Verified T1 with sample garments at 390, 768 and 1440px including preserved checks after shoe swaps, a dinner, a pinned jacket and partial or failed simulated forecasts. Live Kyoto forecast request returned 16 days. One trip per browser. Next, verify M1.4 with a real sign-in when email is available and review travel suggestions with personal garments.
+
+- M2 rotation implemented · Recent pairings fade over three days, repeated tone preferences influence new looks and rain changes shoe selection. No laundry tracking. Build and ranking tests passed. The same sample closet now puts a fresh combination ahead of yesterday’s liked look. Chrome at 390, 768 and 1440px verified sample recommendations and navigation. Released with M3. Personal fit feedback pending.
 
 - M1.4 passwordless client implemented · Build, regression suite and local simulated sign-in and transfer passed at 1280 and 390 px for sync. Published 5696e6e to the production Vercel alias. Hosted sync tests passed with simulated authentication and storage. Supabase confirmed one matching owner, a private bucket and a negative unauthenticated owner check. Next, verify real email delivery and the return URL in the requesting browser, then test with one disposable item. Auth template and redirect settings require dashboard access.
 

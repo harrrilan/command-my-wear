@@ -55,3 +55,7 @@ Deferred photo improvements include neutral white balance, exposure normalizatio
 Use a consistent inset around each item. Preserve proportions and show the whole garment. Lay tops above bottoms with shoes and accessories alongside, keeping prints visible. Use transparent cutouts on warm paper with a darker inspection surface for pale items.
 
 Write like a trusted friend with a good eye. “The cropped jacket leaves room for the wider trousers.” Keep actions literal. “Wear this”, “Swap shoes”, “Try again”. On failure, explain what was kept and what the owner can do next. Avoid body judgments, style scores and sales pressure.
+
+## Travel
+
+Pair a moss itinerary header with a dated list of outfit photographs. Keep the pale packing panel beside the itinerary on desktop. On small screens put it below the days with a jump link at the top. Strikethrough and a checked box both indicate progress.

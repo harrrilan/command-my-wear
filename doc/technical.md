@@ -74,3 +74,9 @@ Keep service keys server-side. Restrict image access to the owner, use short-liv
 Filter for owned, available, suitable pieces first. Form a top and bottom or one-piece plus shoes, then optional layers and accessories. Respect locks. Rank by stated taste, fit balance, weather, occasion and recent wear. Prefer distinct silhouettes or main garments among the top three. A small rule-based baseline should work without cloud AI.
 
 Give explicit preferences priority over inferred ones. Repeated choices can update a preference gradually. Treat a pass as weak evidence and a weather-related swap as contextual. Ignore mere navigation. Explain choices using known item facts. For trips, apply availability across days and recompute after swaps. Test against the [evaluation cases](evaluation.md).
+
+## Local travel planning
+
+[Travel](../src/Travel.tsx) stores one travelPlan in localStorage with dates, activities, weather snapshots, garment IDs and checked IDs. It references IndexedDB photos without duplicating them. The [planner](../src/trip.ts) reuses the daily ranking rules, scores hints in garment names and fit for activities, rewards reuse and reduces consecutive repeats. Ordinary tops lose reuse priority after two wears and bottoms after three. These are preferences, never availability rules. An extra pin still enters the bag. Swaps recompute checks by ID. No wardrobe edits, automatic wear logging or trip sync.
+
+Optional Open-Meteo search sends a city query, then coordinates for 16 days of local apparent highs and peak precipitation probability. At least 50% counts as wet. Match dates in the destination calendar. Missing days receive no weather weighting. Replan for fresh data. Offline planning works with the app already open.

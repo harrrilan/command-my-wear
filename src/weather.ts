@@ -64,3 +64,18 @@ export async function forecast({latitude,longitude}:Place):Promise<Weather>{
     code:rounded(current.weather_code),hours,date
   }
 }
+
+export async function tripForecast({latitude,longitude}:Place){
+  if(!coordinates(latitude,longitude))throw Error('Invalid location.')
+  const {daily}=await request('https://api.open-meteo.com/v1/forecast',{
+    latitude:String(latitude),longitude:String(longitude),timezone:'auto',forecast_days:'16',
+    daily:'apparent_temperature_max,precipitation_probability_max'
+  })
+  const result:Record<string,{feels:number,wet:boolean}>={}
+  if(!Array.isArray(daily?.time))throw Error('No daily forecast.')
+  daily.time.forEach((date:string,i:number)=>{
+    const high=daily.apparent_temperature_max?.[i],rain=daily.precipitation_probability_max?.[i]
+    if(Number.isFinite(high)&&Number.isFinite(rain))result[date]={feels:rounded(high),wet:rain>=50}
+  })
+  return result
+}

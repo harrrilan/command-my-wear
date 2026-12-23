@@ -53,3 +53,7 @@ All cases below are pending. Use synthetic or approved fixtures. For each run re
 Run the same cases against the previous and proposed versions with identical inputs. For subjective changes, shuffle the order and ask which look the owner would wear. Record invalid suggestions, first-three choices, corrections, timing and cost. Reject any privacy or availability regression. Report sample size and uncertainty. A single good example cannot establish improvement.
 
 For the master prompt, try a feature change, a docs-only change and a failed test in a disposable copy. Check that the right documents change, failures stay visible and status never advances on missing evidence. Compare against the same tasks without the prompt.
+
+## Travel browser checks
+
+Run npm run travel with Vite running, or supply BASE_URL. The isolated seven-day closet tests activity changes, a pinned jacket, deduplication, swaps, reload, transit, cancel, date limits and partial or failed simulated forecasts. The planner fixtures also cover small wardrobes and extended rotation. Screenshots use bundled illustrations. Live delivery, real clothing suitability and trip sync are outside this test.
