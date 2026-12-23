@@ -2,6 +2,8 @@
 
 A personal web app for choosing what to wear and what to pack from clothes you own.
 
+**Resuming in a new chat?** Read [current progress](milestones.md), the [master prompt](master-prompt.md) and the [handover](handover.md).
+
 ## Hosted app and private sync
 
 [Open the app](https://command-my-wear.vercel.app) or [go to Settings](https://command-my-wear.vercel.app/#settings). The interface is public. Each browser starts with its own local wardrobe. The hosted website cannot read the local development address's storage.

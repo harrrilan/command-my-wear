@@ -31,7 +31,10 @@ Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub del
 3. Weather dashboard complete. Travel released. Private sync validation still pending.
 4. Check physical phone capture and real owner backup with a disposable piece. Keep cutouts optional.
 
+
 ## Change log
+
+- [Next chat handover](handover.md) · Documented the M1.5 baseline, remaining checks and owner preferences. Local Markdown links verified. Documentation only. Next independent task is a ten-piece mixed import and recovery check using fixtures.
 
 - M1.5 live · [Wardrobe](https://command-my-wear.vercel.app/#wardrobe) now offers Add pieces, on-device processing, resumable review and a compact editor. [Settings](https://command-my-wear.vercel.app/#settings) holds Catalog preferences and opt-in automatic sync. Manual transfer remains the default.
   - Local build, CUTOUT=1 checks, weather and travel passed. Review now stacks on phones after the initial layout squeezed the form beside the photo. The production test checks image position.
