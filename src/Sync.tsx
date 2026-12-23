@@ -1,8 +1,10 @@
 import {useEffect,useState} from 'react'
-import {client,loginResult,readCloud,transfer,type Snapshot} from './cloud'
+import {autoKey,SyncConflict,client,loginResult,readCloud,transfer,type Snapshot} from './cloud'
 import './sync.css'
 
-export function Sync({count,processing}:{count:number,processing:boolean}){
+type SyncProps={count:number,processing:boolean,active:boolean,changes:unknown,onTransfer:(busy:boolean)=>void}
+
+export function Sync({count,processing,active,changes,onTransfer}:SyncProps){
   const [email,setEmail]=useState('')
   const [sent,setSent]=useState(false)
   const [remaining,setRemaining]=useState(0)
@@ -19,6 +21,10 @@ export function Sync({count,processing}:{count:number,processing:boolean}){
   const [uid,user]=useState('')
   const [cloud,setCloud]=useState<Snapshot|null>()
   const [reload,refresh]=useState(0)
+  const [enabledFor,enable]=useState('')
+  const [wake,check]=useState(0)
+  const ready=cloud!==undefined
+  const automatic=!!uid&&enabledFor===uid
   const [action,setAction]=useState<'upload'|'download'>()
   useEffect(()=>{
     const listener=client?.auth.onAuthStateChange((_,session)=>{
@@ -28,14 +34,47 @@ export function Sync({count,processing}:{count:number,processing:boolean}){
     return ()=>listener?.data.subscription.unsubscribe()
   },[])
   useEffect(()=>{
-    setCloud(undefined);setAction(undefined)
+    setCloud(undefined);setAction(undefined);enable('')
     if(!uid)return
     let current=true
     setMessage('Checking private storage…')
-    readCloud(uid).then(snapshot=>{if(current){setCloud(snapshot);setMessage('')}})
+    readCloud(uid).then(snapshot=>{if(current){setCloud(snapshot);enable(localStorage.getItem(autoKey(uid))==='on'?uid:'');setMessage('')}})
       .catch(e=>{if(current)setMessage(e.message)})
     return ()=>{current=false}
   },[uid,reload])
+  function toggle(enabled:boolean){
+    if(enabled)localStorage.setItem(autoKey(uid),'on')
+    else localStorage.removeItem(autoKey(uid))
+    enable(enabled?uid:'')
+    setMessage('')
+  }
+  useEffect(()=>{
+    if(!uid)return
+    function resume(){
+      if(!ready)refresh(n=>n+1)
+      else check(n=>n+1)
+    }
+    function changed(e:StorageEvent){
+      if(e.key===autoKey(uid))enable(e.newValue==='on'?uid:'')
+    }
+    document.addEventListener('close',resume,true)
+    window.addEventListener('focus',resume)
+    window.addEventListener('online',resume)
+    window.addEventListener('storage',changed)
+    return ()=>{
+      document.removeEventListener('close',resume,true)
+      window.removeEventListener('focus',resume)
+      window.removeEventListener('online',resume)
+      window.removeEventListener('storage',changed)
+    }
+  },[uid,ready])
+  useEffect(()=>{
+    if(!automatic||!ready||processing||action)return
+    const timer=setTimeout(()=>{
+      if(!document.hidden&&!document.querySelector('dialog[open], [role="dialog"]'))void sync('auto')
+    },800)
+    return ()=>clearTimeout(timer)
+  },[automatic,uid,ready,processing,action,changes,wake,active])
   async function sendEmail(){
     if(!client||busy||remaining)return
     work(true);setMessage('')
@@ -58,21 +97,24 @@ export function Sync({count,processing}:{count:number,processing:boolean}){
     }catch{setMessage('Check your connection and try again.')}
     finally{work(false)}
   }
-  async function sync(){
-    if(!action||busy||processing)return
-    work(true)
+  async function sync(direction:'auto'|'upload'|'download'){
+    if(busy||processing)return
+    work(true);onTransfer(true);setMessage('Checking for changes…')
     try{
-      await transfer(uid,action,cloud?.revision||0,setMessage)
-      if(action==='download'){location.reload();return}
-      setCloud(await readCloud(uid))
-      setMessage('Your wardrobe is saved privately.')
-    }catch(e){setMessage(e instanceof Error?e.message:'Sync failed. Check your connection.')}
-    finally{work(false);setAction(undefined)}
+      const result=await transfer(uid,direction,cloud?.revision||0,setMessage)
+      if(result==='download'){location.reload();return}
+      if(result==='upload')setCloud(await readCloud(uid))
+      setMessage(result==='upload'?'Your wardrobe is saved privately.':'Up to date.')
+    }catch(e){
+      const pause=automatic&&e instanceof SyncConflict
+      if(pause)toggle(false)
+      setMessage((pause?'Automatic sync paused. ':'')+(e instanceof Error?e.message:'Sync failed. Check your connection.'))
+    }finally{work(false);onTransfer(false);setAction(undefined)}
   }
   return <section className="sync">
     <div className="syncIntro">
       <h2>One wardrobe, <br/>two devices.</h2>
-      <p>Save a private copy from your Mac, then open it on your phone.</p>
+      <p>Choose how to keep your wardrobe up to date on this device.</p>
       <div className="deviceNote"><b>On this device</b><p>{count} personal {count===1?'piece':'pieces'} · Sample looks excluded</p></div>
     </div>
     <div className="syncForm">
@@ -81,8 +123,10 @@ export function Sync({count,processing}:{count:number,processing:boolean}){
           <p>{cloud?cloud.payload.items.length+(cloud.payload.items.length===1?' piece':' pieces')+' · Version '+cloud.revision+' · '+new Date(cloud.updated_at).toLocaleString():'No backup yet. Start on the device with your clothes.'}</p>
           <p>Sync includes original photos (including any embedded location data), cutouts, garment details, style ratings, bookmarks and wear history. Use a trusted device. Signing out leaves local copies here.</p>
           {action?<><p>{action==='upload'?'Save this device’s wardrobe to Supabase and replace its previous cloud version?':'Replace this browser’s synced wardrobe with the cloud copy?'}</p>
-            <button className="primary" disabled={busy} onClick={sync}>{action==='upload'?'Confirm upload':'Confirm download'}</button>
+            <button className="primary" disabled={busy} onClick={()=>sync(action)}>{action==='upload'?'Confirm upload':'Confirm download'}</button>
             <button className="link" disabled={busy} onClick={()=>setAction(undefined)}>Cancel</button></>:<>
+            <label className="autoSync"><input type="checkbox" disabled={busy} checked={automatic} onChange={e=>toggle(e.target.checked)} aria-describedby="autoScope"/>Automatic sync</label>
+            <p id="autoScope">Allow this browser to upload now and after edits, including original photos with EXIF location data, and replace an unchanged local copy with newer cloud versions when you return. Removing pieces from the cloud requires manual upload.</p>
             <button className="primary" disabled={busy||(!count&&!cloud)} onClick={()=>setAction('upload')}>Upload this wardrobe</button>
             {cloud&&<button className="link" disabled={busy} onClick={()=>setAction('download')}>Download cloud copy</button>}
           </>}
@@ -91,6 +135,7 @@ export function Sync({count,processing}:{count:number,processing:boolean}){
         <div className="tools">
           <button className="link" disabled={busy} onClick={()=>refresh(reload+1)}>Refresh</button>
           <button className="link" disabled={busy} onClick={async()=>{
+            toggle(false)
             const res=await client!.auth.signOut({scope:'local'})
             setMessage(res.error?'Sign out failed. Please retry.':'Signed out. Local pieces remain on this device.')
           }}>Sign out</button>

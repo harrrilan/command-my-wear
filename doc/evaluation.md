@@ -65,3 +65,7 @@ Run node scripts/upload-check.mjs against a local production preview on port 417
 ## Lighting and wrinkles
 
 Run npm run check for the [synthetic lighting tests](../scripts/lighting.mjs). They compare gradient, shadow, white label, alpha, weave, dark fabric and crease contrast. With the local model installed and Vite running, set CUTOUT=1 to verify that new cutouts start in Catalog, Show original bypasses the preset, and a saved Studio override survives reload in the editor, Style, Today and Calendar. Inspect seams, labels, color and folds separately with private photos. One successful plain garment does not establish performance on prints.
+
+## M1.5 review checks
+
+Run `CUTOUT=1 npm run check` against development with the local model. Check mixed imports, keyboard browsing, partial saves, returning later, replacement and editing. Run `node scripts/upload-check.mjs` on a production preview for single selection, on-demand review, phone photo placement and persistence. Run `npm run sync` with mocked Supabase to check default-off consent, file reuse after rename and conflict protection. Physical camera capture, live owner isolation and large batches still need separate tests.

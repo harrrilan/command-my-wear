@@ -6,6 +6,7 @@ export type Garment = {
   original?: boolean
   turns?: number
   suggestion?: string
+  needsReview?: boolean
   name: string
   category: string
   fit?: string

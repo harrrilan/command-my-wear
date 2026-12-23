@@ -4,13 +4,15 @@ A personal web app for choosing what to wear and what to pack from clothes you o
 
 ## Hosted app and private sync
 
-[Open the app](https://command-my-wear.vercel.app) or [go to Sync](https://command-my-wear.vercel.app/#sync). The interface is public. Each browser starts with its own local wardrobe. The hosted website cannot read the local development address's storage.
+[Open the app](https://command-my-wear.vercel.app) or [go to Settings](https://command-my-wear.vercel.app/#settings). The interface is public. Each browser starts with its own local wardrobe. The hosted website cannot read the local development address's storage.
 
-1. The hosted app has one approved owner address. In Sync, enter that address and choose **Send sign-in email**. Open the latest link in the same browser that requested it, or enter the one-time code there if the message includes one. Signing in alone grants no wardrobe access.
-2. From the original browser with the existing clothes, visit [local Sync](http://127.0.0.1:5173/#sync). Check the piece count. Choose Upload this wardrobe and confirm.
+1. The hosted app has one approved owner address. In Settings, enter that address and choose **Send sign-in email**. Open the latest link in the same browser that requested it, or enter the one-time code there if the message includes one. Signing in alone grants no wardrobe access.
+2. From the original browser with the existing clothes, open Settings on that same site. Check the piece count. Choose Upload this wardrobe and confirm.
 3. On a trusted phone, sign in to the hosted app and choose Download cloud copy. Confirm to load it. Signing out leaves local data on the device.
 
-Sync is manual. Refresh and download the latest version before editing on another device, then upload changes. Avoid independent edits across devices, as conflicting copies do not merge. Check with a disposable item before transferring personal photos.
+Manual sync is the default. Refresh and download the latest version before editing on another device, then upload changes. Avoid independent edits across devices, as conflicting copies do not merge. Check with a disposable item before transferring personal photos.
+
+**Automatic sync** is optional on each signed-in browser. Turning it on can send photos immediately, including original location metadata. It also retrieves newer copies when this device has no independent changes. Conflicting edits or local piece deletions pause automatic sync. Check Settings before continuing. Confirm a manual upload to remove deleted pieces from the cloud. Signing out disables automatic sync here.
 
 ## Travel
 
@@ -38,23 +40,24 @@ Open [Style](http://127.0.0.1:5173/#style) in the same browser as your wardrobe.
 
 ## Why a pairing appears
 
-Today shows the relevant likes, passes and recognized color relationships. Under Wardrobe, open a personal piece and choose an optional Fit. After you like two distinct pairs with the same combination of top and bottom fits, similar unrated pairs get a small boost. No API keys or paid tokens are needed.
+Today shows the relevant likes, passes and recognized color relationships. Under Wardrobe, open a personal piece and choose More details → Fit. After you like two distinct pairs with the same combination of top and bottom fits, similar unrated pairs get a small boost. No API keys or paid tokens are needed.
 
 ## Try three photos
 
-1. Use the same regular browser and address each time. For local development, open [Wardrobe](http://127.0.0.1:5173/#wardrobe) on the Mac running Vite. If using a phone camera, transfer photos to the Mac first.
-2. Photograph one garment per frame in diffuse light on a contrasting plain surface. Include all edges. Try a light top, dark trousers and a patterned piece. JPEG and PNG work well.
-3. Choose **Add photos**, select the files together and open them. Wait for the saved count. Each photo becomes a separate piece immediately.
-4. Click a piece under **My pieces**, optionally edit name, category and color, then **Save changes**. Reload to check. To remove one, choose **Delete** and **Confirm delete**.
+1. Open [Wardrobe](https://command-my-wear.vercel.app/#wardrobe) in your regular browser. Choose **Add pieces** and then **Take a photo**, **Choose from library** or **Add multiple photos**. Camera availability depends on your device.
+2. Include one full garment per picture in diffuse light against a contrasting surface. Try a light top, dark trousers and a patterned piece. JPEG and PNG work well.
+3. Keep the page open while photos finish. Each readable photo saves locally. When ready, select **Review pieces**. Swipe or use the arrows to browse. Choose a category for outfit planning, correct the suggested color if needed and optionally name the piece.
+4. **Keep & next** saves the current details. **Finish** saves the last piece. **Finish later** closes review and discards unconfirmed edits. Saved photos and remaining review slots survive reload.
+5. Tap any piece to change details. **Edit photo** reveals lighting, rotation, edge cleanup, original comparison and replacement as available. **Save changes** commits a replacement, so keep your own originals. **Delete** requires confirmation.
 
-Keep originals outside the project folder. Photos stay in this browser profile at this exact origin. Clearing site data can erase them. Today pairs your tops and bottoms. Shoes are optional for previews. Use Swap bottoms where available and bookmark a combination to keep it.
+Clearing site data can erase this browser’s wardrobe. Today pairs tops and bottoms. Shoes are optional for previews.
 
 ### Photo processing pipeline
 
-1. **Add photos** saves originals in the current browser. New pieces start as Unsorted.
-2. **Catalog processing** starts automatically on new photos unless you turn it off. Keep the page open. The first hosted run downloads a model of about 44 MB from Hugging Face and attempts to cache it. Processing stays in your browser. For earlier imports or interrupted batches, open [Wardrobe](https://command-my-wear.vercel.app/#wardrobe) in the same browser and select **Create cutouts**. The app processes matching photos without cutouts, one at a time. It removes the background, crops and centers each piece, and suggests a color for review.
-3. **Catalog** is the default for new cutouts. It evens out lighting and softens wrinkles when you view a piece. Open a piece to switch to Studio for lighting only, Natural for a lighter touch, or Off for the unfiltered cutout. Choose **Save changes** to keep your selection. Show original displays the untouched photo.
-4. Set the category for outfit planning. For an optional backup, choose **Upload to cloud** in Wardrobe. Sign in if needed, check the piece count, select **Upload this wardrobe**, then **Confirm upload**. This transfers the whole local wardrobe, including original files and any embedded location data. No login is needed to process photos.
+1. **Add pieces** saves originals in the current browser. New pieces start as Unsorted.
+2. **Catalog processing** starts automatically on new photos unless you turn it off in Settings. Keep the page open. The first hosted run downloads a model of about 44 MB from Hugging Face and attempts to cache it. Processing stays in your browser. For earlier imports or interrupted batches, open [Wardrobe](https://command-my-wear.vercel.app/#wardrobe) in the same browser and select **Finish photos** or **Retry**. The app processes matching photos without cutouts, one at a time. It removes the background, crops and centers each piece, and suggests a color for review.
+3. **Catalog** is the default for new cutouts. It evens out lighting and softens wrinkles when you view a piece. Open a piece and choose **Edit photo** to switch to Studio for lighting only, Natural for a lighter touch, or Off for the unfiltered cutout. Choose **Save changes** to keep your selection. Show original displays the untouched photo.
+4. Set the category for outfit planning. For an optional backup, open **Settings**. Sign in if needed, check the piece count, select **Upload this wardrobe**, then **Confirm upload**. This transfers the whole local wardrobe, including original files and any embedded location data. No login is needed to process photos.
 
 Existing cutouts retain their preset or display unfiltered if none was saved. If a cutout fails, the saved original remains available.
 

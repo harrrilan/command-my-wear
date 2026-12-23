@@ -1,6 +1,6 @@
 # Production status
 
-**M1.1 complete · M1.2 complete · M1.3 hosted processing live · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 live sign-in test pending · M3 first release live**
+**M1.1 complete · M1.2 complete · M1.3 hosted processing live · M1.5 Wardrobe and Settings live · M2 in progress · [Hosted app](https://command-my-wear.vercel.app) · M1.4 live sign-in test pending · M3 first release live**
 
 Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub delivery rules](../AGENTS.md) for publishing and verification. The current deliverables are the [documentation set](README.md), [responsive identity study](identity.html) and [agent instructions](../AGENTS.md). The [prototype](../src/main.tsx) uses nine placeholder garment illustrations. Bookmarks and the daily choice persist in this browser. Personal pieces persist locally.
 
@@ -22,16 +22,21 @@ Git tracks main at https://github.com/harrrilan/command-my-wear. See [GitHub del
 | M1.2 · Local capture | Complete | Add one sample photo, correct its category and color, reload and edit the saved item. A photo alone is enough. |
 | M1.3 · Batch processing | In progress | Process ten test photos locally, review cutouts, retry failures and keep originals. Check light, dark and patterned pieces with zero paid AI calls. |
 | M1.4 · Private sync | In progress | Sign in, capture on a phone and review on desktop. Confirm isolation and deletion using test images before importing personal clothes. Run [W1–W3 and P1](evaluation.md). |
-
-Use current photos as placeholders. Focus on personal outfit combinations and local bookmarks. Defer further image work. Private sync is manual.
+| M1.5 · Wardrobe experience | Live | Local layouts passed at 390, 768 and 1440px. Hosted upload and simulated sync checks passed. |
 
 ## Current sequence
 
 1. Style Discovery and local pairing preferences (first release complete).
 2. Local matching and explanation update complete. Wear history and calendar first release complete.
 3. Weather dashboard complete. Travel released. Private sync validation still pending.
-4. Revisit photography after those flows. Keep cutouts optional.
+4. Check physical phone capture and real owner backup with a disposable piece. Keep cutouts optional.
+
 ## Change log
+
+- M1.5 live · [Wardrobe](https://command-my-wear.vercel.app/#wardrobe) now offers Add pieces, on-device processing, resumable review and a compact editor. [Settings](https://command-my-wear.vercel.app/#settings) holds Catalog preferences and opt-in automatic sync. Manual transfer remains the default.
+  - Local build, CUTOUT=1 checks, weather and travel passed. Review now stacks on phones after the initial layout squeezed the form beside the photo. The production test checks image position.
+  - Hosted Chrome passed sample import, interrupted model recovery, cached processing, review and reload. Mocked Supabase checks on the hosted client covered round-trip photo bytes, consent, automatic updates, file reuse, conflict protection and manual approval for cloud removal. No personal photos or real account were used.
+  - Next, check physical Safari capture, mixed fabrics and real owner sign-in and restore with a disposable item. Measure sync latency before importing the full wardrobe. Vite reports a main bundle over 500 kB minified.
 
 - M1.3 hosted processing live · New imports use automatic Catalog processing with an opt-out. Wardrobe offers manual retry and the confirmed cloud upload path. Build and local regression checks passed at 390, 768 and 1440px. Production Chrome passed corrupt download recovery, model caching, automatic processing and simulated Supabase backup and restore of original and cutout bytes. Next, verify Safari on a physical phone, a mixed batch and a live owner backup with a disposable item.
 

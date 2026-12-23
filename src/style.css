@@ -75,10 +75,8 @@ dialog .link{display:block}
 }
 @media(max-width:374px){.controls span{display:none}}
 h2{font:normal 32px/1.1 var(--serif);letter-spacing:-.04em;margin:0}
-.importer{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#e9e5db;padding:22px;flex-wrap:wrap}
-.importer p,.feedback{font-size:14px;color:var(--slate);margin:6px 0 0;overflow-wrap:anywhere}
+.feedback{font-size:14px;color:var(--slate);margin:6px 0 0;overflow-wrap:anywhere}
 .feedback{margin:12px 0 18px}
-.samples{border-top:1px solid var(--rule);padding-top:24px;margin:30px 0 16px}
 .gallery img.personalPhoto,dialog img.personalPhoto{padding:0}
 .gallery button{overflow-wrap:anywhere}
 dialog form{padding:24px}
@@ -87,7 +85,6 @@ dialog form .close{background:var(--paper);top:8px;right:8px}
 dialog label{display:block;font-size:14px;margin-top:14px}
 dialog input,select{display:block;width:100%;font:16px system-ui;min-height:44px;background:transparent;color:inherit}
 button:disabled{opacity:.55;cursor:wait}
-@media(max-width:600px){.importer .primary{width:100%}}
 .tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 dialog .tools{justify-content:space-between}
 dialog form img.personalPhoto{width:min(100%,32svh);height:auto;margin:auto}
@@ -143,7 +140,3 @@ img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighti
 .gallery img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighting=Natural]),dialog img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighting=Natural]){background:transparent}
 dialog img[data-lighting=Processing]~.lighting::after{content:"Adjusting lighting…";display:block}
 dialog img[data-lighting=Unavailable]~.lighting::after{content:"Lighting unavailable. Showing the unfiltered cutout.";display:block}
-.importer a{color:inherit}
-.autoCatalog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin-top:6px}
-.autoCatalog input{width:18px;height:18px;min-height:0;accent-color:var(--moss);margin:0}
-.importer .tools{flex-wrap:wrap}

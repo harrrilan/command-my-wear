@@ -2,17 +2,15 @@
 
 Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing three fixture looks, bookmarking, choosing and undoing an outfit, searching nine garments by name or color, filtering by category and opening related looks. State resets on reload. M1.2 adds single or multiple photo import, local persistence, optional name, category and color, editing, search and confirmed deletion. Personal pieces and sample pieces are separate. The earlier M1.1 reset behavior is superseded by local bookmarks and daily selection. Today now ranks up to three combinations by color contrast and variety. Obvious trouser names in Unsorted can participate without changing inventory. Shoes are optional for previews. Swap bottoms cycles alternatives when a top appears once. Unbookmarked swaps reset on reload. The other flows below remain targets.
 
-## M1.4 · Manual private sync
+## M1.5 · Wardrobe and Settings
 
-Sync supports passwordless email sign-in for new and returning users, explicit upload and download confirmations, cloud version inspection and sign-out. Each browser retains its own local data. Automatic syncing, merging edits and live owner verification remain outside this first implementation.
+Wardrobe displays samples until the first personal import. Add pieces opens camera, single and batch options. Decodable photos save individually before optional Catalog processing. Failed imports identify the files to retry. Finish photos works on the filtered selection. Review pieces opens the remaining queue on demand. Swipe or arrow through one garment at a time. Save category, color and name with Keep & next or Finish. Finish later retains committed changes and photos. Open a piece for Edit photo or More details.
 
-## M1 · Add and find clothes
+Settings contains account, storage and Catalog preferences. Passwordless email sign-in and confirmed manual transfers remain available. Automatic sync requires an explicit choice per browser. Mixed edits pause sync. Cloud removals need manual confirmation. Live owner verification is pending.
 
-- On either device, add one photo or select many. Support continuous camera capture where available, a file picker everywhere and drag-and-drop on desktop. Show a thumbnail immediately and allow the next capture.
-- Save with a photo alone. Suggest category and color. Show one compact row per photo in review, with an expand action for brand, tagged size, fit, fabric, season, notes and purchase details. Derive wear count and last worn from history.
-- Begin with tops, bottoms, one-pieces, outerwear, shoes, accessories and unsorted. Allow manual correction, multi-select edits, undo and per-photo retry. A suspected duplicate offers compare, keep both or discard the new copy.
-- Save all ready items together. Keep failures visible and preserve the originals. Unsorted pieces stay searchable and can be classified later.
-- Wardrobe supports search, category and color filters, availability, edit, archive and delete. Add a label photo optionally for size and care details later. A white shirt needs enough contrast to inspect its edges.
+## Future wardrobe work
+
+Explore continuous capture, desktop drop, automatic category suggestions, duplicate comparison, bulk edits, undo, archiving and optional size labels. Keep photo-only entry.
 
 ## M2 · Discover style and dress today
 
@@ -33,10 +31,6 @@ Sync supports passwordless email sign-in for new and returning users, explicit u
 **Further outfit controls.** Tap a garment to swap it, lock a favorite or build around an item from Wardrobe. Preserve locks and state why a combination cannot work. “Save” bookmarks a look. “Wear this” records the final pieces for the selected day. Allow undo and a second intentional outfit on the same day. Show history in Calendar. Skip a look or swap bottoms if something is unavailable. No laundry tracking.
 
 **When there is too little data.** Show fewer valid looks and say what would help, for example “Add shoes to finish this look.” Allow a partial preview. Offer manual weather and occasion controls. Never assume office attendance or location.
-
-### On-device processing and cloud backup
-
-New uploads run Catalog processing by default. Turning it off saves originals only and the preference stays in this browser. Create cutouts processes the current filtered set of unprocessed originals. Upload to cloud opens Sync and requires owner sign-in and explicit confirmation for the full wardrobe. Transfers wait until local processing finishes.
 
 ### Local photo finishes
 

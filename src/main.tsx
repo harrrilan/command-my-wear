@@ -1,7 +1,7 @@
 import { Travel } from './Travel'
 import { Sync } from './Sync'
 import {WeatherPanel} from './WeatherPanel'
-import { useEffect, useRef, useState } from 'react'
+import { useMemo, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 import {Calendar} from './Calendar'
@@ -11,6 +11,7 @@ import type { Garment } from './storage'
 import { Style } from './Style'
 import { candidates, combinations, isBottom, preferences, weatherMatch, type Conditions, type Votes } from './looks'
 import { Personal, groups, Photo } from './Personal'
+import './wardrobe.css'
 
 const clothes = {
   tee: ['Pocket tee', 'Tops', 'Ivory'],
@@ -30,14 +31,14 @@ const samples: {name:string, pieces: Item[]}[] = [
   {name:'Open collar', pieces:['shirt','cream','loafers']},
   {name:'After hours', pieces:['jacket','denim','sneakers']}
 ]
-const tabs = ['Today','Wardrobe','Style','Saved','Calendar','Travel','Sync']
+const tabs = ['Today','Wardrobe','Style','Saved','Calendar','Travel','Settings']
 const categories = ['All', ...groups]
 
 function Piece({id}: {id:Item}) {
   return <img src={'/garments/'+id+'.svg'} alt={clothes[id][2]+' '+clothes[id][0]} draggable={false}/>
 }
 function App(){
-  const [page,setPage]=useState(location.hash==='#travel'?'Travel':location.hash==='#sync'?'Sync':location.hash==='#calendar'?'Calendar':location.hash==='#wardrobe'?'Wardrobe':location.hash==='#style'?'Style':'Today')
+  const [page,setPage]=useState(location.hash==='#travel'?'Travel':['#sync','#settings'].includes(location.hash)?'Settings':location.hash==='#calendar'?'Calendar':location.hash==='#wardrobe'?'Wardrobe':location.hash==='#style'?'Style':'Today')
   const [processing,setProcessing]=useState(true)
   const [pieces,setPieces]=useState<Garment[]>([])
   const [demo,setDemo]=useState(false)
@@ -54,7 +55,7 @@ function App(){
   const date=new Date(today+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
   const day=dayNumber(today)
   const travel=page==='Travel'
-  const sync=page==='Sync'
+  const sync=page==='Settings'
   const calendar=page==='Calendar'
   const [conditions,setConditions]=useState<Conditions>()
   const [events,setEvents]=useState(loadHistory)
@@ -95,6 +96,11 @@ function App(){
     setCurrent(0)
   }
   const options=candidates(pieces,day,conditions)
+  const addRef=useRef<HTMLDialogElement>(null)
+  const [auto,setAuto]=useState(()=>localStorage.getItem('autoCatalog')!=='off')
+  const [editing,setEditing]=useState(false)
+  const [transfer,setTransfer]=useState(false)
+  const changes=useMemo(()=>({pieces,votes,saved,events}),[pieces,votes,saved,events])
   const assess=preferences(options,votes,pairAge)
   const picks=combinations(options,votes,3,recent,conditions,pairAge)
   const bottoms=pieces.filter(isBottom)
@@ -132,13 +138,13 @@ function App(){
   const choice=looks[selected]?.id.startsWith('sample')?sample:daily?.look||''
   const chosen=resolve(choice)
   const matches=items.filter(id=>(filter==='All'||clothes[id][1]===filter)&&clothes[id].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
-  useEffect(()=>{history.replaceState(null,'',travel?'#travel':sync?'#sync':calendar?'#calendar':wardrobe?'#wardrobe':style?'#style':location.pathname)},[page])
+  useEffect(()=>{history.replaceState(null,'',travel?'#travel':sync?'#settings':calendar?'#calendar':wardrobe?'#wardrobe':style?'#style':location.pathname)},[page])
   function advance(by:number){
     setCurrent(visible[(visible.indexOf(selected)+by+visible.length)%visible.length])
   }
   useEffect(()=>{
     function key(e:KeyboardEvent){
-      if(travel||sync||document.querySelector('dialog[open]')||calendar||style||wardrobe||!visible.length||modal.current?.open||e.altKey||e.ctrlKey||e.metaKey) return
+      if(transfer||travel||sync||document.querySelector('dialog[open]')||calendar||style||wardrobe||!visible.length||modal.current?.open||e.altKey||e.ctrlKey||e.metaKey) return
       if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
         e.preventDefault()
         advance(e.key==='ArrowRight'?1:-1)
@@ -148,15 +154,16 @@ function App(){
     return ()=>window.removeEventListener('keydown',key)
   })
   return <>
-    <header><div className="brand">Command My Wear</div>
+    {transfer&&<div className="syncNotice" role="status">Syncing wardrobe…</div>}
+    <header inert={transfer}><div className="brand">Command My Wear</div>
       <nav>{tabs.map(t=><button key={t} aria-current={page===t?'page':undefined} onClick={()=>{setCurrent(0);setDemo(false);setPage(t)}}>{t}</button>)}</nav>
       <span className="date">{date}</span>
     </header>
-    <main>
+    <main inert={transfer&&!sync}>
       {page==='Today'&&<WeatherPanel onChange={setConditions}/>}
       <section className="intro">
-        <h1>{travel?'Travel planner':sync?'Private sync':calendar?'Wear history':style?'Style discovery':wardrobe?'Wardrobe':page==='Saved'?'Saved looks':'Today’s outfits'}</h1>
-        {wardrobe?<input type="search" placeholder="Search pieces or colors" aria-label="Search wardrobe" value={query} onChange={e=>setQuery(e.target.value)}/>:
+        <h1>{travel?'Travel planner':sync?'Settings':calendar?'Wear history':style?'Style discovery':wardrobe?'Wardrobe':page==='Saved'?'Saved looks':'Today’s outfits'}</h1>
+        {wardrobe?<button className="primary addPieces" disabled={processing} onClick={()=>addRef.current?.showModal()}><span aria-hidden>＋ </span>Add pieces</button>:
           !travel && !sync && !calendar && !style && visible.length>1 && <div className="controls">
             <span aria-live="polite">{visible.indexOf(selected)+1} / {visible.length}</span>
             {[-1,1].map(n=><button key={n} aria-label={n===1?'Next look':'Previous look'} onClick={()=>advance(n)}>
@@ -164,14 +171,15 @@ function App(){
             </button>)}
           </div>}
       </section>
-      <div hidden={!wardrobe}>
-        <div className="filters">{categories.map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div>
-        <Personal busy={processing} setBusy={setProcessing} openSync={()=>setPage('Sync')} stats={stats} onItems={setPieces} query={query} filter={filter} reset={()=>{setQuery('');setFilter('All')}}/>
-        <h2 className="samples">Sample pieces</h2>
+      <div hidden={!wardrobe} className="collection">
+        <div className="browse"><input type="search" placeholder="Search pieces or colors" aria-label="Search wardrobe" value={query} onChange={e=>setQuery(e.target.value)}/>
+        <div className="filters">{categories.map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div></div>
+        <Personal busy={processing} setBusy={setProcessing} auto={auto} addRef={addRef} setEditing={setEditing} stats={stats} onItems={setPieces} query={query} filter={filter} reset={()=>{setQuery('');setFilter('All')}}/>
+        {!pieces.length&&<><p className="sampleLabel">Sample collection <span>Add your first piece to make this space yours.</span></p>
         <div className="gallery">{matches.map(id=><button key={id} data-item={id} onClick={()=>{setDetail(id);modal.current?.showModal()}}>
           <Piece id={id}/><strong>{clothes[id][0]}</strong>{clothes[id][2]}
         </button>)}</div>
-        {!matches.length&&<p>No matching samples. <button className="link" onClick={()=>{setQuery('');setFilter('All')}}>Clear filters</button></p>}
+        {!matches.length&&<p>No matching samples. <button className="link" onClick={()=>{setQuery('');setFilter('All')}}>Clear filters</button></p>}</>}
       </div>
       {style&&<Style key={options.length} options={options} votes={votes} update={updateVotes} go={setPage}/>}
       {notice&&<p role="alert">{notice}</p>}
@@ -187,7 +195,21 @@ function App(){
           save={look=>record({id:crypto.randomUUID(),date:logging,look})}/>}
       </>}
       {travel&&<Travel items={pieces} votes={votes} add={()=>setPage('Wardrobe')}/>}
-      {sync&&<Sync processing={processing} count={pieces.length}/>}
+      <div hidden={!sync}>
+        <Sync processing={processing||editing||!!logging} count={pieces.length} changes={changes} active={sync} onTransfer={setTransfer}/>
+        <section className="photoSettings">
+          <h2>Photos</h2>
+          <div>
+            <label><input type="checkbox" checked={auto} disabled={processing||transfer} onChange={e=>{
+              setAuto(e.target.checked)
+              try{localStorage.setItem('autoCatalog',e.target.checked?'on':'off')}catch{ /* Session only */ }
+            }}/>Catalog processing</label>
+            <p>Remove backgrounds, balance light and soften wrinkles on this device. You can always switch back to the original.</p>
+            <small><a href="https://huggingface.co/briaai/RMBG-1.4" target="_blank" rel="noreferrer">BRIA RMBG 1.4</a> · Personal use · 44 MB on first use</small>
+            <p>Photos in this browser · {(pieces.reduce((n,p)=>n+p.photo.size+(p.cutout?.size||0),0)/1e6).toFixed(1)} MB. Clearing site data removes local copies. Keep your originals.</p>
+          </div>
+        </section>
+      </div>
       {!travel&&!sync&&!calendar&&!style&&!wardrobe&&<>
         {page==='Today'&&!pieces.length&&conditions&&<p className="demoNote">Sample looks · Add your own pieces in Wardrobe for personal matches.</p>}
         {page==='Today'&&pieces.length>0&&<div className="rotation">
@@ -245,7 +267,7 @@ function App(){
         </div>}
       </>}
     </main>
-    <footer>{travel?'Your trip and packing progress stay in this browser.':style?'Style preferences stay in this browser.':wardrobe?'Keep your originals. Clearing site data removes your local copies.':'Bookmarks and daily choices stay in this browser.'}</footer>
+    {travel&&<footer>Your trip and packing progress stay in this browser.</footer>}
     <dialog ref={modal} aria-label="Piece details" onClick={e=>{if(e.target===e.currentTarget) modal.current?.close()}}>
       {detail&&<div><button className="close" aria-label="Close" onClick={()=>modal.current?.close()}>×</button><Piece id={detail}/>
         <strong>{clothes[detail][0]}</strong>{clothes[detail][2]} · {clothes[detail][1]}

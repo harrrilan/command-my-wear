@@ -20,14 +20,14 @@ Use Times New Roman, Times, serif for the masthead, 48–108px display title, 27
 
 ## Two layouts, one wardrobe
 
-M1.1 uses Today, Wardrobe and Saved only. Phones show one full look with swipe and arrow controls. The following table describes the broader product target.
+The header includes Today, Wardrobe, Style, Saved, Calendar, Travel and Settings. Phones show one full look with swipe and arrow controls. The following table describes the broader product target.
 
 | Surface | Desktop | Phone |
 | --- | --- | --- |
-| Navigation | Persistent header with Today, Wardrobe, Outfits, Trips, Me and Add | Bottom tabs plus reachable Add |
+| Navigation | Header with date where space permits | Compact header and reachable Add pieces |
 | Today | Three aligned looks with actions on the selected outfit | One full look, position indicator, swipe and buttons |
-| Wardrobe | Filter rail, multi-select grid, side inspector | Two-column grid, filter sheet, camera shortcut |
-| Review | Batch grid and shared editor | Capture strip and review queue |
+| Wardrobe | Underlined categories, search and ivory gallery | Two-column gallery and scrolling categories |
+| Review | Garment beside short form | Swipeable photo above short form |
 | Trips | Itinerary beside packing list | Day selector and packing tab with saved progress |
 
 Start with a single column below 760px, then adapt to content. Test at 390, 768 and 1440px and with zoom. All core tasks should work at every width. Keep keyboard focus visible, controls at least 44px tall, descriptive garment labels, reduced motion support and text equivalents for every gesture. Check normal text contrast at 4.5:1 or greater.
@@ -36,7 +36,11 @@ Start with a single column below 760px, then adapt to content. Test at 390, 768 
 
 Today opens with an illustrated landscape, current conditions and a six-hour strip. On phones the landscape sits below the weather text. Keep the swipeable outfit selection directly below the forecast. Share screenshots of visible stages in chat for remote review using an isolated sample wardrobe.
 
-## Sync
+## Adding pieces
+
+Give Add pieces the only solid moss action above the gallery. Use a simple camera and library menu. Show processing progress inline, then offer Review pieces without opening a dialog automatically. Place advanced controls under Edit photo and More details. Keep technical details in Settings.
+
+## Settings
 
 Place local counts on a moss panel alongside account and cloud controls. Stack panels on phones. Display version and last update before explicit transfer confirmation. Keep sign-out and local retention notices visible.
 
