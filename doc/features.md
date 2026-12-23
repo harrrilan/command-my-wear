@@ -34,6 +34,10 @@ Sync supports passwordless email sign-in for new and returning users, explicit u
 
 **When there is too little data.** Show fewer valid looks and say what would help, for example “Add shoes to finish this look.” Allow a partial preview. Offer manual weather and occasion controls. Never assume office attendance or location.
 
+### On-device processing and cloud backup
+
+New uploads run Catalog processing by default. Turning it off saves originals only and the preference stays in this browser. Create cutouts processes the current filtered set of unprocessed originals. Upload to cloud opens Sync and requires owner sign-in and explicit confirmation for the full wardrobe. Transfers wait until local processing finishes.
+
 ### Local photo finishes
 
 Lighting applies only to cutouts. Newly created cutouts use Catalog by default. Existing pieces retain their saved settings. A saved preset follows the piece into recommendations, history and trips. Natural reduces a portion of broad shading, Studio corrects most of it and Catalog additionally softens creases. Choose Off for patterns, color blocks, intentional shading or dark garments when corrections look inaccurate. Fine folds and strong creases may remain. The original and unfiltered cutout remain accessible.

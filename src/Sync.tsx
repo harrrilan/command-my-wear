@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react'
 import {client,loginResult,readCloud,transfer,type Snapshot} from './cloud'
 import './sync.css'
 
-export function Sync({count}:{count:number}){
+export function Sync({count,processing}:{count:number,processing:boolean}){
   const [email,setEmail]=useState('')
   const [sent,setSent]=useState(false)
   const [remaining,setRemaining]=useState(0)
@@ -59,7 +59,7 @@ export function Sync({count}:{count:number}){
     finally{work(false)}
   }
   async function sync(){
-    if(!action||busy)return
+    if(!action||busy||processing)return
     work(true)
     try{
       await transfer(uid,action,cloud?.revision||0,setMessage)
@@ -77,9 +77,9 @@ export function Sync({count}:{count:number}){
     </div>
     <div className="syncForm">
       {uid?<><h2>Private cloud copy</h2>
-        {cloud!==undefined&&<>
+        {processing?<p role="status">Preparing your wardrobe. Transfers will be available when it’s ready.</p>:cloud!==undefined&&<>
           <p>{cloud?cloud.payload.items.length+(cloud.payload.items.length===1?' piece':' pieces')+' · Version '+cloud.revision+' · '+new Date(cloud.updated_at).toLocaleString():'No backup yet. Start on the device with your clothes.'}</p>
-          <p>Sync includes original photos, cutouts, garment details, style ratings, bookmarks and wear history. Use a trusted device. Signing out leaves local copies here.</p>
+          <p>Sync includes original photos (including any embedded location data), cutouts, garment details, style ratings, bookmarks and wear history. Use a trusted device. Signing out leaves local copies here.</p>
           {action?<><p>{action==='upload'?'Save this device’s wardrobe to Supabase and replace its previous cloud version?':'Replace this browser’s synced wardrobe with the cloud copy?'}</p>
             <button className="primary" disabled={busy} onClick={sync}>{action==='upload'?'Confirm upload':'Confirm download'}</button>
             <button className="link" disabled={busy} onClick={()=>setAction(undefined)}>Cancel</button></>:<>

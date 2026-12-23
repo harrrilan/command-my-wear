@@ -58,6 +58,10 @@ For the master prompt, try a feature change, a docs-only change and a failed tes
 
 Run npm run travel with Vite running, or supply BASE_URL. The isolated seven-day closet tests activity changes, a pinned jacket, deduplication, swaps, reload, transit, cancel, date limits and partial or failed simulated forecasts. The planner fixtures also cover small wardrobes and extended rotation. Screenshots use bundled illustrations. Live delivery, real clothing suitability and trip sync are outside this test.
 
+## Hosted photo flow
+
+Run node scripts/upload-check.mjs against a local production preview on port 4173 or set BASE_URL to the hosted site. It rejects a simulated corrupt model, retries an existing garment after reload, verifies a second automatic import with the cached model and opens the sign-in screen without transferring photos. Run npm run sync with the local model installed or against production. Mock storage checks original and cutout bytes separately in two browser profiles and confirms that Catalog survives the round trip. Use bundled samples only.
+
 ## Lighting and wrinkles
 
 Run npm run check for the [synthetic lighting tests](../scripts/lighting.mjs). They compare gradient, shadow, white label, alpha, weave, dark fabric and crease contrast. With the local model installed and Vite running, set CUTOUT=1 to verify that new cutouts start in Catalog, Show original bypasses the preset, and a saved Studio override survives reload in the editor, Style, Today and Calendar. Inspect seams, labels, color and folds separately with private photos. One successful plain garment does not establish performance on prints.

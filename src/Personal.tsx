@@ -33,12 +33,12 @@ export function Photo({item}:{item:Garment}) {
   return <img ref={image} style={{transform:'rotate('+(item.turns||0)*90+'deg)'}} className="personalPhoto" alt={item.name||'Clothing photo'} loading="lazy"/>
 }
 
-export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{count:number,last:string}>,onItems:(items:Garment[])=>void,query:string,filter:string,reset:()=>void}) {
+export function Personal({query,filter,reset,onItems,stats,openSync,setBusy,busy}:{openSync:()=>void,busy:boolean,setBusy:(v:boolean)=>void,stats:Map<string,{count:number,last:string}>,onItems:(items:Garment[])=>void,query:string,filter:string,reset:()=>void}) {
   const picker=useRef<HTMLInputElement>(null)
   const editor=useRef<HTMLDialogElement>(null)
   const [items,setItems]=useState<Garment[]>([])
   useEffect(()=>onItems(items),[items,onItems])
-  const [busy,setBusy]=useState(true)
+  const [auto,setAuto]=useState(()=>localStorage.getItem('autoCatalog')!=='off')
   const [message,setMessage]=useState('Opening your wardrobe…')
   const [draft,setDraft]=useState<Garment>()
   const [error,setError]=useState('')
@@ -56,6 +56,7 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
     setBusy(true)
     reset()
     const failures:string[]=[]
+    const added:Garment[]=[]
     for(const [i,file] of files.entries()){
       setMessage('Adding photo '+(i+1)+' of '+files.length+'…')
       const url=URL.createObjectURL(file)
@@ -71,26 +72,33 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
       try {
         const item={id:crypto.randomUUID(),photo:file,name:'',color:'',category:'Unsorted',created:Date.now()}
         await saveGarment(item)
+        added.push(item)
         setItems(old=>[item,...old])
       } catch {
         failures.push(file.name+' could not save. Check browser storage and try again.')
       }
     }
-    setMessage('Saved '+(files.length-failures.length)+' of '+files.length+' in this browser. '+failures.join(' '))
+    const summary='Saved '+added.length+' of '+files.length+' in this browser. '+failures.join(' ')
+    if(auto&&added.length)return processBatch(added,summary+' ')
+    setMessage(summary)
     setBusy(false)
   }
 
-  async function processBatch(batch:Garment[]){
+  async function processBatch(batch:Garment[],summary=''){
     setBusy(true)
     let failed=0
     let worker:Worker|undefined
     try {
       worker=new Worker(new URL('./cutout.worker.ts',import.meta.url),{type:'module'})
       for(const [i,item] of batch.entries()){
-        setMessage('Cutting out '+(i+1)+' of '+batch.length+' locally…')
+        setMessage(summary+'Cutting out '+(i+1)+' of '+batch.length+' locally…')
         const result=await new Promise<{cutout:Blob,suggestion:string}|null>((resolve,reject)=>{
-          const timer=setTimeout(()=>reject(Error('Timed out')),90000)
-          worker!.onmessage=e=>{clearTimeout(timer);resolve(e.data)}
+          const timer=setTimeout(()=>reject(Error('Timed out')),150000)
+          worker!.onmessage=e=>{
+            clearTimeout(timer)
+            if(e.data==='unavailable')reject(Error('Model unavailable'))
+            else resolve(e.data)
+          }
           worker!.onerror=()=>{clearTimeout(timer);reject(Error('Worker failed'))}
           worker!.postMessage(item.photo)
         })
@@ -101,9 +109,9 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
           setItems(old=>old.map(row=>row.id===item.id?updated:row))
         } catch {failed++}
       }
-      setMessage(failed?failed+' failed. Originals kept. Check local model or storage and retry.':'Cutouts ready. Open any piece to compare or rotate.')
+      setMessage(summary+(failed?failed+' failed. Originals kept. Check storage and retry.':'Cutouts ready. Open a piece to set its category or change the lighting.'))
     } catch {
-      setMessage('Processing interrupted. Originals kept. Retry remaining photos.')
+      setMessage(summary+'Processing interrupted. Originals kept. Check your connection and use Create cutouts to retry.')
     } finally {
       worker?.terminate()
       setBusy(false)
@@ -134,14 +142,21 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
   return <>
     <section className="importer">
       <div><h2>My pieces{items.length?' ('+items.length+')':''}</h2>
-        <p>One piece per photo. Choose several at once. Originals stay in this browser.</p></div>
+        <p>One piece per photo. Saved here until you confirm a cloud upload.</p>
+        <label className="autoCatalog"><input type="checkbox" checked={auto} disabled={busy} onChange={e=>{
+          setAuto(e.target.checked)
+          try{localStorage.setItem('autoCatalog',e.target.checked?'on':'off')}catch{ /* Session only. */ }
+        }}/>Catalog processing</label>
+        <p>Removes backgrounds and softens wrinkles on this device.<br/>
+          <a href="https://huggingface.co/briaai/RMBG-1.4" target="_blank" rel="noreferrer">BRIA RMBG 1.4</a> · Personal use · 44 MB on first use</p></div>
       <input hidden ref={picker} type="file" multiple accept="image/*" onChange={e=>{
         const files=Array.from(e.target.files||[])
         e.target.value=''
         void add(files)
       }}/>
       <div className="tools">
-      {import.meta.env.DEV&&!!pending.length&&<button className="link" disabled={busy} onClick={()=>processBatch(pending)}>Create cutouts ({pending.length})</button>}
+      {items.length>0&&<button className="link" disabled={busy} onClick={openSync}>Upload to cloud</button>}
+      {!!pending.length&&<button className="link" disabled={busy} onClick={()=>processBatch(pending)}>Create cutouts ({pending.length})</button>}
       <button className="primary" disabled={busy} onClick={()=>picker.current?.click()}>Add photos</button></div>
     </section>
     <p className="feedback" role="status">{message}</p>

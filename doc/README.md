@@ -52,13 +52,13 @@ Keep originals outside the project folder. Photos stay in this browser profile a
 ### Photo processing pipeline
 
 1. **Add photos** saves originals in the current browser. New pieces start as Unsorted.
-2. On the local development site, select **Create cutouts**. The app processes matching photos without cutouts, one at a time. It removes the background, crops and centers each piece, and suggests a color for review.
+2. **Catalog processing** starts automatically on new photos unless you turn it off. Keep the page open. The first hosted run downloads a model of about 44 MB from Hugging Face and attempts to cache it. Processing stays in your browser. For earlier imports or interrupted batches, open [Wardrobe](https://command-my-wear.vercel.app/#wardrobe) in the same browser and select **Create cutouts**. The app processes matching photos without cutouts, one at a time. It removes the background, crops and centers each piece, and suggests a color for review.
 3. **Catalog** is the default for new cutouts. It evens out lighting and softens wrinkles when you view a piece. Open a piece to switch to Studio for lighting only, Natural for a lighter touch, or Off for the unfiltered cutout. Choose **Save changes** to keep your selection. Show original displays the untouched photo.
-4. Set the category for outfit planning. Cloud upload remains a separate, confirmed action in Sync.
+4. Set the category for outfit planning. For an optional backup, choose **Upload to cloud** in Wardrobe. Sign in if needed, check the piece count, select **Upload this wardrobe**, then **Confirm upload**. This transfers the whole local wardrobe, including original files and any embedded location data. No login is needed to process photos.
 
-Existing cutouts retain their preset or display unfiltered if none was saved. Hosted uploads still save the original only.
+Existing cutouts retain their preset or display unfiltered if none was saved. If a cutout fails, the saved original remains available.
 
-Cutouts remain experimental. To reproduce the local setup, review the [BRIA RMBG 1.4 model terms](https://huggingface.co/briaai/RMBG-1.4) for non-commercial use and run `npm run model` before starting Vite. The 44 MB weights are excluded from Git. Keep builds with these weights local. Normal wardrobe and outfit features work without the model.
+Cutouts remain experimental. Review the [BRIA RMBG 1.4 model terms](https://huggingface.co/briaai/RMBG-1.4) for non-commercial use. For local development only, run `npm run model` before starting Vite. The 44 MB weights are excluded from Git. Keep builds with these weights local. Normal wardrobe and outfit features work without the model.
 
 ## Project documents
 

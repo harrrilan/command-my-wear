@@ -143,3 +143,7 @@ img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighti
 .gallery img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighting=Natural]),dialog img.personalPhoto:is([data-lighting=Studio],[data-lighting=Catalog],[data-lighting=Natural]){background:transparent}
 dialog img[data-lighting=Processing]~.lighting::after{content:"Adjusting lighting…";display:block}
 dialog img[data-lighting=Unavailable]~.lighting::after{content:"Lighting unavailable. Showing the unfiltered cutout.";display:block}
+.importer a{color:inherit}
+.autoCatalog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin-top:6px}
+.autoCatalog input{width:18px;height:18px;min-height:0;accent-color:var(--moss);margin:0}
+.importer .tools{flex-wrap:wrap}

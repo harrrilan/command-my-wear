@@ -4,11 +4,35 @@ const browser=await chromium.launch({channel:'chrome'})
 try{
   let snapshot=null
   let photo
+  let cutout
+  const objects=new Map()
   for(const width of [1280,390]){
     const page=await browser.newPage({viewport:{width,height:880}})
     page.setDefaultTimeout(6000)
     await page.goto((process.env.BASE_URL||'http://127.0.0.1:5173')+'/#sync')
     const button=name=>page.getByRole('button',{name,exact:true})
+    const catalog=page.locator('[data-personal] img[data-lighting=Catalog]')
+    async function imageBytes(locator){
+      return Buffer.from(await locator.evaluate(async img=>{
+        await img.decode()
+        return Array.from(new Uint8Array(await (await fetch(img.src)).arrayBuffer()))
+      }))
+    }
+    async function inspectPiece(){
+      await page.locator('[data-personal] img').scrollIntoViewIfNeeded()
+      await catalog.waitFor({timeout:20000})
+      await catalog.evaluate(img=>img.decode())
+      await catalog.click()
+      const editor=page.getByRole('dialog',{name:'Edit piece'})
+      assert.equal(await button('Catalog').getAttribute('aria-pressed'),'true')
+      await button('Off').click()
+      const raw=await imageBytes(editor.locator('img[data-lighting=Off]'))
+      await button('Show original').click()
+      await button('Show cutout').waitFor()
+      assert.ok(photo.equals(await imageBytes(editor.locator('img'))),'Original bytes are unchanged')
+      await button('Close').click()
+      return raw
+    }
     async function shot(name){
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       await page.screenshot({path:'test-results/'+name+'-'+width+'.png',fullPage:true})
@@ -46,8 +70,19 @@ try{
         return route.fulfill({json:{revision:snapshot.revision}})
       }
       if(path.includes('/storage/v1/object/')){
-        if(route.request().method()==='GET')return route.fulfill({body:photo,contentType:'image/png'})
-        assert.ok(route.request().postDataBuffer().includes(photo))
+        const key=path.split('/wardrobe-private/')[1]
+        assert.ok(key?.startsWith(uid+'/'))
+        if(route.request().method()==='GET'){
+          assert.ok(objects.has(key))
+          return route.fulfill({body:objects.get(key),contentType:'image/png'})
+        }
+        const type=route.request().headers()['content-type']
+        const body=route.request().postDataBuffer()
+        const form=await new Response(body,{headers:{'content-type':type}}).formData()
+        const file=[...form.values()].find(value=>typeof value!=='string')
+        assert.equal(file.type,'image/png')
+        assert.ok(!objects.has(key))
+        objects.set(key,Buffer.from(await file.arrayBuffer()))
         return route.fulfill({json:{Key:path}})
       }
       return route.fulfill({json:user})
@@ -71,15 +106,27 @@ try{
     }
     if(width===1280){
       await button('Wardrobe').click()
+      assert.ok(await page.getByRole('checkbox',{name:'Catalog processing'}).isChecked())
       photo=await page.locator('[data-item="tee"] img').screenshot()
-      await page.locator('input[type=file]').setInputFiles({name:'demo.png',mimeType:'image/png',buffer:photo})
-      await page.getByText(/Saved 1 of 1/).waitFor()
-      await button('Sync').click()
+      await page.locator('input[accept="image/*"]').setInputFiles({name:'demo.png',mimeType:'image/png',buffer:photo})
+      await page.getByText(/Cutouts ready/).waitFor({timeout:120000})
+      cutout=await inspectPiece()
+      assert.equal(cutout.toString('ascii',1,4),'PNG')
+      assert.ok(!photo.equals(cutout))
+      await shot('CatalogUpload')
+      await button('Upload to cloud').click()
       await button('Upload this wardrobe').click()
       assert.equal(snapshot,null)
+      assert.equal(objects.size,0)
       await button('Confirm upload').click()
       await page.getByText('Your wardrobe is saved privately.').waitFor()
       assert.equal(snapshot.payload.items.length,1)
+      const item=snapshot.payload.items[0]
+      assert.equal(item.lighting,'Catalog')
+      assert.notEqual(item.photo,item.cutout)
+      assert.equal(objects.size,2)
+      assert.ok(photo.equals(objects.get(item.photo)))
+      assert.ok(cutout.equals(objects.get(item.cutout)))
     }
     await button('Download cloud copy').waitFor()
     await shot('Cloud')
@@ -87,7 +134,8 @@ try{
     await shot('Confirm')
     await Promise.all([page.waitForEvent('load'),button('Confirm download').click()])
     await button('Wardrobe').click()
-    await page.locator('[data-personal] img').evaluate(img=>img.decode())
+    assert.ok(cutout.equals(await inspectPiece()),'Cutout bytes survive cloud round trip')
+    await shot('CatalogDownloaded')
     await button('Sync').click()
     await button('Sign out').click()
     await button('Send sign-in email').waitFor()

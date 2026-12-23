@@ -84,6 +84,7 @@ async function check(browser, width, height) {
   await button('All').click()
   await page.getByRole('searchbox').fill('')
   const photo = await page.locator('[data-item="tee"] img').screenshot()
+  await page.getByLabel('Catalog processing').uncheck()
   const chooser = page.waitForEvent('filechooser')
   await button('Add photos').click()
   await (await chooser).setFiles([photo, Buffer.from('broken'),photo,photo].map((buffer,i)=>({

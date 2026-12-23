@@ -1,14 +1,15 @@
 import { env, InferenceSession, Tensor } from 'onnxruntime-web/wasm'
 import mjs from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs?url'
 import wasm from '../node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm?url'
+import {loadModel} from './model'
 import { dominantColor } from './mask'
 
 env.wasm.numThreads=1
 env.wasm.wasmPaths={mjs:new URL(mjs,self.location.origin).href,wasm:new URL(wasm,self.location.origin).href}
 let model:InferenceSession|undefined
 
-async function processPhoto(photo:Blob){
-  model??=await InferenceSession.create('/models/rmbg.onnx',{executionProviders:['wasm']})
+async function processPhoto(photo:Blob,model:InferenceSession){
+
   const size=1024, area=size*size
   const bitmap=await createImageBitmap(photo)
   const scale=Math.min(1,1440/Math.max(bitmap.width,bitmap.height))
@@ -47,6 +48,13 @@ async function processPhoto(photo:Blob){
 }
 
 self.onmessage=async ({data})=>{
-  try { self.postMessage(await processPhoto(data)) }
-  catch(error){ console.warn('Local processing failed',error);self.postMessage(null) }
+  try {
+    if(!model){
+      model=import.meta.env.DEV
+        ?await InferenceSession.create('/models/rmbg.onnx',{executionProviders:['wasm']})
+        :await InferenceSession.create(await loadModel(),{executionProviders:['wasm']})
+    }
+    self.postMessage(await processPhoto(data,model))
+  }
+  catch(error){ console.warn('Local processing failed',error);self.postMessage(model?null:'unavailable') }
 }

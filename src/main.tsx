@@ -38,6 +38,7 @@ function Piece({id}: {id:Item}) {
 }
 function App(){
   const [page,setPage]=useState(location.hash==='#travel'?'Travel':location.hash==='#sync'?'Sync':location.hash==='#calendar'?'Calendar':location.hash==='#wardrobe'?'Wardrobe':location.hash==='#style'?'Style':'Today')
+  const [processing,setProcessing]=useState(true)
   const [pieces,setPieces]=useState<Garment[]>([])
   const [demo,setDemo]=useState(false)
   const [current,setCurrent]=useState(0)
@@ -165,7 +166,7 @@ function App(){
       </section>
       <div hidden={!wardrobe}>
         <div className="filters">{categories.map(c=><button key={c} aria-pressed={filter===c} onClick={()=>setFilter(c)}>{c}</button>)}</div>
-        <Personal stats={stats} onItems={setPieces} query={query} filter={filter} reset={()=>{setQuery('');setFilter('All')}}/>
+        <Personal busy={processing} setBusy={setProcessing} openSync={()=>setPage('Sync')} stats={stats} onItems={setPieces} query={query} filter={filter} reset={()=>{setQuery('');setFilter('All')}}/>
         <h2 className="samples">Sample pieces</h2>
         <div className="gallery">{matches.map(id=><button key={id} data-item={id} onClick={()=>{setDetail(id);modal.current?.showModal()}}>
           <Piece id={id}/><strong>{clothes[id][0]}</strong>{clothes[id][2]}
@@ -186,7 +187,7 @@ function App(){
           save={look=>record({id:crypto.randomUUID(),date:logging,look})}/>}
       </>}
       {travel&&<Travel items={pieces} votes={votes} add={()=>setPage('Wardrobe')}/>}
-      {sync&&<Sync count={pieces.length}/>}
+      {sync&&<Sync processing={processing} count={pieces.length}/>}
       {!travel&&!sync&&!calendar&&!style&&!wardrobe&&<>
         {page==='Today'&&!pieces.length&&conditions&&<p className="demoNote">Sample looks · Add your own pieces in Wardrobe for personal matches.</p>}
         {page==='Today'&&pieces.length>0&&<div className="rotation">
