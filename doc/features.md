@@ -36,7 +36,7 @@ Sync supports passwordless email sign-in for new and returning users, explicit u
 
 ### Local photo finishes
 
-Lighting applies only to cutouts. A saved preset follows the piece into recommendations, history and trips. Natural reduces a portion of broad shading, Studio corrects most of it and Catalog additionally softens creases. Choose Off for patterns, color blocks, intentional shading or dark garments when corrections look inaccurate. Fine folds and strong creases may remain. The original and unfiltered cutout remain accessible.
+Lighting applies only to cutouts. Newly created cutouts use Catalog by default. Existing pieces retain their saved settings. A saved preset follows the piece into recommendations, history and trips. Natural reduces a portion of broad shading, Studio corrects most of it and Catalog additionally softens creases. Choose Off for patterns, color blocks, intentional shading or dark garments when corrections look inaccurate. Fine folds and strong creases may remain. The original and unfiltered cutout remain accessible.
 
 ## M3 · Trips
 

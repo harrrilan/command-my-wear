@@ -60,4 +60,4 @@ Run npm run travel with Vite running, or supply BASE_URL. The isolated seven-day
 
 ## Lighting and wrinkles
 
-Run npm run check for the [synthetic lighting tests](../scripts/lighting.mjs). They compare gradient, shadow, white label, alpha, weave, dark fabric and crease contrast. With the local model installed and Vite running, set CUTOUT=1 to exercise creation, preset switching, Show original, saving and reload. Inspect seams, labels, color and folds separately with private photos. One successful plain garment does not establish performance on prints.
+Run npm run check for the [synthetic lighting tests](../scripts/lighting.mjs). They compare gradient, shadow, white label, alpha, weave, dark fabric and crease contrast. With the local model installed and Vite running, set CUTOUT=1 to verify that new cutouts start in Catalog, Show original bypasses the preset, and a saved Studio override survives reload in the editor, Style, Today and Calendar. Inspect seams, labels, color and folds separately with private photos. One successful plain garment does not establish performance on prints.

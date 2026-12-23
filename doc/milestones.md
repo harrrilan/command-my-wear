@@ -33,6 +33,8 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
 
+- M1.3 · Catalog now defaults on new local cutouts. Existing settings unchanged. Build and CUTOUT=1 passed at 390, 768 and 1440px, including Studio override after reload. Next, verify a mixed batch of light, dark and patterned pieces. Hosted processing remains pending.
+
 - M1.3 lighting and wrinkle correction implemented locally · Three reversible presets and Off. In one isolated JPG test, the lightness gap between two sampled fabric patches dropped from 49 to 3 levels with Studio. Catalog visibly softened body wrinkles. Some sleeve folds and edge fringe remain. Original bytes verified after reload. Build, synthetic tests, CUTOUT=1 at 390, 768 and 1440px, simulated sync and travel checks passed. No personal test images published. Next, check dark, light and patterned garments before broader adoption. Hosted segmentation remains pending.
 
 - M1.3 isolated development test · A portrait JPEG imported upright via Add photos. Local cutout completed in about five seconds and survived reload. Original bytes matched. Sleeves and hem retained, minor edge fringe and a strong fabric shadow remained. No external photo transfer. Batch acceptance and hosted cutouts still pending. Next, repeat with side lighting.

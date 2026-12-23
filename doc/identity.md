@@ -48,9 +48,9 @@ Use a Monday-first month with a moss selection and dots for recorded outfits. Sh
 
 Pair one garment composition with the live preference list on desktop. Stack the controls and preferences below the image on narrow screens. Keep Like, Pass, Skip and Undo available as buttons. Reserve directional rating gestures for Style.
 
-Deferred photo improvements include neutral white balance, exposure normalization, perspective correction, alignment, subtle sharpening and optional display shadows. Preserve original colors, natural texture and an untouched source for comparison.
-
 ## Photography and voice
+
+New cutouts start in Catalog with even lighting, softened creases and a subtle display shadow. Keep the unfiltered cutout and untouched photo available for comparison. Calibrated white balance, perspective correction and sharpening remain deferred.
 
 Use a consistent inset around each item. Preserve proportions and show the whole garment. Lay tops above bottoms with shoes and accessories alongside, keeping prints visible. Use transparent cutouts on warm paper with a darker inspection surface for pale items.
 

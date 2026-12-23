@@ -95,7 +95,7 @@ export function Personal({query,filter,reset,onItems,stats}:{stats:Map<string,{c
           worker!.postMessage(item.photo)
         })
         if(!result){failed++;continue}
-        const updated={...item,...result,original:false,lighting:'Studio' as const}
+        const updated={...item,...result,original:false,lighting:'Catalog' as const}
         try {
           await saveGarment(updated)
           setItems(old=>old.map(row=>row.id===item.id?updated:row))

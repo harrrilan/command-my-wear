@@ -49,7 +49,14 @@ Today shows the relevant likes, passes and recognized color relationships. Under
 
 Keep originals outside the project folder. Photos stay in this browser profile at this exact origin. Clearing site data can erase them. Today pairs your tops and bottoms. Shoes are optional for previews. Use Swap bottoms where available and bookmark a combination to keep it.
 
-In local development, choose **Create cutouts** after adding photos. New cutouts start with Studio lighting. Open a piece, try Natural for a lighter touch or Catalog to soften wrinkles on plain fabric, then choose **Save changes**. Off restores the raw cutout. Show original displays the untouched photo. Existing cutouts start with Off. Hosted uploads still save the original only.
+### Photo processing pipeline
+
+1. **Add photos** saves originals in the current browser. New pieces start as Unsorted.
+2. On the local development site, select **Create cutouts**. The app processes matching photos without cutouts, one at a time. It removes the background, crops and centers each piece, and suggests a color for review.
+3. **Catalog** is the default for new cutouts. It evens out lighting and softens wrinkles when you view a piece. Open a piece to switch to Studio for lighting only, Natural for a lighter touch, or Off for the unfiltered cutout. Choose **Save changes** to keep your selection. Show original displays the untouched photo.
+4. Set the category for outfit planning. Cloud upload remains a separate, confirmed action in Sync.
+
+Existing cutouts retain their preset or display unfiltered if none was saved. Hosted uploads still save the original only.
 
 Cutouts remain experimental. To reproduce the local setup, review the [BRIA RMBG 1.4 model terms](https://huggingface.co/briaai/RMBG-1.4) for non-commercial use and run `npm run model` before starting Vite. The 44 MB weights are excluded from Git. Keep builds with these weights local. Normal wardrobe and outfit features work without the model.
 
