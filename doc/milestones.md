@@ -33,6 +33,8 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
 
+- M1.3 isolated development test · A portrait JPEG imported upright via Add photos. Local cutout completed in about five seconds and survived reload. Original bytes matched. Sleeves and hem retained, minor edge fringe and a strong fabric shadow remained. No external photo transfer. Batch acceptance and hosted cutouts still pending. Next, repeat with side lighting.
+
 - M3 first release · Travel and M2 rotation published to Vercel. Build, local sync simulation, and hosted travel and recommendation suites passed. Verified T1 with sample garments at 390, 768 and 1440px including preserved checks after shoe swaps, a dinner, a pinned jacket and partial or failed simulated forecasts. Live Kyoto forecast request returned 16 days. One trip per browser. Next, verify M1.4 with a real sign-in when email is available and review travel suggestions with personal garments.
 
 - M2 rotation implemented · Recent pairings fade over three days, repeated tone preferences influence new looks and rain changes shoe selection. No laundry tracking. Build and ranking tests passed. The same sample closet now puts a fresh combination ahead of yesterday’s liked look. Chrome at 390, 768 and 1440px verified sample recommendations and navigation. Released with M3. Personal fit feedback pending.
