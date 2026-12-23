@@ -13,18 +13,32 @@ try{
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       await page.screenshot({path:'test-results/'+name+'-'+width+'.png',fullPage:true})
     }
-    await button('Sign in').waitFor()
-    await shot('Sync')
-    await button('Create an account').click()
-    await button('Create account').waitFor()
-    await shot('Register')
-    await button('Back to sign in').click()
+    await button('Send sign-in email').waitFor()
+    assert.equal(await page.locator('input[type=password]').count(),0)
+    await shot('Passwordless')
     const uid='00000000-1111-4333-8000-000000000001'
     const user={id:uid,email:'demo@example.invalid',role:'authenticated'}
     const token=['e30',Buffer.from(JSON.stringify({sub:uid,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url'),'sample'].join('.')
     await page.route('https://*.supabase.co/**',async route=>{
       const path=new URL(route.request().url()).pathname
-      if(path.endsWith('/token'))return route.fulfill({json:{access_token:token,expires_in:3600,refresh_token:'fixture',token_type:'bearer',user}})
+      if(path.endsWith('/otp')){
+        const body=route.request().postDataJSON()
+        assert.equal(body.email,user.email)
+        assert.ok(body.code_challenge && !('password' in body))
+        return route.fulfill({json:{}})
+      }
+      if(path.endsWith('/token')||path.endsWith('/verify')){
+        const body=route.request().postDataJSON()
+        if(path.endsWith('/verify')){
+          assert.equal(body.type,'email')
+          assert.equal(body.email,user.email)
+          if(body.token!=='01234567')return route.fulfill({status:403,json:{message:'Expired'}})
+        }else{
+          assert.equal(body.auth_code,'mock-code')
+          assert.ok(body.code_verifier)
+        }
+        return route.fulfill({json:{access_token:token,expires_in:3600,refresh_token:'fixture',token_type:'bearer',user}})
+      }
       if(path.endsWith('/can_sync_wardrobe'))return route.fulfill({json:true})
       if(path.endsWith('/wardrobe_snapshots')){
         if(route.request().method()==='GET')return route.fulfill({json:snapshot?[snapshot]:[]})
@@ -39,8 +53,22 @@ try{
       return route.fulfill({json:user})
     })
     await page.getByLabel('Email').fill(user.email)
-    await page.getByLabel('Password').fill('test-data-only')
-    await button('Sign in').click()
+    await button('Send sign-in email').click()
+    await button('Verify code').waitFor()
+    assert.ok(await page.getByRole('button',{name:/Resend in/}).isDisabled())
+    assert.equal(await page.getByLabel('One-time code').inputValue(),'')
+    await shot('CheckEmail')
+    if(width===1280){
+      await page.goto(new URL('/?code=mock-code',page.url()).href)
+      await button('Sign out').waitFor()
+      assert.ok(page.url().endsWith('/#sync'))
+    }else{
+      await page.getByLabel('One-time code').fill('123456')
+      await button('Verify code').click()
+      await page.getByText(/Invalid or expired/).waitFor()
+      await page.getByLabel('One-time code').fill('01234567')
+      await button('Verify code').click()
+    }
     if(width===1280){
       await button('Wardrobe').click()
       photo=await page.locator('[data-item="tee"] img').screenshot()
@@ -62,7 +90,7 @@ try{
     await page.locator('[data-personal] img').evaluate(img=>img.decode())
     await button('Sync').click()
     await button('Sign out').click()
-    await button('Sign in').waitFor()
+    await button('Send sign-in email').waitFor()
     await page.close()
   }
 }finally{await browser.close()}

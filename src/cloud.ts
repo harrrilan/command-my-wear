@@ -5,7 +5,19 @@ import type {Votes} from './looks'
 
 const url=import.meta.env.VITE_SUPABASE_URL
 const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
-export const client=url&&key?createClient(url,key,{auth:{detectSessionInUrl:false}}):null
+export const client=url&&key?createClient(url,key,{auth:{detectSessionInUrl:false,flowType:"pkce"}}):null
+
+// Start once, even when React remounts Sync in development.
+const params=new URLSearchParams(location.search)
+const code=params.get('code')
+export const authReturn=!!code||params.has('error')
+if(authReturn)history.replaceState(null,'',location.pathname+'#sync')
+export const loginResult=authReturn
+  ? code&&client
+    ? client.auth.exchangeCodeForSession(code).then(({data})=>!!data.session,()=>false)
+    : Promise.resolve(false)
+  : null
+
 type RemoteItem=Omit<Garment,'photo'|'cutout'>&{photo:string,cutout?:string}
 type Payload={items:RemoteItem[],styleVotes:Votes,wearLog:Wear[],bookmarks:string[]}
 export type Snapshot={revision:number,payload:Payload,updated_at:string}

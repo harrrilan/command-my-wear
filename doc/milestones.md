@@ -33,6 +33,8 @@ Use current photos as placeholders. Focus on personal outfit combinations and lo
 4. Revisit photography after those flows. Keep cutouts optional.
 ## Change log
 
+- M1.4 passwordless client implemented · Build, regression suite and local simulated sign-in and transfer passed at 1280 and 390 px for sync. Production release, owner address, Supabase redirect and email template checks, and live mailbox verification remain pending. Dashboard sign-in required for Auth settings.
+
 - M1.4 deployment · Vercel production live. Hosted dashboard, mock two-browser transfer, build and browser regression suite passed. Private owner access awaits the owner address. Real account confirmation, live object transfer, cross-account file denial and deletion checks remain open. No personal data uploaded.
 
 - M1.4 started · Verified the supplied Supabase project was healthy and empty. Private bucket and owner policies applied. Transactional role checks passed. Personal transfers remain opt-in.

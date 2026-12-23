@@ -4,7 +4,7 @@ Milestone IDs follow the [release plan](milestones.md). M1.1 supports browsing t
 
 ## M1.4 · Manual private sync
 
-Sync supports email sign-in, explicit upload and download confirmations, cloud version inspection and sign-out. Each browser retains its own local data. Automatic syncing, merging edits and live owner verification remain outside this first implementation.
+Sync supports passwordless email sign-in for new and returning users, explicit upload and download confirmations, cloud version inspection and sign-out. Each browser retains its own local data. Automatic syncing, merging edits and live owner verification remain outside this first implementation.
 
 ## M1 · Add and find clothes
 

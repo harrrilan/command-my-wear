@@ -22,7 +22,7 @@ Use npm run weather to check live Tokyo search, six hourly entries, manual wet w
 
 ## Sync and hosting
 
-Run `npm run sync` with Vite on 127.0.0.1:5173 or set BASE_URL to the deployment. A simulated account and storage API check opt-in upload, download to a separate browser profile, image decode after reload and sign-out. The hosted weather suite uses a real sample city. Database role tests with rollback verified allowed-owner writes, secondary account isolation and anonymous table privilege denial. P1 remains pending until live authentication, file access and deletion are tested with disposable data.
+Run `npm run sync` with Vite on 127.0.0.1:5173 or set BASE_URL to the deployment. Simulated email tests cover the desktop PKCE callback, URL cleanup, an initially blank code field, resend cooldown, expired code rejection and a leading-zero mobile code. A simulated account and storage API check opt-in upload, download to a separate browser profile, image decode after reload and sign-out. The hosted weather suite uses a real sample city. Database role tests with rollback verified allowed-owner writes, secondary account isolation and anonymous table privilege denial. P1 remains pending until live authentication, file access and deletion are tested with disposable data.
 
 ## Wear history
 

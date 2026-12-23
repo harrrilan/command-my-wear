@@ -1,9 +1,19 @@
 import {useEffect,useState} from 'react'
-import {client,readCloud,transfer,type Snapshot} from './cloud'
+import {client,loginResult,readCloud,transfer,type Snapshot} from './cloud'
 import './sync.css'
 
 export function Sync({count}:{count:number}){
-  const [create,setCreate]=useState(false)
+  const [email,setEmail]=useState('')
+  const [sent,setSent]=useState(false)
+  const [remaining,setRemaining]=useState(0)
+  useEffect(()=>{
+    if(!remaining)return
+    const timer=setTimeout(()=>setRemaining(remaining-1),1000)
+    return ()=>clearTimeout(timer)
+  },[remaining])
+  useEffect(()=>{
+    loginResult?.then(ok=>{if(!ok)setMessage('Link expired or opened in another browser. Request a new email on this device.')})
+  },[])
   const [message,setMessage]=useState('')
   const [busy,work]=useState(false)
   const [uid,user]=useState('')
@@ -11,7 +21,10 @@ export function Sync({count}:{count:number}){
   const [reload,refresh]=useState(0)
   const [action,setAction]=useState<'upload'|'download'>()
   useEffect(()=>{
-    const listener=client?.auth.onAuthStateChange((_,session)=>user(session?.user.id||''))
+    const listener=client?.auth.onAuthStateChange((_,session)=>{
+      if(session){setSent(false);setEmail('');setRemaining(0)}
+      user(session?.user.id||'')
+    })
     return ()=>listener?.data.subscription.unsubscribe()
   },[])
   useEffect(()=>{
@@ -23,6 +36,28 @@ export function Sync({count}:{count:number}){
       .catch(e=>{if(current)setMessage(e.message)})
     return ()=>{current=false}
   },[uid,reload])
+  async function sendEmail(){
+    if(!client||busy||remaining)return
+    work(true);setMessage('')
+    try{
+      const {error}=await client.auth.signInWithOtp({email:email.trim(),options:{emailRedirectTo:location.origin+'/'}})
+      if(error){
+        setMessage(error.status===429?'Too many requests. Wait before trying again.':'Could not send email. Check your address and try again.')
+        return
+      }
+      setSent(true);setRemaining(60)
+    }catch{setMessage('Check your connection and try again.')}
+    finally{work(false)}
+  }
+  async function verify(token:string){
+    if(!client||busy)return
+    work(true);setMessage('')
+    try{
+      const {data,error}=await client.auth.verifyOtp({email:email.trim(),token,type:'email'})
+      if(error||!data.session)setMessage('Invalid or expired code. Use the latest email or request another.')
+    }catch{setMessage('Check your connection and try again.')}
+    finally{work(false)}
+  }
   async function sync(){
     if(!action||busy)return
     work(true)
@@ -61,26 +96,26 @@ export function Sync({count}:{count:number}){
           }}>Sign out</button>
         </div>
       </>:<>
-      <h2>{create?'Create your account':'Sign in'}</h2>
-      <p>Signing in keeps your photos on this device until you choose to upload them.</p>
-      <form onSubmit={async e=>{
-        e.preventDefault()
-        if(!client||busy)return
-        const form=new FormData(e.currentTarget)
-        const login={email:String(form.get('email')).trim(),password:String(form.get('password'))}
-        work(true);setMessage('')
-        try{
-          const {error,data}=create?await client.auth.signUp({...login,options:{emailRedirectTo:location.origin+'/#sync'}}):await client.auth.signInWithPassword(login)
-          if(error)throw error
-          if(!data.session){setMessage('Confirm your account from the email, then return here to sign in, even if the confirmation link opens a different page.');setCreate(false)}
-        }catch{setMessage('Could not sign in. Check your connection, email confirmation and password.')}
-        finally{work(false)}
-      }}>
-        <label>Email<input autoComplete="email" name="email" type="email" required/></label>
-        <label>Password<input autoComplete={create?'new-password':'current-password'} name="password" type="password" minLength={create?10:1} required/></label>
-        <button className="primary" disabled={!client||busy}>{busy?'Please wait…':create?'Create account':'Sign in'}</button>
-      </form>
-      <button className="link" onClick={()=>{setCreate(!create);setMessage('')}}>{create?'Back to sign in':'Create an account'}</button>
+      {sent?<><h2>Check your email</h2>
+        <p>Open the link sent to <b>{email}</b> in this browser. If you received a code, enter it here.</p>
+        <form key="verify" onSubmit={e=>{
+          e.preventDefault()
+          const input=e.currentTarget.elements.namedItem('code') as HTMLInputElement
+          void verify(input.value)
+          input.value=''
+        }}>
+          <label>One-time code<input name="code" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6,10}" required disabled={busy}/></label>
+          <button className="primary" disabled={busy}>Verify code</button>
+        </form>
+        <button className="link" disabled={busy||!!remaining} onClick={sendEmail}>{remaining?'Resend in '+remaining+'s':'Resend email'}</button>
+        <button className="link" disabled={busy} onClick={()=>{setSent(false);setRemaining(0);setMessage('')}}>Change email</button>
+      </>:<><h2>Sign in with email</h2>
+        <p>No password needed. Photos stay on this device until you choose to upload them.</p>
+        <form key="send" onSubmit={e=>{e.preventDefault();void sendEmail()}}>
+          <label>Email<input autoComplete="email" name="email" type="email" required disabled={busy} value={email} onChange={e=>setEmail(e.target.value)}/></label>
+          <button className="primary" disabled={!client||busy}>{busy?'Sending…':'Send sign-in email'}</button>
+        </form>
+      </>}
       <p role="status">{client?message:'Cloud sync is not configured on this build.'}</p>
       </>}
     </div>

@@ -6,7 +6,7 @@ A personal web app for choosing what to wear and what to pack from clothes you o
 
 [Open the app](https://command-my-wear.vercel.app) or [go to Sync](https://command-my-wear.vercel.app/#sync). The interface is public. Each browser starts with its own local wardrobe. The hosted website cannot read the local development address's storage.
 
-1. The project administrator must allow the owner's email in the private Supabase owner table. Create an account, verify the email and sign in. Registration alone grants no wardrobe access.
+1. The project administrator must allow the owner's email in the private Supabase owner table. In the passwordless build, choose **Send sign-in email**. Open the latest link in the same browser that requested it, or enter the one-time code there if the message includes one. Signing in alone grants no wardrobe access.
 2. From the original browser with the existing clothes, visit [local Sync](http://127.0.0.1:5173/#sync). Check the piece count. Choose Upload this wardrobe and confirm.
 3. On a trusted phone, sign in to the hosted app and choose Download cloud copy. Confirm to load it. Signing out leaves local data on the device.
 
